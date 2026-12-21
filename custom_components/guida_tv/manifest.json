@@ -1,9 +1,14 @@
 {
   "domain": "guida_tv",
   "name": "Guida TV",
-  "codeowners": ["@alebianco"],
+  "codeowners": [
+    "@alebianco"
+  ],
   "config_flow": true,
-  "dependencies": ["http"],
+  "dependencies": [
+    "http",
+    "websocket_api"
+  ],
   "documentation": "https://github.com/alebianco/ha-guida-tv",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/alebianco/ha-guida-tv/issues",

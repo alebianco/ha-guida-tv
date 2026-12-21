@@ -14,3 +14,18 @@ jobs:
         run: |
           uv sync --frozen
           uv run pytest
+
+      - name: Card tests and build
+        working-directory: src/card
+        run: |
+          npx --yes pnpm@10.34.5 install --frozen-lockfile
+          npx --yes pnpm@10.34.5 test
+          npx --yes pnpm@10.34.5 build
+          git diff --exit-code -- ../dist/
+
+      - name: JSON files parse
+        working-directory: src
+        run: |
+          for f in custom_components/guida_tv/manifest.json hacs.json custom_components/guida_tv/strings.json custom_components/guida_tv/translations/*.json; do
+            python3 -m json.tool "$f" > /dev/null || { echo "bad JSON: $f"; exit 1; }
+          done
