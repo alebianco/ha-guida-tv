@@ -183,3 +183,20 @@ async def test_the_grace_ends_on_its_own(
     assert hass.states.get(FILM).state == STATE_ON
     await tick(hass, freezer, rome(22, 1, 5).replace(second=34))
     assert hass.states.get(FILM).state == STATE_OFF
+
+
+async def test_the_grace_outlasts_the_short_tg_after_a_film(
+    hass: HomeAssistant, followed: MockConfigEntry, sky: AiohttpClientMocker, freezer: FrozenDateTimeFactory
+) -> None:
+    # Rai 1: Natale senza babbo to 23:40, then a 5-minute Tg1, then the next programme.
+    freezer.move_to(rome(22, 22, 0))
+    tv(hass, "Rai 1")
+    await setup(hass, followed)
+    await tick(hass, freezer, rome(22, 22, 2))
+    assert hass.states.get(FILM).state == STATE_ON
+    await tick(hass, freezer, rome(22, 23, 43))
+    assert hass.states.get(FILM).state == STATE_ON
+    await tick(hass, freezer, rome(22, 23, 50))
+    assert hass.states.get(FILM).state == STATE_ON
+    await tick(hass, freezer, rome(23, 0, 10))
+    assert hass.states.get(FILM).state == STATE_OFF

@@ -35,28 +35,31 @@ class FilmTracker:
         self._channel: int | None = None
         self._entered: datetime | None = None
         self._on = False
+        self._film_end: datetime | None = None
 
     def _is_film(self, p: Programme | None) -> bool:
         return p is not None and p.category == "film" and p.minutes >= self._min_minutes
 
-    def update(self, at: datetime, channel_id: int | None, current: Programme | None,
-               previous: Programme | None) -> FilmState:
-        """The state at ``at``; ``previous`` is the programme that just ended on this channel."""
+    def update(self, at: datetime, channel_id: int | None, current: Programme | None) -> FilmState:
+        """The state at ``at``, with ``current`` the programme on air on the channel, if any."""
         if channel_id != self._channel:
-            self._channel, self._entered, self._on = channel_id, at, False
+            self._channel, self._entered, self._on, self._film_end = channel_id, at, False, None
         if channel_id is None:
             return FilmState(False, None)
         if self._on:
             if self._is_film(current):
+                self._film_end = current.end
                 return FilmState(True, None)
-            if self._is_film(previous) and at < previous.end + self._grace:
-                return FilmState(True, previous.end + self._grace)
-            self._on = False
+            # The grace runs from the end of the film being held, whatever short programme
+            # or gap in the guide follows it.
+            if self._film_end is not None and at < self._film_end + self._grace:
+                return FilmState(True, self._film_end + self._grace)
+            self._on, self._film_end = False, None
             return FilmState(False, None)
         if not self._is_film(current):
             return FilmState(False, None)
         ready = self._entered + self._dwell
         if at < ready:
             return FilmState(False, ready)
-        self._on = True
+        self._on, self._film_end = True, current.end
         return FilmState(True, None)

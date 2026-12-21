@@ -62,7 +62,6 @@ class PlayerFollower:
             dwell=timedelta(minutes=options.get(CONF_DWELL_MINUTES, DEFAULT_DWELL_MINUTES)),
             grace=timedelta(minutes=options.get(CONF_GRACE_MINUTES, DEFAULT_GRACE_MINUTES)),
         )
-        self._grace = timedelta(minutes=options.get(CONF_GRACE_MINUTES, DEFAULT_GRACE_MINUTES))
         self.channel: Channel | None = None
         self.now: Programme | None = None
         self.next: Programme | None = None
@@ -123,10 +122,6 @@ class PlayerFollower:
             )
         return channel
 
-    def _previous(self, channel_id: int, at: datetime) -> Programme | None:
-        ended = [p for p in self.coordinator.programmes([channel_id], at - self._grace, at) if p.end <= at]
-        return max(ended, key=lambda p: p.end, default=None)
-
     @callback
     def _update(self, *_: Any) -> None:
         at = dt_util.utcnow()
@@ -134,8 +129,7 @@ class PlayerFollower:
         self.channel = self._match(name)
         cid = self.channel.id if self.channel else None
         self.now, self.next = self.coordinator.now_next(cid, at) if cid is not None else (None, None)
-        previous = self._previous(cid, at) if cid is not None else None
-        self.film = self._tracker.update(at, cid, self.now, previous)
+        self.film = self._tracker.update(at, cid, self.now)
 
         if self._wake is not None:
             self._wake()
