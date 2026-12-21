@@ -11,7 +11,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .coordinator import GuideCoordinator
 from .sky import SkyClient
 
-PLATFORMS: list[Platform] = []
+PLATFORMS: list[Platform] = [Platform.CALENDAR, Platform.SENSOR]
 
 type GuidaTvConfigEntry = ConfigEntry[GuideCoordinator]
 

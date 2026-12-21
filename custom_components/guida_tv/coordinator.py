@@ -157,6 +157,11 @@ class GuideCoordinator(DataUpdateCoordinator[Guide]):
             return None, None
         return now_and_next(self.data.programmes.get(channel_id, []), at)
 
+    def covers(self, channel_id: int, at: datetime) -> bool:
+        """Whether the stored guide reaches over ``at`` on the channel."""
+        ps = self.data.programmes.get(channel_id) if self.data else None
+        return bool(ps) and ps[0].start <= at < max(p.end for p in ps)
+
     def programmes(self, channel_ids: Iterable[int] | None, start: datetime, end: datetime) -> list[Programme]:
         """The programmes on air at any time from ``start`` to ``end``, sorted by start."""
         if self.data is None:
