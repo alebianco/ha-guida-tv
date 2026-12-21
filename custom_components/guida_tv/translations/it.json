@@ -67,5 +67,69 @@
         "name": "{player} film"
       }
     }
+  },
+  "services": {
+    "get_programmes": {
+      "name": "Leggi i programmi",
+      "description": "Elenca i programmi della guida salvata, in ordine di inizio.",
+      "fields": {
+        "channels": {
+          "name": "Canali",
+          "description": "Id dei canali o nomi Sky. Tutti i canali scelti se vuoto."
+        },
+        "day": {
+          "name": "Giorno",
+          "description": "Un giorno della guida, dalle 06:00 alle 06:00. In alternativa a inizio e fine."
+        },
+        "start": {
+          "name": "Inizio",
+          "description": "Da quest'ora. Con fine, in alternativa al giorno."
+        },
+        "end": {
+          "name": "Fine",
+          "description": "Fino a quest'ora."
+        },
+        "category": {
+          "name": "Categoria",
+          "description": "Solo questo gruppo di colore."
+        },
+        "genre": {
+          "name": "Genere",
+          "description": "Solo questo genere Sky, come Film."
+        },
+        "title": {
+          "name": "Titolo",
+          "description": "Solo i titoli che contengono questo testo, senza badare alle maiuscole."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Guida TV non è caricata."
+    },
+    "unknown_channel": {
+      "message": "Nessun canale scelto si chiama {channel}."
+    }
+  },
+  "selector": {
+    "day": {
+      "options": {
+        "today": "Oggi",
+        "tomorrow": "Domani"
+      }
+    },
+    "category": {
+      "options": {
+        "film": "Film",
+        "fiction": "Fiction",
+        "entertainment": "Intrattenimento",
+        "news": "Informazione",
+        "sport": "Sport",
+        "documentary": "Documentari",
+        "kids": "Ragazzi",
+        "other": "Altro"
+      }
+    }
   }
 }

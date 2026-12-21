@@ -67,5 +67,69 @@
         "name": "{player} film"
       }
     }
+  },
+  "services": {
+    "get_programmes": {
+      "name": "Get programmes",
+      "description": "Lists programmes from the stored guide, sorted by start.",
+      "fields": {
+        "channels": {
+          "name": "Channels",
+          "description": "Channel ids or Sky names. All picked channels if empty."
+        },
+        "day": {
+          "name": "Day",
+          "description": "A guide day, from 06:00 to 06:00. Use this or start and end."
+        },
+        "start": {
+          "name": "Start",
+          "description": "From this time. Use this and end, or day."
+        },
+        "end": {
+          "name": "End",
+          "description": "Up to this time."
+        },
+        "category": {
+          "name": "Category",
+          "description": "Only this colour group."
+        },
+        "genre": {
+          "name": "Genre",
+          "description": "Only this Sky genre, such as Film."
+        },
+        "title": {
+          "name": "Title",
+          "description": "Only titles containing this text, ignoring case."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Guida TV is not loaded."
+    },
+    "unknown_channel": {
+      "message": "No picked channel is called {channel}."
+    }
+  },
+  "selector": {
+    "day": {
+      "options": {
+        "today": "Today",
+        "tomorrow": "Tomorrow"
+      }
+    },
+    "category": {
+      "options": {
+        "film": "Film",
+        "fiction": "Fiction",
+        "entertainment": "Entertainment",
+        "news": "News",
+        "sport": "Sport",
+        "documentary": "Documentary",
+        "kids": "Kids",
+        "other": "Other"
+      }
+    }
   }
 }

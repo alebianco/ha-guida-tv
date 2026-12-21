@@ -6,16 +6,29 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
+from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.typing import ConfigType
 
-from .const import CONF_PLAYERS
+from .const import CONF_PLAYERS, DOMAIN
 from .coordinator import GuideCoordinator
 from .player import PlayerFollower
+from .services import async_register_services
 from .sky import SkyClient
+from .websocket import async_register_websocket
 
 PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.CALENDAR, Platform.SENSOR]
 
 type GuidaTvConfigEntry = ConfigEntry[GuideCoordinator]
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Register the action and the card's websocket commands, once per start."""
+    async_register_services(hass)
+    async_register_websocket(hass)
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: GuidaTvConfigEntry) -> bool:

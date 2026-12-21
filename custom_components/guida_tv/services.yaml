@@ -1,0 +1,41 @@
+get_programmes:
+  fields:
+    channels:
+      example: "Italia 1 HD"
+      selector:
+        text:
+          multiple: true
+    day:
+      selector:
+        select:
+          options:
+            - today
+            - tomorrow
+          translation_key: day
+    start:
+      selector:
+        datetime:
+    end:
+      selector:
+        datetime:
+    category:
+      selector:
+        select:
+          options:
+            - film
+            - fiction
+            - entertainment
+            - news
+            - sport
+            - documentary
+            - kids
+            - other
+          translation_key: category
+    genre:
+      example: "Film"
+      selector:
+        text:
+    title:
+      example: "dune"
+      selector:
+        text:

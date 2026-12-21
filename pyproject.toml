@@ -138,5 +138,5 @@ filterwarnings = [
     "ignore:Inheritance class HomeAssistantApplication:DeprecationWarning",
     "ignore::DeprecationWarning:backoff.*",
     # Home Assistant's http component, not ours.
-    "ignore:It is recommended to use web.AppKey instances for keys:UserWarning",
+    "ignore::aiohttp.web_exceptions.NotAppKeyWarning",
 ]
