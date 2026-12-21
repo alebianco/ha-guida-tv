@@ -130,6 +130,9 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# respx's plugin imports httpx, which must not happen before Home Assistant aliases it to
+# httpx2; entry points load in filesystem order, so on some machines respx comes first.
+addopts = "-p no:respx"
 pythonpath = ["."]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
