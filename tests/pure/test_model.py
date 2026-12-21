@@ -206,6 +206,26 @@ class NowAndNextTest(unittest.TestCase):
         self.assertEqual(model.now_and_next(progs, datetime(2026, 12, 21, 23, 0, tzinfo=UTC)), (None, None))
         self.assertEqual(model.now_and_next([], datetime(2026, 12, 21, 23, 0, tzinfo=UTC)), (None, None))
 
+    def test_a_short_gap_keeps_the_earlier_programme_on(self) -> None:
+        # Sky leaves seconds to minutes between programmes: no "nothing on" flicker in them.
+        progs = model.parse_events([
+            event("1", start="2026-12-21T20:00:00Z", end="2026-12-21T21:00:00Z", title="A"),
+            event("2", start="2026-12-21T21:10:40Z", end="2026-12-21T22:00:00Z", title="B"),
+        ])
+        self.assertEqual(model.now_and_next(progs, datetime(2026, 12, 21, 21, 5, tzinfo=UTC)), (progs[0], progs[1]))
+        self.assertEqual(model.now_and_next(progs, datetime(2026, 12, 21, 21, 10, 40, tzinfo=UTC)), (progs[1], None))
+
+    def test_a_long_gap_is_nothing_on(self) -> None:
+        progs = model.parse_events([
+            event("1", start="2026-12-21T20:00:00Z", end="2026-12-21T21:00:00Z", title="A"),
+            event("2", start="2026-12-21T21:15:01Z", end="2026-12-21T22:00:00Z", title="B"),
+        ])
+        self.assertEqual(model.now_and_next(progs, datetime(2026, 12, 21, 21, 0, tzinfo=UTC)), (None, progs[1]))
+
+    def test_the_last_programme_ends_at_its_end(self) -> None:
+        progs = model.parse_events([event("1", start="2026-12-21T20:00:00Z", end="2026-12-21T21:00:00Z", title="A")])
+        self.assertEqual(model.now_and_next(progs, datetime(2026, 12, 21, 21, 0, 5, tzinfo=UTC)), (None, None))
+
     def test_a_programme_ends_exactly_when_the_next_starts(self) -> None:
         progs = model.parse_events([
             event("1", start="2026-12-21T20:00:00Z", end="2026-12-21T21:00:00Z", title="A"),

@@ -66,16 +66,16 @@ async def test_the_state_changes_only_at_a_programme_boundary(
     now.move_to(DUNE_END)
     async_fire_time_changed(hass, DUNE_END)
     await hass.async_block_till_done()
-    assert len(seen) == 1
-    # Sky's few seconds between programmes: nothing on, the next one listed.
-    assert seen[0].data["new_state"].state == "unknown"
-    nxt = seen[0].data["new_state"].attributes["next_start"]
+    # Sky's few seconds between programmes: Dune stays on, no state is written.
+    assert seen == []
+    nxt = hass.states.get(SENSOR).attributes["next_start"]
     at = datetime.fromisoformat(nxt)
+    assert DUNE_END < at
     now.move_to(at)
     async_fire_time_changed(hass, at)
     await hass.async_block_till_done()
-    assert len(seen) == 2
-    assert seen[1].data["new_state"].state not in ("Dune", "unknown")
+    assert len(seen) == 1
+    assert seen[0].data["new_state"].state not in ("Dune", "unknown")
 
 
 async def test_a_failed_fetch_keeps_the_sensor_available(

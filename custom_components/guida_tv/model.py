@@ -199,12 +199,23 @@ def match_channel(name: str, channels: Iterable[Channel], overrides: Mapping[str
     return next((c for c in channels if normalise_name(c.name) == key), None)
 
 
+SHORT_GAP = timedelta(minutes=15)
+
+
 def now_and_next(programmes: Sequence[Programme], at: datetime) -> tuple[Programme | None, Programme | None]:
-    """The programme on air at ``at`` and the one after it, from one channel's sorted list."""
+    """The programme on air at ``at`` and the one after it, from one channel's sorted list.
+
+    Sky leaves seconds to minutes between programmes. In a gap of up to ``SHORT_GAP`` the
+    earlier programme counts as still on, so sensors do not flicker to unknown at each change.
+    """
     current = next((p for p in programmes if p.start <= at < p.end), None)
     if current is not None:
         return current, next((p for p in programmes if p.start >= current.end), None)
-    return None, next((p for p in programmes if p.start > at), None)
+    nxt = next((p for p in programmes if p.start > at), None)
+    last = next((p for p in reversed(programmes) if p.end <= at), None)
+    if last is not None and nxt is not None and nxt.start - last.end <= SHORT_GAP:
+        return last, nxt
+    return None, nxt
 
 
 def display_title(p: Programme) -> str:

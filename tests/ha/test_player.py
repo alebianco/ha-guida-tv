@@ -163,9 +163,10 @@ async def test_zapping_in_the_grace_turns_film_off_at_once(
 
     await tick(hass, freezer, DUNE_END)
     assert hass.states.get(FILM).state == STATE_ON
-    assert hass.states.get(PROGRAMME).state != "Dune"
+    assert hass.states.get(PROGRAMME).state == "Dune"  # until the next programme starts
     await tick(hass, freezer, rome(22, 0, 50))
     assert hass.states.get(FILM).state == STATE_ON
+    assert hass.states.get(PROGRAMME).state != "Dune"
 
     tv(hass, "Iris HD")
     await hass.async_block_till_done()
