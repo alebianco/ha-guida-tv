@@ -130,10 +130,13 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 # Deprecations inside Home Assistant and its dependencies, not this code.
 filterwarnings = [
     "ignore:Inheritance class HomeAssistantApplication:DeprecationWarning",
     "ignore::DeprecationWarning:backoff.*",
+    # Home Assistant's http component, not ours.
+    "ignore:It is recommended to use web.AppKey instances for keys:UserWarning",
 ]
