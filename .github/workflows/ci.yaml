@@ -1,0 +1,16 @@
+name: ci
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: python
+    steps:
+      - name: Clone
+        run: ci-clone src
+
+      - name: Python tests
+        working-directory: src
+        run: |
+          uv sync --frozen
+          uv run pytest
