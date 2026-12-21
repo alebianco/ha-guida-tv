@@ -101,7 +101,8 @@ A programme is returned when it is on at any time in the window. Each one
 has `channel_id`, `channel`, `title`, `start`, `end`, `minutes`, `genre`,
 `subgenre`, `category` and `synopsis`.
 
-This automation sends tomorrow evening's films at 18:00:
+This automation sends tomorrow evening's films at 18:00, from 20:00 into the
+small hours, which still belong to tomorrow's guide day:
 
 ```yaml
 triggers:
@@ -117,9 +118,11 @@ actions:
     data:
       title: Films tomorrow evening
       message: >
-        {% for p in guide.programmes if (as_datetime(p.start) | as_local).hour >= 20 %}
-        {{ (as_datetime(p.start) | as_local).strftime('%H:%M') }} {{ p.channel }}: {{ p.title }}
-        {% endfor %}
+        {% set tomorrow = (now() + timedelta(days=1)).date() %}
+        {% for p in guide.programmes %}
+        {% set at = as_datetime(p.start) | as_local %}
+        {% if (at.date() == tomorrow and at.hour >= 20) or at.date() > tomorrow %}{{ at.strftime('%H:%M') }} {{ p.channel }}: {{ p.title }}
+        {% endif %}{% endfor %}
 ```
 
 The Film sensor can start a scene:
