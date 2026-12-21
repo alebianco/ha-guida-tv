@@ -12,6 +12,7 @@ from homeassistant.helpers.typing import ConfigType
 
 from .const import CONF_PLAYERS, DOMAIN
 from .coordinator import GuideCoordinator
+from .logos import LogoView
 from .player import PlayerFollower
 from .services import async_register_services
 from .sky import SkyClient
@@ -28,6 +29,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Register the action and the card's websocket commands, once per start."""
     async_register_services(hass)
     async_register_websocket(hass)
+    hass.http.register_view(LogoView(hass))
     return True
 
 
