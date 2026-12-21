@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Guida TV",
+        "description": "Scegli i canali di cui tenere la guida. I principali canali gratuiti sono già spuntati.",
+        "data": {
+          "channels": "Canali"
+        },
+        "data_description": {
+          "channels": "Ogni canale scelto ha un sensore e un calendario con i programmi di oggi e di domani."
+        }
+      }
+    },
+    "error": {
+      "no_channels": "Scegli almeno un canale."
+    },
+    "abort": {
+      "already_configured": "Guida TV è già configurata.",
+      "cannot_connect": "La guida di Sky non risponde. Riprova più tardi."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Guida TV",
+        "data": {
+          "channels": "Canali",
+          "players": "Lettori multimediali seguiti",
+          "film_minutes": "Durata minima di un film",
+          "dwell_minutes": "Tempo sul canale",
+          "grace_minutes": "Attesa dopo la fine del film",
+          "overrides": "Nomi dei canali",
+          "attributes": "Attributi del canale"
+        },
+        "data_description": {
+          "channels": "Ogni canale scelto ha un sensore e un calendario con i programmi di oggi e di domani.",
+          "players": "Ognuno ha un sensore per il programma che mostra e un sensore Film.",
+          "film_minutes": "Un film più breve non accende il sensore Film.",
+          "dwell_minutes": "Quanto un lettore resta su un canale prima che il sensore Film si accenda.",
+          "grace_minutes": "Quanto il sensore Film resta acceso dopo la fine prevista del film, se il canale non cambia.",
+          "overrides": "Uno per riga, nome sulla TV = nome Sky, per un lettore i cui nomi dei canali non corrispondono a quelli di Sky.",
+          "attributes": "Uno per riga, media_player.x = attributo, per un lettore che indica il canale in un altro attributo."
+        }
+      }
+    },
+    "error": {
+      "no_channels": "Scegli almeno un canale.",
+      "bad_override": "Scrivi ogni riga come nome sulla TV = nome Sky.",
+      "unknown_channel": "Un nome Sky non corrisponde a nessun canale della guida Sky.",
+      "channel_not_picked": "Un nome Sky indica un canale non scelto.",
+      "bad_attribute": "Scrivi ogni riga come media_player.x = attributo.",
+      "unknown_player": "Una riga indica un lettore non seguito."
+    },
+    "abort": {
+      "cannot_connect": "La guida di Sky non risponde. Riprova più tardi."
+    }
+  }
+}

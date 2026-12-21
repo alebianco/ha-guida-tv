@@ -66,6 +66,7 @@ def entry() -> MockConfigEntry:
     return MockConfigEntry(
         domain=DOMAIN,
         title="Guida TV",
+        unique_id=DOMAIN,
         data={},
         options={
             CONF_CHANNELS: PICKED,

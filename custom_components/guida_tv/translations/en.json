@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Guida TV",
+        "description": "Pick the channels whose guide to keep. The main free channels are ticked.",
+        "data": {
+          "channels": "Channels"
+        },
+        "data_description": {
+          "channels": "Each picked channel gets a sensor and a calendar with today's and tomorrow's programmes."
+        }
+      }
+    },
+    "error": {
+      "no_channels": "Pick at least one channel."
+    },
+    "abort": {
+      "already_configured": "Guida TV is already set up.",
+      "cannot_connect": "Sky's guide did not answer. Try again later."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Guida TV",
+        "data": {
+          "channels": "Channels",
+          "players": "Followed media players",
+          "film_minutes": "Shortest film",
+          "dwell_minutes": "Time on the channel",
+          "grace_minutes": "Wait after a film's end",
+          "overrides": "Channel names",
+          "attributes": "Channel attributes"
+        },
+        "data_description": {
+          "channels": "Each picked channel gets a sensor and a calendar with today's and tomorrow's programmes.",
+          "players": "Each gets a sensor for the programme it shows and a Film sensor.",
+          "film_minutes": "A film shorter than this does not turn the Film sensor on.",
+          "dwell_minutes": "How long a player stays on a channel before the Film sensor turns on.",
+          "grace_minutes": "How long the Film sensor stays on after a film's scheduled end, unless the channel changes.",
+          "overrides": "One per line, TV name = Sky name, for a player whose channel names do not match Sky's.",
+          "attributes": "One per line, media_player.x = attribute, for a player that reports its channel in another attribute."
+        }
+      }
+    },
+    "error": {
+      "no_channels": "Pick at least one channel.",
+      "bad_override": "Write each line as TV name = Sky name.",
+      "unknown_channel": "A Sky name does not match any channel in Sky's guide.",
+      "channel_not_picked": "A Sky name points at a channel that is not picked.",
+      "bad_attribute": "Write each line as media_player.x = attribute.",
+      "unknown_player": "A line names a player that is not followed."
+    },
+    "abort": {
+      "cannot_connect": "Sky's guide did not answer. Try again later."
+    }
+  }
+}
