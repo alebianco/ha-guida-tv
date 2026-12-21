@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import asyncio
+from dataclasses import replace
+
 import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
@@ -64,6 +67,7 @@ async def test_a_logo_is_fetched_once_then_served_from_the_cache(
     f"{ITALIA_1}x/dark",
     "..%2F..%2Fsecrets/dark",
     "%2E%2E/dark",
+    "%C2%B2/dark",  # a Unicode digit
 ])
 async def test_anything_else_is_not_found(
     hass: HomeAssistant, entry: MockConfigEntry, sky: AiohttpClientMocker, now: FrozenDateTimeFactory,
@@ -101,3 +105,42 @@ async def test_a_page_instead_of_an_image_is_not_served(
     client = await hass_client_no_auth()
     resp = await client.get(f"/api/guida_tv/logo/{ITALIA_1}/light")
     assert resp.status == 404
+
+
+async def test_a_logo_path_that_leaves_sky_s_host_is_not_fetched(
+    hass: HomeAssistant, entry: MockConfigEntry, sky: AiohttpClientMocker, now: FrozenDateTimeFactory,
+    hass_client_no_auth: ClientSessionGenerator,
+) -> None:
+    await setup(hass, entry)
+    channels = entry.runtime_data.data.channels
+    channels[ITALIA_1] = replace(channels[ITALIA_1], logo="@other.example/logo.png")
+    sky.get("https://guidatv.sky.it@other.example/logo.png", content=PNG, headers={"Content-Type": "image/png"})
+    client = await hass_client_no_auth()
+    before = sky.call_count
+    resp = await client.get(f"/api/guida_tv/logo/{ITALIA_1}/light")
+    assert resp.status == 404
+    assert sky.call_count == before
+
+
+async def test_an_oversized_logo_is_not_served_or_cached(
+    hass: HomeAssistant, entry: MockConfigEntry, sky: AiohttpClientMocker, now: FrozenDateTimeFactory,
+    hass_client_no_auth: ClientSessionGenerator,
+) -> None:
+    await setup(hass, entry)
+    sky.get(f"{LOGO_BASE}{logo_path(entry, 'light')}", content=PNG + b"\0" * 600_000,
+            headers={"Content-Type": "image/png"})
+    client = await hass_client_no_auth()
+    resp = await client.get(f"/api/guida_tv/logo/{ITALIA_1}/light")
+    assert resp.status == 404
+    assert not Path(hass.config.path(".storage", "guida_tv_logos", f"{ITALIA_1}_light.png")).exists()
+
+
+async def test_two_first_requests_for_one_logo_both_get_it(
+    hass: HomeAssistant, entry: MockConfigEntry, sky: AiohttpClientMocker, now: FrozenDateTimeFactory,
+    hass_client_no_auth: ClientSessionGenerator,
+) -> None:
+    await setup(hass, entry)
+    sky.get(f"{LOGO_BASE}{logo_path(entry, 'dark')}", content=PNG, headers={"Content-Type": "image/png"})
+    client = await hass_client_no_auth()
+    responses = await asyncio.gather(*(client.get(f"/api/guida_tv/logo/{ITALIA_1}/dark") for _ in range(8)))
+    assert [r.status for r in responses] == [200] * 8

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import logging
+import os
+import tempfile
 from pathlib import Path
 
 import aiohttp
@@ -19,6 +21,7 @@ _LOGGER = logging.getLogger(__name__)
 VARIANTS = ("dark", "light")
 HEADERS = {"Cache-Control": "public, max-age=86400"}
 TIMEOUT = aiohttp.ClientTimeout(total=30)
+MAX_BYTES = 512 * 1024
 
 
 def _read(path: Path) -> bytes | None:
@@ -30,9 +33,15 @@ def _read(path: Path) -> bytes | None:
 
 def _write(path: Path, body: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    partial = path.with_suffix(".part")
-    partial.write_bytes(body)
-    partial.replace(path)
+    # A name of its own per write: two first requests for one logo must not share a file.
+    fd, partial = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".part")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(body)
+        os.replace(partial, path)
+    except BaseException:
+        Path(partial).unlink(missing_ok=True)
+        raise
 
 
 class LogoView(HomeAssistantView):
@@ -47,11 +56,12 @@ class LogoView(HomeAssistantView):
 
     async def get(self, request: web.Request, channel_id: str, variant: str) -> web.Response:
         coordinator = loaded_coordinator(self.hass)
-        if variant not in VARIANTS or not channel_id.isdigit() or coordinator is None or coordinator.data is None:
+        if variant not in VARIANTS or not (channel_id.isascii() and channel_id.isdigit()) or coordinator is None or coordinator.data is None:
             raise web.HTTPNotFound
         channel = coordinator.data.channels.get(int(channel_id))
         source = (channel.logo_dark if variant == "dark" else channel.logo) if channel else None
-        if not source:
+        # Sky's logo paths are absolute paths on its own host; anything else is not fetched.
+        if not source or not source.startswith("/") or source.startswith("//"):
             raise web.HTTPNotFound
 
         path = Path(self.hass.config.path(".storage", "guida_tv_logos", f"{channel.id}_{variant}.png"))
@@ -70,7 +80,13 @@ class LogoView(HomeAssistantView):
                 if resp.status != 200 or not resp.content_type.startswith("image/"):
                     _LOGGER.warning("Sky gave no image for %s (%s, %s)", url, resp.status, resp.content_type)
                     return None
-                return await resp.read()
+                body = bytearray()
+                async for chunk in resp.content.iter_chunked(64 * 1024):
+                    body += chunk
+                    if len(body) > MAX_BYTES:
+                        _LOGGER.warning("Sky's logo at %s is over %s bytes", url, MAX_BYTES)
+                        return None
+                return bytes(body)
         except (aiohttp.ClientError, TimeoutError) as err:
             _LOGGER.warning("Cannot fetch %s: %s", url, err)
             return None
