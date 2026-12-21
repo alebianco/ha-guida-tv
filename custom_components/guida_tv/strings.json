@@ -55,5 +55,17 @@
     "abort": {
       "cannot_connect": "Sky's guide did not answer. Try again later."
     }
+  },
+  "entity": {
+    "sensor": {
+      "player_programme": {
+        "name": "{player} programme"
+      }
+    },
+    "binary_sensor": {
+      "player_film": {
+        "name": "{player} film"
+      }
+    }
   }
 }

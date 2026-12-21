@@ -13,6 +13,7 @@ from homeassistant.util import slugify
 from .const import DOMAIN
 from .coordinator import GuideCoordinator
 from .model import Channel, Programme, display_title
+from .player import PlayerFollower
 
 # Home Assistant's limit on a state's length.
 MAX_STATE = 255
@@ -79,3 +80,24 @@ class ChannelEntity(GuidaTvEntity):
     def available(self) -> bool:
         """Available while the stored guide covers the present, whether or not the last fetch worked."""
         return self.coordinator.covers(self._channel_id, dt_util.utcnow())
+
+
+class PlayerEntity(GuidaTvEntity):
+    """An entity about one followed player, updated by its follower."""
+
+    def __init__(self, coordinator: GuideCoordinator, follower: PlayerFollower, kind: str, platform: str) -> None:
+        super().__init__(coordinator, f"player_{follower.entity_id}_{kind}")
+        self.follower = follower
+        object_id = follower.entity_id.split(".", 1)[1]
+        self.entity_id = f"{platform}.{DOMAIN}_{object_id}_{kind}"
+        self._attr_translation_key = f"player_{kind}"
+        self._attr_translation_placeholders = {"player": follower.player_name}
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        self.async_on_remove(self.follower.add_listener(self.async_write_ha_state))
+
+    @property
+    def available(self) -> bool:
+        """Unknown, not unavailable, when the player is on no picked channel."""
+        return self.coordinator.data is not None

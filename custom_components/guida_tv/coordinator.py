@@ -6,7 +6,7 @@ import logging
 from collections.abc import Callable, Iterable
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
@@ -28,6 +28,9 @@ from .const import (
 )
 from .model import Channel, Programme, guide_day_bounds, guide_day_of, now_and_next
 from .sky import SkyClient, SkyError
+
+if TYPE_CHECKING:
+    from .player import PlayerFollower
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -89,6 +92,8 @@ class GuideCoordinator(DataUpdateCoordinator[Guide]):
         self._client = client
         self._store: Store[dict[str, Any]] = Store(hass, STORE_VERSION, f"{DOMAIN}.{entry.entry_id}")
         self._retry: timedelta | None = None
+        # Set up by __init__: one per followed player, keyed by entity id.
+        self.followers: dict[str, PlayerFollower] = {}
 
     @property
     def channel_ids(self) -> list[int]:

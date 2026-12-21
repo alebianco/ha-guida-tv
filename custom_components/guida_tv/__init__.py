@@ -8,10 +8,12 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
+from .const import CONF_PLAYERS
 from .coordinator import GuideCoordinator
+from .player import PlayerFollower
 from .sky import SkyClient
 
-PLATFORMS: list[Platform] = [Platform.CALENDAR, Platform.SENSOR]
+PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.CALENDAR, Platform.SENSOR]
 
 type GuidaTvConfigEntry = ConfigEntry[GuideCoordinator]
 
@@ -25,6 +27,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: GuidaTvConfigEntry) -> b
         raise ConfigEntryNotReady("Sky's guide is unavailable and nothing is stored")
     entry.runtime_data = coordinator
     entry.async_on_unload(coordinator.async_start_rollover())
+    for player in entry.options.get(CONF_PLAYERS, []):
+        follower = PlayerFollower(hass, coordinator, player, dict(entry.options))
+        coordinator.followers[player] = follower
+        entry.async_on_unload(follower.start())
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
 

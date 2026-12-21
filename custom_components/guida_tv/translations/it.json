@@ -55,5 +55,17 @@
     "abort": {
       "cannot_connect": "La guida di Sky non risponde. Riprova più tardi."
     }
+  },
+  "entity": {
+    "sensor": {
+      "player_programme": {
+        "name": "{player} programma"
+      }
+    },
+    "binary_sensor": {
+      "player_film": {
+        "name": "{player} film"
+      }
+    }
   }
 }
