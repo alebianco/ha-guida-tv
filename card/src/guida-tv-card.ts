@@ -5,11 +5,18 @@ import { dayStyles, programmeKey, renderDay } from "./day-view";
 import { openingProgramme } from "./filter";
 import { nowStyles, renderNow } from "./now-view";
 import { t, type StringKey } from "./strings";
+import { guideDay } from "./time";
 import type { CardConfig, ChannelDict, HomeAssistant, ProgrammeDict, View } from "./types";
 
 const VIEWS: View[] = ["now", "today", "tomorrow"];
 const TICK_MS = 60_000;
 const RELOAD_MS = 60 * 60_000;
+/** The integration fetches the new guide day at 06:05; the card turns its day after that. */
+const ROLLOVER_LAG_MS = 10 * 60_000;
+
+function cardDay(at: Date): string {
+  return guideDay(new Date(at.getTime() - ROLLOVER_LAG_MS));
+}
 
 export class GuidaTvCard extends LitElement {
   static properties = {
@@ -40,6 +47,7 @@ export class GuidaTvCard extends LitElement {
   _now = new Date();
   private _timer?: ReturnType<typeof setInterval>;
   private _loadedAt = 0;
+  private _loadedDay = "";
   private _loading = false;
 
   static getStubConfig(): Partial<CardConfig> {
@@ -67,7 +75,8 @@ export class GuidaTvCard extends LitElement {
     this._now = new Date();
     this._timer = setInterval(() => {
       this._now = new Date();
-      if (Date.now() - this._loadedAt > RELOAD_MS) void this._load();
+      // Reload hourly, and when the guide day has turned (just after 06:05) so Today is today.
+      if (Date.now() - this._loadedAt > RELOAD_MS || cardDay(this._now) !== this._loadedDay) void this._load();
     }, TICK_MS);
   }
 
@@ -98,9 +107,11 @@ export class GuidaTvCard extends LitElement {
       this._channels = channels;
       this._error = undefined;
       this._loadedAt = Date.now();
+      this._loadedDay = cardDay(new Date());
     } catch (err) {
       this._error = (err as { code?: string }).code === "not_loaded" ? "not_loaded" : String((err as Error).message ?? err);
       this._loadedAt = Date.now() - RELOAD_MS + 5 * 60_000; // try again in five minutes
+      this._loadedDay = cardDay(new Date());
     } finally {
       this._loading = false;
     }

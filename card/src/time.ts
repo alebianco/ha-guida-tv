@@ -28,3 +28,12 @@ export function section(at: Date): Section {
 export function clock(at: Date): string {
   return romeTime.format(at);
 }
+
+const romeDate = new Intl.DateTimeFormat("en-CA", { timeZone: GUIDE_TZ, year: "numeric", month: "2-digit", day: "2-digit" });
+
+/** The guide day (06:00 to 06:00 in Rome) a moment belongs to, as "YYYY-MM-DD". */
+export function guideDay(at: Date): string {
+  const hour = Number(romeHour.format(at));
+  // Before 06:00 the guide day is the calendar day before; 12 hours back lands safely on it.
+  return romeDate.format(hour < 6 ? new Date(at.getTime() - 12 * 3600_000) : at);
+}

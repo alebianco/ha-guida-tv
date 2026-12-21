@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { progress, section } from "../src/time";
+import { guideDay, progress, section } from "../src/time";
 
 // Dune on Italia 1, from the fixture.
 const START = new Date("2026-12-21T20:31:34Z");
@@ -39,5 +39,17 @@ describe("section, in Rome time", () => {
     expect(section(new Date("2027-03-28T04:00:00Z"))).toBe("morning"); // 06:00 CEST
     expect(section(new Date("2027-03-28T16:00:00Z"))).toBe("evening"); // 18:00 CEST
     expect(section(new Date("2027-03-28T03:59:00Z"))).toBe("night"); // 05:59 CEST
+  });
+});
+
+describe("guideDay", () => {
+  test.each([
+    ["2026-12-21T23:30:00Z", "2026-12-21"], // 00:30 in Rome still belongs to the 21st
+    ["2026-12-22T04:59:59Z", "2026-12-21"], // 05:59:59
+    ["2026-12-22T05:00:00Z", "2026-12-22"], // 06:00
+    ["2027-03-28T03:59:00Z", "2027-03-27"], // 05:59 CEST
+    ["2027-03-28T04:00:00Z", "2027-03-28"], // 06:00 CEST
+  ])("%s is the guide day of %s", (at, day) => {
+    expect(guideDay(new Date(at))).toBe(day);
   });
 });
