@@ -1,23 +1,23 @@
-var U=globalThis,M=U.ShadowRoot&&(U.ShadyCSS===void 0||U.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,z=Symbol(),et=new WeakMap,C=class{constructor(t,e,s){if(this._$cssResult$=!0,s!==z)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=t,this.t=e}get styleSheet(){let t=this.o,e=this.t;if(M&&t===void 0){let s=e!==void 0&&e.length===1;s&&(t=et.get(e)),t===void 0&&((this.o=t=new CSSStyleSheet).replaceSync(this.cssText),s&&et.set(e,t))}return t}toString(){return this.cssText}},st=o=>new C(typeof o=="string"?o:o+"",void 0,z),E=(o,...t)=>{let e=o.length===1?o[0]:t.reduce((s,i,r)=>s+(n=>{if(n._$cssResult$===!0)return n.cssText;if(typeof n=="number")return n;throw Error("Value passed to 'css' function must be a 'css' function result: "+n+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(i)+o[r+1],o[0]);return new C(e,o,z)},ot=(o,t)=>{if(M)o.adoptedStyleSheets=t.map(e=>e instanceof CSSStyleSheet?e:e.styleSheet);else for(let e of t){let s=document.createElement("style"),i=U.litNonce;i!==void 0&&s.setAttribute("nonce",i),s.textContent=e.cssText,o.appendChild(s)}},V=M?o=>o:o=>o instanceof CSSStyleSheet?(t=>{let e="";for(let s of t.cssRules)e+=s.cssText;return st(e)})(o):o;var{is:Tt,defineProperty:kt,getOwnPropertyDescriptor:Rt,getOwnPropertyNames:Nt,getOwnPropertySymbols:Ot,getPrototypeOf:Ut}=Object,H=globalThis,it=H.trustedTypes,Mt=it?it.emptyScript:"",Ht=H.reactiveElementPolyfillSupport,D=(o,t)=>o,j={toAttribute(o,t){switch(t){case Boolean:o=o?Mt:null;break;case Object:case Array:o=o==null?o:JSON.stringify(o)}return o},fromAttribute(o,t){let e=o;switch(t){case Boolean:e=o!==null;break;case Number:e=o===null?null:Number(o);break;case Object:case Array:try{e=JSON.parse(o)}catch{e=null}}return e}},nt=(o,t)=>!Tt(o,t),rt={attribute:!0,type:String,converter:j,reflect:!1,useDefault:!1,hasChanged:nt};Symbol.metadata??=Symbol("metadata"),H.litPropertyMetadata??=new WeakMap;var m=class extends HTMLElement{static addInitializer(t){this._$Ei(),(this.l??=[]).push(t)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(t,e=rt){if(e.state&&(e.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(t)&&((e=Object.create(e)).wrapped=!0),this.elementProperties.set(t,e),!e.noAccessor){let s=Symbol(),i=this.getPropertyDescriptor(t,s,e);i!==void 0&&kt(this.prototype,t,i)}}static getPropertyDescriptor(t,e,s){let{get:i,set:r}=Rt(this.prototype,t)??{get(){return this[e]},set(n){this[e]=n}};return{get:i,set(n){let l=i?.call(this);r?.call(this,n),this.requestUpdate(t,l,s)},configurable:!0,enumerable:!0}}static getPropertyOptions(t){return this.elementProperties.get(t)??rt}static _$Ei(){if(this.hasOwnProperty(D("elementProperties")))return;let t=Ut(this);t.finalize(),t.l!==void 0&&(this.l=[...t.l]),this.elementProperties=new Map(t.elementProperties)}static finalize(){if(this.hasOwnProperty(D("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(D("properties"))){let e=this.properties,s=[...Nt(e),...Ot(e)];for(let i of s)this.createProperty(i,e[i])}let t=this[Symbol.metadata];if(t!==null){let e=litPropertyMetadata.get(t);if(e!==void 0)for(let[s,i]of e)this.elementProperties.set(s,i)}this._$Eh=new Map;for(let[e,s]of this.elementProperties){let i=this._$Eu(e,s);i!==void 0&&this._$Eh.set(i,e)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(t){let e=[];if(Array.isArray(t)){let s=new Set(t.flat(1/0).reverse());for(let i of s)e.unshift(V(i))}else t!==void 0&&e.push(V(t));return e}static _$Eu(t,e){let s=e.attribute;return s===!1?void 0:typeof s=="string"?s:typeof t=="string"?t.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(t=>this.enableUpdating=t),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(t=>t(this))}addController(t){(this._$EO??=new Set).add(t),this.renderRoot!==void 0&&this.isConnected&&t.hostConnected?.()}removeController(t){this._$EO?.delete(t)}_$E_(){let t=new Map,e=this.constructor.elementProperties;for(let s of e.keys())this.hasOwnProperty(s)&&(t.set(s,this[s]),delete this[s]);t.size>0&&(this._$Ep=t)}createRenderRoot(){let t=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return ot(t,this.constructor.elementStyles),t}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(t=>t.hostConnected?.())}enableUpdating(t){}disconnectedCallback(){this._$EO?.forEach(t=>t.hostDisconnected?.())}attributeChangedCallback(t,e,s){this._$AK(t,s)}_$ET(t,e){let s=this.constructor.elementProperties.get(t),i=this.constructor._$Eu(t,s);if(i!==void 0&&s.reflect===!0){let r=(s.converter?.toAttribute!==void 0?s.converter:j).toAttribute(e,s.type);this._$Em=t,r==null?this.removeAttribute(i):this.setAttribute(i,r),this._$Em=null}}_$AK(t,e){let s=this.constructor,i=s._$Eh.get(t);if(i!==void 0&&this._$Em!==i){let r=s.getPropertyOptions(i),n=typeof r.converter=="function"?{fromAttribute:r.converter}:r.converter?.fromAttribute!==void 0?r.converter:j;this._$Em=i;let l=n.fromAttribute(e,r.type);this[i]=l??this._$Ej?.get(i)??l,this._$Em=null}}requestUpdate(t,e,s,i=!1,r){if(t!==void 0){let n=this.constructor;if(i===!1&&(r=this[t]),s??=n.getPropertyOptions(t),!((s.hasChanged??nt)(r,e)||s.useDefault&&s.reflect&&r===this._$Ej?.get(t)&&!this.hasAttribute(n._$Eu(t,s))))return;this.C(t,e,s)}this.isUpdatePending===!1&&(this._$ES=this._$EP())}C(t,e,{useDefault:s,reflect:i,wrapped:r},n){s&&!(this._$Ej??=new Map).has(t)&&(this._$Ej.set(t,n??e??this[t]),r!==!0||n!==void 0)||(this._$AL.has(t)||(this.hasUpdated||s||(e=void 0),this._$AL.set(t,e)),i===!0&&this._$Em!==t&&(this._$Eq??=new Set).add(t))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(e){Promise.reject(e)}let t=this.scheduleUpdate();return t!=null&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(let[i,r]of this._$Ep)this[i]=r;this._$Ep=void 0}let s=this.constructor.elementProperties;if(s.size>0)for(let[i,r]of s){let{wrapped:n}=r,l=this[i];n!==!0||this._$AL.has(i)||l===void 0||this.C(i,void 0,r,l)}}let t=!1,e=this._$AL;try{t=this.shouldUpdate(e),t?(this.willUpdate(e),this._$EO?.forEach(s=>s.hostUpdate?.()),this.update(e)):this._$EM()}catch(s){throw t=!1,this._$EM(),s}t&&this._$AE(e)}willUpdate(t){}_$AE(t){this._$EO?.forEach(e=>e.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(t)),this.updated(t)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(t){return!0}update(t){this._$Eq&&=this._$Eq.forEach(e=>this._$ET(e,this[e])),this._$EM()}updated(t){}firstUpdated(t){}};m.elementStyles=[],m.shadowRootOptions={mode:"open"},m[D("elementProperties")]=new Map,m[D("finalized")]=new Map,Ht?.({ReactiveElement:m}),(H.reactiveElementVersions??=[]).push("2.1.2");var Z=globalThis,at=o=>o,L=Z.trustedTypes,lt=L?L.createPolicy("lit-html",{createHTML:o=>o}):void 0,gt="$lit$",_=`lit$${Math.random().toFixed(9).slice(2)}$`,mt="?"+_,Lt=`<${mt}>`,w=document,T=()=>w.createComment(""),k=o=>o===null||typeof o!="object"&&typeof o!="function",J=Array.isArray,It=o=>J(o)||typeof o?.[Symbol.iterator]=="function",B=`[ 	
-\f\r]`,P=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,ht=/-->/g,dt=/>/g,y=RegExp(`>|${B}(?:([^\\s"'>=/]+)(${B}*=${B}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`,"g"),ct=/'/g,pt=/"/g,ft=/^(?:script|style|textarea|title)$/i,Y=o=>(t,...e)=>({_$litType$:o,strings:t,values:e}),u=Y(1),ee=Y(2),se=Y(3),A=Symbol.for("lit-noChange"),d=Symbol.for("lit-nothing"),ut=new WeakMap,v=w.createTreeWalker(w,129);function _t(o,t){if(!J(o)||!o.hasOwnProperty("raw"))throw Error("invalid template strings array");return lt!==void 0?lt.createHTML(t):t}var zt=(o,t)=>{let e=o.length-1,s=[],i,r=t===2?"<svg>":t===3?"<math>":"",n=P;for(let l=0;l<e;l++){let a=o[l],c,p,h=-1,g=0;for(;g<a.length&&(n.lastIndex=g,p=n.exec(a),p!==null);)g=n.lastIndex,n===P?p[1]==="!--"?n=ht:p[1]!==void 0?n=dt:p[2]!==void 0?(ft.test(p[2])&&(i=RegExp("</"+p[2],"g")),n=y):p[3]!==void 0&&(n=y):n===y?p[0]===">"?(n=i??P,h=-1):p[1]===void 0?h=-2:(h=n.lastIndex-p[2].length,c=p[1],n=p[3]===void 0?y:p[3]==='"'?pt:ct):n===pt||n===ct?n=y:n===ht||n===dt?n=P:(n=y,i=void 0);let f=n===y&&o[l+1].startsWith("/>")?" ":"";r+=n===P?a+Lt:h>=0?(s.push(c),a.slice(0,h)+gt+a.slice(h)+_+f):a+_+(h===-2?l:f)}return[_t(o,r+(o[e]||"<?>")+(t===2?"</svg>":t===3?"</math>":"")),s]},R=class o{constructor({strings:t,_$litType$:e},s){let i;this.parts=[];let r=0,n=0,l=t.length-1,a=this.parts,[c,p]=zt(t,e);if(this.el=o.createElement(c,s),v.currentNode=this.el.content,e===2||e===3){let h=this.el.content.firstChild;h.replaceWith(...h.childNodes)}for(;(i=v.nextNode())!==null&&a.length<l;){if(i.nodeType===1){if(i.hasAttributes())for(let h of i.getAttributeNames())if(h.endsWith(gt)){let g=p[n++],f=i.getAttribute(h).split(_),O=/([.?@])?(.*)/.exec(g);a.push({type:1,index:r,name:O[2],strings:f,ctor:O[1]==="."?G:O[1]==="?"?F:O[1]==="@"?K:x}),i.removeAttribute(h)}else h.startsWith(_)&&(a.push({type:6,index:r}),i.removeAttribute(h));if(ft.test(i.tagName)){let h=i.textContent.split(_),g=h.length-1;if(g>0){i.textContent=L?L.emptyScript:"";for(let f=0;f<g;f++)i.append(h[f],T()),v.nextNode(),a.push({type:2,index:++r});i.append(h[g],T())}}}else if(i.nodeType===8)if(i.data===mt)a.push({type:2,index:r});else{let h=-1;for(;(h=i.data.indexOf(_,h+1))!==-1;)a.push({type:7,index:r}),h+=_.length-1}r++}}static createElement(t,e){let s=w.createElement("template");return s.innerHTML=t,s}};function b(o,t,e=o,s){if(t===A)return t;let i=s!==void 0?e._$Co?.[s]:e._$Cl,r=k(t)?void 0:t._$litDirective$;return i?.constructor!==r&&(i?._$AO?.(!1),r===void 0?i=void 0:(i=new r(o),i._$AT(o,e,s)),s!==void 0?(e._$Co??=[])[s]=i:e._$Cl=i),i!==void 0&&(t=b(o,i._$AS(o,t.values),i,s)),t}var W=class{constructor(t,e){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=e}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){let{el:{content:e},parts:s}=this._$AD,i=(t?.creationScope??w).importNode(e,!0);v.currentNode=i;let r=v.nextNode(),n=0,l=0,a=s[0];for(;a!==void 0;){if(n===a.index){let c;a.type===2?c=new N(r,r.nextSibling,this,t):a.type===1?c=new a.ctor(r,a.name,a.strings,this,t):a.type===6&&(c=new q(r,this,t)),this._$AV.push(c),a=s[++l]}n!==a?.index&&(r=v.nextNode(),n++)}return v.currentNode=w,i}p(t){let e=0;for(let s of this._$AV)s!==void 0&&(s.strings!==void 0?(s._$AI(t,s,e),e+=s.strings.length-2):s._$AI(t[e])),e++}},N=class o{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(t,e,s,i){this.type=2,this._$AH=d,this._$AN=void 0,this._$AA=t,this._$AB=e,this._$AM=s,this.options=i,this._$Cv=i?.isConnected??!0}get parentNode(){let t=this._$AA.parentNode,e=this._$AM;return e!==void 0&&t?.nodeType===11&&(t=e.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,e=this){t=b(this,t,e),k(t)?t===d||t==null||t===""?(this._$AH!==d&&this._$AR(),this._$AH=d):t!==this._$AH&&t!==A&&this._(t):t._$litType$!==void 0?this.$(t):t.nodeType!==void 0?this.T(t):It(t)?this.k(t):this._(t)}O(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}T(t){this._$AH!==t&&(this._$AR(),this._$AH=this.O(t))}_(t){this._$AH!==d&&k(this._$AH)?this._$AA.nextSibling.data=t:this.T(w.createTextNode(t)),this._$AH=t}$(t){let{values:e,_$litType$:s}=t,i=typeof s=="number"?this._$AC(t):(s.el===void 0&&(s.el=R.createElement(_t(s.h,s.h[0]),this.options)),s);if(this._$AH?._$AD===i)this._$AH.p(e);else{let r=new W(i,this),n=r.u(this.options);r.p(e),this.T(n),this._$AH=r}}_$AC(t){let e=ut.get(t.strings);return e===void 0&&ut.set(t.strings,e=new R(t)),e}k(t){J(this._$AH)||(this._$AH=[],this._$AR());let e=this._$AH,s,i=0;for(let r of t)i===e.length?e.push(s=new o(this.O(T()),this.O(T()),this,this.options)):s=e[i],s._$AI(r),i++;i<e.length&&(this._$AR(s&&s._$AB.nextSibling,i),e.length=i)}_$AR(t=this._$AA.nextSibling,e){for(this._$AP?.(!1,!0,e);t!==this._$AB;){let s=at(t).nextSibling;at(t).remove(),t=s}}setConnected(t){this._$AM===void 0&&(this._$Cv=t,this._$AP?.(t))}},x=class{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(t,e,s,i,r){this.type=1,this._$AH=d,this._$AN=void 0,this.element=t,this.name=e,this._$AM=i,this.options=r,s.length>2||s[0]!==""||s[1]!==""?(this._$AH=Array(s.length-1).fill(new String),this.strings=s):this._$AH=d}_$AI(t,e=this,s,i){let r=this.strings,n=!1;if(r===void 0)t=b(this,t,e,0),n=!k(t)||t!==this._$AH&&t!==A,n&&(this._$AH=t);else{let l=t,a,c;for(t=r[0],a=0;a<r.length-1;a++)c=b(this,l[s+a],e,a),c===A&&(c=this._$AH[a]),n||=!k(c)||c!==this._$AH[a],c===d?t=d:t!==d&&(t+=(c??"")+r[a+1]),this._$AH[a]=c}n&&!i&&this.j(t)}j(t){t===d?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"")}},G=class extends x{constructor(){super(...arguments),this.type=3}j(t){this.element[this.name]=t===d?void 0:t}},F=class extends x{constructor(){super(...arguments),this.type=4}j(t){this.element.toggleAttribute(this.name,!!t&&t!==d)}},K=class extends x{constructor(t,e,s,i,r){super(t,e,s,i,r),this.type=5}_$AI(t,e=this){if((t=b(this,t,e,0)??d)===A)return;let s=this._$AH,i=t===d&&s!==d||t.capture!==s.capture||t.once!==s.once||t.passive!==s.passive,r=t!==d&&(s===d||i);i&&this.element.removeEventListener(this.name,this,s),r&&this.element.addEventListener(this.name,this,t),this._$AH=t}handleEvent(t){typeof this._$AH=="function"?this._$AH.call(this.options?.host??this.element,t):this._$AH.handleEvent(t)}},q=class{constructor(t,e,s){this.element=t,this.type=6,this._$AN=void 0,this._$AM=e,this.options=s}get _$AU(){return this._$AM._$AU}_$AI(t){b(this,t)}};var Vt=Z.litHtmlPolyfillSupport;Vt?.(R,N),(Z.litHtmlVersions??=[]).push("3.3.3");var $t=(o,t,e)=>{let s=e?.renderBefore??t,i=s._$litPart$;if(i===void 0){let r=e?.renderBefore??null;s._$litPart$=i=new N(t.insertBefore(T(),r),r,void 0,e??{})}return i._$AI(o),i};var Q=globalThis,$=class extends m{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){let t=super.createRenderRoot();return this.renderOptions.renderBefore??=t.firstChild,t}update(t){let e=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(t),this._$Do=$t(e,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return A}};$._$litElement$=!0,$.finalized=!0,Q.litElementHydrateSupport?.({LitElement:$});var jt=Q.litElementPolyfillSupport;jt?.({LitElement:$});(Q.litElementVersions??=[]).push("4.2.2");function yt(o,t,e){let s=e.getTime(),i=o.filter(a=>a.channel_id===t),r=i.find(a=>Date.parse(a.start)<=s&&s<Date.parse(a.end))??null,n=r?Date.parse(r.end):s,l=i.find(a=>a!==r&&Date.parse(a.start)>=n)??null;return{now:r,next:l}}function vt(o,t){let e=o.find(s=>s.name===t);return e?[e,...o.filter(s=>s!==e)]:o}function wt(o){if(!o)return null;if(o.startsWith("sensor.guida_tv_"))return o;let t=o.split(".",2)[1];return t?`sensor.guida_tv_${t}_programme`:null}var Bt=["film","fiction","entertainment","news","sport","documentary","kids","other"],Wt={film:{light:"#257de0",dark:"#338ced"},fiction:{light:"#f47230",dark:"#e76624"},entertainment:{light:"#00b894",dark:"#00a888"},news:{light:"#f2a600",dark:"#d28e05"},sport:{light:"#ee7fac",dark:"#e24d8b"},documentary:{light:"#008a17",dark:"#0aac23"},kids:{light:"#6a4ce2",dark:"#9887ef"},other:{light:"#9c9c9c",dark:"#6b6b6b"}},Gt={en:{film:"Film",fiction:"Fiction",entertainment:"Entertainment",news:"News",sport:"Sport",documentary:"Documentary",kids:"Kids",other:"Other"},it:{film:"Film",fiction:"Fiction",entertainment:"Intrattenimento",news:"Informazione",sport:"Sport",documentary:"Documentari",kids:"Ragazzi",other:"Altro"}};function At(o){return Bt.includes(o)}function St(o,t){let e=Wt[At(o)?o:"other"];return t?e.dark:e.light}function bt(o,t){return Gt[t.startsWith("it")?"it":"en"][At(o)?o:"other"]}var Ft={en:{next:"Next",followed:"On TV",nothing:"No programme",loading:"Loading the guide\u2026",not_loaded:"Guida TV is not set up, or has no guide yet.",now:"Now",today:"Today",tomorrow:"Tomorrow"},it:{next:"Poi",followed:"Sulla TV",nothing:"Nessun programma",loading:"Carico la guida\u2026",not_loaded:"Guida TV non \xE8 configurata o non ha ancora una guida.",now:"Ora",today:"Oggi",tomorrow:"Domani"}};function S(o,t){return Ft[o.startsWith("it")?"it":"en"][t]}var xt="Europe/Rome",$e=new Intl.DateTimeFormat("en-GB",{timeZone:xt,hour:"numeric",hourCycle:"h23"}),Kt=new Intl.DateTimeFormat("it-IT",{timeZone:xt,hour:"2-digit",minute:"2-digit"});function X(o,t,e){let s=t.getTime()-o.getTime();return s<=0?e>=o?1:0:Math.min(1,Math.max(0,(e.getTime()-o.getTime())/s))}function I(o){return Kt.format(o)}function qt(o,t){let e=(t?o.logo_dark:o.logo)??o.logo??o.logo_dark;return e?u`<img class="logo" src=${e} alt=${o.name} title=${o.name} loading="lazy" />`:u`<span class="logo text" title=${o.name}>${o.name}</span>`}function Zt(o,t){let{now:e,next:s}=yt(t.programmes,o.id,t.now),i=St(e?.category??"other",t.dark),r=o.id===t.followed;return u`
-    <div class="row ${r?"followed":""}" style="--category: ${i}">
-      ${qt(o,t.dark)}
+var L=globalThis,z=L.ShadowRoot&&(L.ShadyCSS===void 0||L.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,W=Symbol(),ct=new WeakMap,k=class{constructor(t,e,r){if(this._$cssResult$=!0,r!==W)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=t,this.t=e}get styleSheet(){let t=this.o,e=this.t;if(z&&t===void 0){let r=e!==void 0&&e.length===1;r&&(t=ct.get(e)),t===void 0&&((this.o=t=new CSSStyleSheet).replaceSync(this.cssText),r&&ct.set(e,t))}return t}toString(){return this.cssText}},dt=o=>new k(typeof o=="string"?o:o+"",void 0,W),w=(o,...t)=>{let e=o.length===1?o[0]:t.reduce((r,i,s)=>r+(n=>{if(n._$cssResult$===!0)return n.cssText;if(typeof n=="number")return n;throw Error("Value passed to 'css' function must be a 'css' function result: "+n+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(i)+o[s+1],o[0]);return new k(e,o,W)},ht=(o,t)=>{if(z)o.adoptedStyleSheets=t.map(e=>e instanceof CSSStyleSheet?e:e.styleSheet);else for(let e of t){let r=document.createElement("style"),i=L.litNonce;i!==void 0&&r.setAttribute("nonce",i),r.textContent=e.cssText,o.appendChild(r)}},q=z?o=>o:o=>o instanceof CSSStyleSheet?(t=>{let e="";for(let r of t.cssRules)e+=r.cssText;return dt(e)})(o):o;var{is:zt,defineProperty:Vt,getOwnPropertyDescriptor:jt,getOwnPropertyNames:Bt,getOwnPropertySymbols:Wt,getPrototypeOf:qt}=Object,V=globalThis,pt=V.trustedTypes,Gt=pt?pt.emptyScript:"",Kt=V.reactiveElementPolyfillSupport,P=(o,t)=>o,G={toAttribute(o,t){switch(t){case Boolean:o=o?Gt:null;break;case Object:case Array:o=o==null?o:JSON.stringify(o)}return o},fromAttribute(o,t){let e=o;switch(t){case Boolean:e=o!==null;break;case Number:e=o===null?null:Number(o);break;case Object:case Array:try{e=JSON.parse(o)}catch{e=null}}return e}},ut=(o,t)=>!zt(o,t),gt={attribute:!0,type:String,converter:G,reflect:!1,useDefault:!1,hasChanged:ut};Symbol.metadata??=Symbol("metadata"),V.litPropertyMetadata??=new WeakMap;var f=class extends HTMLElement{static addInitializer(t){this._$Ei(),(this.l??=[]).push(t)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(t,e=gt){if(e.state&&(e.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(t)&&((e=Object.create(e)).wrapped=!0),this.elementProperties.set(t,e),!e.noAccessor){let r=Symbol(),i=this.getPropertyDescriptor(t,r,e);i!==void 0&&Vt(this.prototype,t,i)}}static getPropertyDescriptor(t,e,r){let{get:i,set:s}=jt(this.prototype,t)??{get(){return this[e]},set(n){this[e]=n}};return{get:i,set(n){let l=i?.call(this);s?.call(this,n),this.requestUpdate(t,l,r)},configurable:!0,enumerable:!0}}static getPropertyOptions(t){return this.elementProperties.get(t)??gt}static _$Ei(){if(this.hasOwnProperty(P("elementProperties")))return;let t=qt(this);t.finalize(),t.l!==void 0&&(this.l=[...t.l]),this.elementProperties=new Map(t.elementProperties)}static finalize(){if(this.hasOwnProperty(P("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(P("properties"))){let e=this.properties,r=[...Bt(e),...Wt(e)];for(let i of r)this.createProperty(i,e[i])}let t=this[Symbol.metadata];if(t!==null){let e=litPropertyMetadata.get(t);if(e!==void 0)for(let[r,i]of e)this.elementProperties.set(r,i)}this._$Eh=new Map;for(let[e,r]of this.elementProperties){let i=this._$Eu(e,r);i!==void 0&&this._$Eh.set(i,e)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(t){let e=[];if(Array.isArray(t)){let r=new Set(t.flat(1/0).reverse());for(let i of r)e.unshift(q(i))}else t!==void 0&&e.push(q(t));return e}static _$Eu(t,e){let r=e.attribute;return r===!1?void 0:typeof r=="string"?r:typeof t=="string"?t.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(t=>this.enableUpdating=t),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(t=>t(this))}addController(t){(this._$EO??=new Set).add(t),this.renderRoot!==void 0&&this.isConnected&&t.hostConnected?.()}removeController(t){this._$EO?.delete(t)}_$E_(){let t=new Map,e=this.constructor.elementProperties;for(let r of e.keys())this.hasOwnProperty(r)&&(t.set(r,this[r]),delete this[r]);t.size>0&&(this._$Ep=t)}createRenderRoot(){let t=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return ht(t,this.constructor.elementStyles),t}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(t=>t.hostConnected?.())}enableUpdating(t){}disconnectedCallback(){this._$EO?.forEach(t=>t.hostDisconnected?.())}attributeChangedCallback(t,e,r){this._$AK(t,r)}_$ET(t,e){let r=this.constructor.elementProperties.get(t),i=this.constructor._$Eu(t,r);if(i!==void 0&&r.reflect===!0){let s=(r.converter?.toAttribute!==void 0?r.converter:G).toAttribute(e,r.type);this._$Em=t,s==null?this.removeAttribute(i):this.setAttribute(i,s),this._$Em=null}}_$AK(t,e){let r=this.constructor,i=r._$Eh.get(t);if(i!==void 0&&this._$Em!==i){let s=r.getPropertyOptions(i),n=typeof s.converter=="function"?{fromAttribute:s.converter}:s.converter?.fromAttribute!==void 0?s.converter:G;this._$Em=i;let l=n.fromAttribute(e,s.type);this[i]=l??this._$Ej?.get(i)??l,this._$Em=null}}requestUpdate(t,e,r,i=!1,s){if(t!==void 0){let n=this.constructor;if(i===!1&&(s=this[t]),r??=n.getPropertyOptions(t),!((r.hasChanged??ut)(s,e)||r.useDefault&&r.reflect&&s===this._$Ej?.get(t)&&!this.hasAttribute(n._$Eu(t,r))))return;this.C(t,e,r)}this.isUpdatePending===!1&&(this._$ES=this._$EP())}C(t,e,{useDefault:r,reflect:i,wrapped:s},n){r&&!(this._$Ej??=new Map).has(t)&&(this._$Ej.set(t,n??e??this[t]),s!==!0||n!==void 0)||(this._$AL.has(t)||(this.hasUpdated||r||(e=void 0),this._$AL.set(t,e)),i===!0&&this._$Em!==t&&(this._$Eq??=new Set).add(t))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(e){Promise.reject(e)}let t=this.scheduleUpdate();return t!=null&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(let[i,s]of this._$Ep)this[i]=s;this._$Ep=void 0}let r=this.constructor.elementProperties;if(r.size>0)for(let[i,s]of r){let{wrapped:n}=s,l=this[i];n!==!0||this._$AL.has(i)||l===void 0||this.C(i,void 0,s,l)}}let t=!1,e=this._$AL;try{t=this.shouldUpdate(e),t?(this.willUpdate(e),this._$EO?.forEach(r=>r.hostUpdate?.()),this.update(e)):this._$EM()}catch(r){throw t=!1,this._$EM(),r}t&&this._$AE(e)}willUpdate(t){}_$AE(t){this._$EO?.forEach(e=>e.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(t)),this.updated(t)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(t){return!0}update(t){this._$Eq&&=this._$Eq.forEach(e=>this._$ET(e,this[e])),this._$EM()}updated(t){}firstUpdated(t){}};f.elementStyles=[],f.shadowRootOptions={mode:"open"},f[P("elementProperties")]=new Map,f[P("finalized")]=new Map,Kt?.({ReactiveElement:f}),(V.reactiveElementVersions??=[]).push("2.1.2");var X=globalThis,mt=o=>o,j=X.trustedTypes,ft=j?j.createPolicy("lit-html",{createHTML:o=>o}):void 0,bt="$lit$",_=`lit$${Math.random().toFixed(9).slice(2)}$`,xt="?"+_,Ft=`<${xt}>`,A=document,R=()=>A.createComment(""),N=o=>o===null||typeof o!="object"&&typeof o!="function",tt=Array.isArray,Zt=o=>tt(o)||typeof o?.[Symbol.iterator]=="function",K=`[ 	
+\f\r]`,T=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,yt=/-->/g,_t=/>/g,b=RegExp(`>|${K}(?:([^\\s"'>=/]+)(${K}*=${K}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`,"g"),$t=/'/g,vt=/"/g,At=/^(?:script|style|textarea|title)$/i,et=o=>(t,...e)=>({_$litType$:o,strings:t,values:e}),d=et(1),he=et(2),pe=et(3),C=Symbol.for("lit-noChange"),c=Symbol.for("lit-nothing"),wt=new WeakMap,x=A.createTreeWalker(A,129);function Ct(o,t){if(!tt(o)||!o.hasOwnProperty("raw"))throw Error("invalid template strings array");return ft!==void 0?ft.createHTML(t):t}var Jt=(o,t)=>{let e=o.length-1,r=[],i,s=t===2?"<svg>":t===3?"<math>":"",n=T;for(let l=0;l<e;l++){let a=o[l],p,g,h=-1,m=0;for(;m<a.length&&(n.lastIndex=m,g=n.exec(a),g!==null);)m=n.lastIndex,n===T?g[1]==="!--"?n=yt:g[1]!==void 0?n=_t:g[2]!==void 0?(At.test(g[2])&&(i=RegExp("</"+g[2],"g")),n=b):g[3]!==void 0&&(n=b):n===b?g[0]===">"?(n=i??T,h=-1):g[1]===void 0?h=-2:(h=n.lastIndex-g[2].length,p=g[1],n=g[3]===void 0?b:g[3]==='"'?vt:$t):n===vt||n===$t?n=b:n===yt||n===_t?n=T:(n=b,i=void 0);let y=n===b&&o[l+1].startsWith("/>")?" ":"";s+=n===T?a+Ft:h>=0?(r.push(p),a.slice(0,h)+bt+a.slice(h)+_+y):a+_+(h===-2?l:y)}return[Ct(o,s+(o[e]||"<?>")+(t===2?"</svg>":t===3?"</math>":"")),r]},O=class o{constructor({strings:t,_$litType$:e},r){let i;this.parts=[];let s=0,n=0,l=t.length-1,a=this.parts,[p,g]=Jt(t,e);if(this.el=o.createElement(p,r),x.currentNode=this.el.content,e===2||e===3){let h=this.el.content.firstChild;h.replaceWith(...h.childNodes)}for(;(i=x.nextNode())!==null&&a.length<l;){if(i.nodeType===1){if(i.hasAttributes())for(let h of i.getAttributeNames())if(h.endsWith(bt)){let m=g[n++],y=i.getAttribute(h).split(_),I=/([.?@])?(.*)/.exec(m);a.push({type:1,index:s,name:I[2],strings:y,ctor:I[1]==="."?Z:I[1]==="?"?J:I[1]==="@"?Y:E}),i.removeAttribute(h)}else h.startsWith(_)&&(a.push({type:6,index:s}),i.removeAttribute(h));if(At.test(i.tagName)){let h=i.textContent.split(_),m=h.length-1;if(m>0){i.textContent=j?j.emptyScript:"";for(let y=0;y<m;y++)i.append(h[y],R()),x.nextNode(),a.push({type:2,index:++s});i.append(h[m],R())}}}else if(i.nodeType===8)if(i.data===xt)a.push({type:2,index:s});else{let h=-1;for(;(h=i.data.indexOf(_,h+1))!==-1;)a.push({type:7,index:s}),h+=_.length-1}s++}}static createElement(t,e){let r=A.createElement("template");return r.innerHTML=t,r}};function S(o,t,e=o,r){if(t===C)return t;let i=r!==void 0?e._$Co?.[r]:e._$Cl,s=N(t)?void 0:t._$litDirective$;return i?.constructor!==s&&(i?._$AO?.(!1),s===void 0?i=void 0:(i=new s(o),i._$AT(o,e,r)),r!==void 0?(e._$Co??=[])[r]=i:e._$Cl=i),i!==void 0&&(t=S(o,i._$AS(o,t.values),i,r)),t}var F=class{constructor(t,e){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=e}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){let{el:{content:e},parts:r}=this._$AD,i=(t?.creationScope??A).importNode(e,!0);x.currentNode=i;let s=x.nextNode(),n=0,l=0,a=r[0];for(;a!==void 0;){if(n===a.index){let p;a.type===2?p=new M(s,s.nextSibling,this,t):a.type===1?p=new a.ctor(s,a.name,a.strings,this,t):a.type===6&&(p=new Q(s,this,t)),this._$AV.push(p),a=r[++l]}n!==a?.index&&(s=x.nextNode(),n++)}return x.currentNode=A,i}p(t){let e=0;for(let r of this._$AV)r!==void 0&&(r.strings!==void 0?(r._$AI(t,r,e),e+=r.strings.length-2):r._$AI(t[e])),e++}},M=class o{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(t,e,r,i){this.type=2,this._$AH=c,this._$AN=void 0,this._$AA=t,this._$AB=e,this._$AM=r,this.options=i,this._$Cv=i?.isConnected??!0}get parentNode(){let t=this._$AA.parentNode,e=this._$AM;return e!==void 0&&t?.nodeType===11&&(t=e.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,e=this){t=S(this,t,e),N(t)?t===c||t==null||t===""?(this._$AH!==c&&this._$AR(),this._$AH=c):t!==this._$AH&&t!==C&&this._(t):t._$litType$!==void 0?this.$(t):t.nodeType!==void 0?this.T(t):Zt(t)?this.k(t):this._(t)}O(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}T(t){this._$AH!==t&&(this._$AR(),this._$AH=this.O(t))}_(t){this._$AH!==c&&N(this._$AH)?this._$AA.nextSibling.data=t:this.T(A.createTextNode(t)),this._$AH=t}$(t){let{values:e,_$litType$:r}=t,i=typeof r=="number"?this._$AC(t):(r.el===void 0&&(r.el=O.createElement(Ct(r.h,r.h[0]),this.options)),r);if(this._$AH?._$AD===i)this._$AH.p(e);else{let s=new F(i,this),n=s.u(this.options);s.p(e),this.T(n),this._$AH=s}}_$AC(t){let e=wt.get(t.strings);return e===void 0&&wt.set(t.strings,e=new O(t)),e}k(t){tt(this._$AH)||(this._$AH=[],this._$AR());let e=this._$AH,r,i=0;for(let s of t)i===e.length?e.push(r=new o(this.O(R()),this.O(R()),this,this.options)):r=e[i],r._$AI(s),i++;i<e.length&&(this._$AR(r&&r._$AB.nextSibling,i),e.length=i)}_$AR(t=this._$AA.nextSibling,e){for(this._$AP?.(!1,!0,e);t!==this._$AB;){let r=mt(t).nextSibling;mt(t).remove(),t=r}}setConnected(t){this._$AM===void 0&&(this._$Cv=t,this._$AP?.(t))}},E=class{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(t,e,r,i,s){this.type=1,this._$AH=c,this._$AN=void 0,this.element=t,this.name=e,this._$AM=i,this.options=s,r.length>2||r[0]!==""||r[1]!==""?(this._$AH=Array(r.length-1).fill(new String),this.strings=r):this._$AH=c}_$AI(t,e=this,r,i){let s=this.strings,n=!1;if(s===void 0)t=S(this,t,e,0),n=!N(t)||t!==this._$AH&&t!==C,n&&(this._$AH=t);else{let l=t,a,p;for(t=s[0],a=0;a<s.length-1;a++)p=S(this,l[r+a],e,a),p===C&&(p=this._$AH[a]),n||=!N(p)||p!==this._$AH[a],p===c?t=c:t!==c&&(t+=(p??"")+s[a+1]),this._$AH[a]=p}n&&!i&&this.j(t)}j(t){t===c?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"")}},Z=class extends E{constructor(){super(...arguments),this.type=3}j(t){this.element[this.name]=t===c?void 0:t}},J=class extends E{constructor(){super(...arguments),this.type=4}j(t){this.element.toggleAttribute(this.name,!!t&&t!==c)}},Y=class extends E{constructor(t,e,r,i,s){super(t,e,r,i,s),this.type=5}_$AI(t,e=this){if((t=S(this,t,e,0)??c)===C)return;let r=this._$AH,i=t===c&&r!==c||t.capture!==r.capture||t.once!==r.once||t.passive!==r.passive,s=t!==c&&(r===c||i);i&&this.element.removeEventListener(this.name,this,r),s&&this.element.addEventListener(this.name,this,t),this._$AH=t}handleEvent(t){typeof this._$AH=="function"?this._$AH.call(this.options?.host??this.element,t):this._$AH.handleEvent(t)}},Q=class{constructor(t,e,r){this.element=t,this.type=6,this._$AN=void 0,this._$AM=e,this.options=r}get _$AU(){return this._$AM._$AU}_$AI(t){S(this,t)}};var Yt=X.litHtmlPolyfillSupport;Yt?.(O,M),(X.litHtmlVersions??=[]).push("3.3.3");var St=(o,t,e)=>{let r=e?.renderBefore??t,i=r._$litPart$;if(i===void 0){let s=e?.renderBefore??null;r._$litPart$=i=new M(t.insertBefore(R(),s),s,void 0,e??{})}return i._$AI(o),i};var ot=globalThis,$=class extends f{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){let t=super.createRenderRoot();return this.renderOptions.renderBefore??=t.firstChild,t}update(t){let e=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(t),this._$Do=St(e,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return C}};$._$litElement$=!0,$.finalized=!0,ot.litElementHydrateSupport?.({LitElement:$});var Qt=ot.litElementPolyfillSupport;Qt?.({LitElement:$});(ot.litElementVersions??=[]).push("4.2.2");function Et(o,t,e){let r=e.getTime(),i=o.filter(a=>a.channel_id===t),s=i.find(a=>Date.parse(a.start)<=r&&r<Date.parse(a.end))??null,n=s?Date.parse(s.end):r,l=i.find(a=>a!==s&&Date.parse(a.start)>=n)??null;return{now:s,next:l}}function Dt(o,t){let e=o.find(r=>r.name===t);return e?[e,...o.filter(r=>r!==e)]:o}function kt(o){if(!o)return null;if(o.startsWith("sensor.guida_tv_"))return o;let t=o.split(".",2)[1];return t?`sensor.guida_tv_${t}_programme`:null}var rt=["film","fiction","entertainment","news","sport","documentary","kids","other"],Xt={film:{light:"#257de0",dark:"#338ced"},fiction:{light:"#f47230",dark:"#e76624"},entertainment:{light:"#00b894",dark:"#00a888"},news:{light:"#f2a600",dark:"#d28e05"},sport:{light:"#ee7fac",dark:"#e24d8b"},documentary:{light:"#008a17",dark:"#0aac23"},kids:{light:"#6a4ce2",dark:"#9887ef"},other:{light:"#9c9c9c",dark:"#6b6b6b"}},te={en:{film:"Film",fiction:"Fiction",entertainment:"Entertainment",news:"News",sport:"Sport",documentary:"Documentary",kids:"Kids",other:"Other"},it:{film:"Film",fiction:"Fiction",entertainment:"Intrattenimento",news:"Informazione",sport:"Sport",documentary:"Documentari",kids:"Ragazzi",other:"Altro"}};function Pt(o){return rt.includes(o)}function U(o,t){let e=Xt[Pt(o)?o:"other"];return t?e.dark:e.light}function H(o,t){return te[t.startsWith("it")?"it":"en"][Pt(o)?o:"other"]}var D=["morning","afternoon","evening","night"],Tt="Europe/Rome",ee=new Intl.DateTimeFormat("en-GB",{timeZone:Tt,hour:"numeric",hourCycle:"h23"}),oe=new Intl.DateTimeFormat("it-IT",{timeZone:Tt,hour:"2-digit",minute:"2-digit"});function it(o,t,e){let r=t.getTime()-o.getTime();return r<=0?e>=o?1:0:Math.min(1,Math.max(0,(e.getTime()-o.getTime())/r))}function Rt(o){let t=Number(ee.format(o));return t<6?"night":t<12?"morning":t<18?"afternoon":"evening"}function v(o){return oe.format(o)}function st(o,t){return o.filter(e=>t===null||e.category===t).sort((e,r)=>Date.parse(e.start)-Date.parse(r.start)||e.channel_id-r.channel_id)}function Nt(o){let t=Object.fromEntries(D.map(r=>[r,[]])),e=!1;for(let r of o){let i=Rt(new Date(r.start));i!=="night"&&(e=!0),t[i==="night"&&!e?"morning":i].push(r)}return t}function Ot(o,t,e,r){let i=r.getTime();return st(o,e).find(s=>Date.parse(s.end)>i&&(e!==null||s.channel_id===t))}var re={en:{next:"Next",followed:"On TV",nothing:"No programme",loading:"Loading the guide\u2026",not_loaded:"Guida TV is not set up, or has no guide yet.",now:"Now",today:"Today",tomorrow:"Tomorrow",morning:"Morning",afternoon:"Afternoon",evening:"Evening",night:"Night",empty:"Nothing here.",views:"Views",categories:"Categories",channels:"Channels",sections:"Sections"},it:{next:"Poi",followed:"Sulla TV",nothing:"Nessun programma",loading:"Carico la guida\u2026",not_loaded:"Guida TV non \xE8 configurata o non ha ancora una guida.",now:"Ora",today:"Oggi",tomorrow:"Domani",morning:"Mattina",afternoon:"Pomeriggio",evening:"Sera",night:"Notte",empty:"Niente qui.",views:"Viste",categories:"Categorie",channels:"Canali",sections:"Fasce"}};function u(o,t){return re[o.startsWith("it")?"it":"en"][t]}function B(o,t){let e=(t?o.logo_dark:o.logo)??o.logo??o.logo_dark;return e?d`<img class="logo" src=${e} alt=${o.name} title=${o.name} loading="lazy" />`:d`<span class="logo text" title=${o.name}>${o.name}</span>`}function ie(o,t){let{now:e,next:r}=Et(t.programmes,o.id,t.now),i=U(e?.category??"other",t.dark),s=o.id===t.followed;return d`
+    <div class="row ${s?"followed":""}" style="--category: ${i}">
+      ${B(o,t.dark)}
       <div class="body">
-        ${e?u`
+        ${e?d`
               <div class="title">${e.title}</div>
               <div class="meta">
-                <span>${I(new Date(e.start))}–${I(new Date(e.end))}</span>
-                <span class="category">${bt(e.category,t.language)}</span>
-                ${r?u`<span class="badge">${S(t.language,"followed")}</span>`:d}
+                <span>${v(new Date(e.start))}–${v(new Date(e.end))}</span>
+                <span class="category">${H(e.category,t.language)}</span>
+                ${s?d`<span class="badge">${u(t.language,"followed")}</span>`:c}
               </div>
               <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"
-                aria-valuenow=${Math.round(X(new Date(e.start),new Date(e.end),t.now)*100)}>
-                <div style="width: ${X(new Date(e.start),new Date(e.end),t.now)*100}%"></div>
-              </div>`:u`<div class="title dim">${S(t.language,"nothing")}</div>`}
-        ${s?u`<div class="next">${S(t.language,"next")} ${I(new Date(s.start))} · ${s.title}</div>`:d}
+                aria-valuenow=${Math.round(it(new Date(e.start),new Date(e.end),t.now)*100)}>
+                <div style="width: ${it(new Date(e.start),new Date(e.end),t.now)*100}%"></div>
+              </div>`:d`<div class="title dim">${u(t.language,"nothing")}</div>`}
+        ${r?d`<div class="next">${u(t.language,"next")} ${v(new Date(r.start))} · ${r.title}</div>`:c}
       </div>
-    </div>`}function Ct(o){return u`<div class="now">${o.channels.map(t=>Zt(t,o))}</div>`}var Et=E`
+    </div>`}function Mt(o){return d`<div class="now">${o.channels.map(t=>ie(t,o))}</div>`}var Ut=w`
   .row {
     display: flex;
     gap: 12px;
@@ -99,14 +99,214 @@ var U=globalThis,M=U.ShadowRoot&&(U.ShadyCSS===void 0||U.ShadyCSS.nativeShadow)&
     overflow: hidden;
     text-overflow: ellipsis;
   }
-`;var Dt=["now","today","tomorrow"],Jt=6e4,Pt=60*6e4,tt=class extends ${constructor(){super(...arguments);this._programmes=[];this._now=new Date;this._loadedAt=0;this._loading=!1}static{this.properties={hass:{attribute:!1},_config:{state:!0},_channels:{state:!0},_programmes:{state:!0},_error:{state:!0},_now:{state:!0}}}static getStubConfig(){return{}}setConfig(e){if(e.default_view&&!Dt.includes(e.default_view))throw new Error(`default_view must be one of ${Dt.join(", ")}`);this._config=e}getCardSize(){return 1+(this._channels?.length??3)*2}getGridOptions(){return{columns:"full",min_columns:6}}connectedCallback(){super.connectedCallback(),this._now=new Date,this._timer=setInterval(()=>{this._now=new Date,Date.now()-this._loadedAt>Pt&&this._load()},Jt)}disconnectedCallback(){super.disconnectedCallback(),clearInterval(this._timer)}willUpdate(e){e.has("hass")&&this.hass&&!this._loadedAt&&!this._loading&&this._load()}async _load(){if(!(!this.hass||this._loading)){this._loading=!0;try{let[e,s,i]=await Promise.all([this.hass.callWS({type:"guida_tv/channels"}),this.hass.callWS({type:"guida_tv/programmes",day:"today"}),this.hass.callWS({type:"guida_tv/programmes",day:"tomorrow"})]),r=new Set;this._programmes=[...s,...i].filter(n=>{let l=`${n.channel_id}@${n.start}`;return r.has(l)?!1:(r.add(l),!0)}),this._channels=e,this._error=void 0,this._loadedAt=Date.now()}catch(e){this._error=e.code==="not_loaded"?"not_loaded":String(e.message??e),this._loadedAt=Date.now()-Pt+5*6e4}finally{this._loading=!1}}}get _language(){return this.hass?.locale?.language??this.hass?.language??"en"}_followed(e){let s=wt(this._config?.followed_player),i=s?this.hass?.states[s]?.attributes.channel:null;return typeof i=="string"&&e.some(r=>r.name===i)?i:null}render(){if(!this.hass||!this._config)return d;let e=this._language;if(this._error)return u`<ha-card><div class="message">${this._error==="not_loaded"?S(e,"not_loaded"):this._error}</div></ha-card>`;if(!this._channels)return u`<ha-card><div class="message">${S(e,"loading")}</div></ha-card>`;let s=this._followed(this._channels),i=vt(this._channels,s);return u`<ha-card>
-      ${Ct({channels:i,programmes:this._programmes,followed:s?i[0].id:null,now:this._now,dark:!!this.hass.themes?.darkMode,language:e})}
-    </ha-card>`}static{this.styles=[E`
+`;function nt(o){return`${o.channel_id}@${o.start}`}function se(o,t,e){let r=nt(o),i=t.now.getTime(),s=Date.parse(o.end)<=i,n=Date.parse(o.start)<=i&&i<Date.parse(o.end),l=t.open===r,a=e.get(o.channel_id),p=[o.genre,o.subgenre].filter(Boolean).join(" \xB7 ");return d`
+    <li class="item ${s?"past":""} ${n?"on-air":""}" data-key=${r}
+      style="--category: ${U(o.category,t.dark)}">
+      <button class="line" aria-expanded=${l?"true":"false"} @click=${()=>t.toggle(r)}>
+        <span class="time">${v(new Date(o.start))}</span>
+        ${t.category&&a?B(a,t.dark):c}
+        <span class="what">
+          <span class="title">${o.title}</span>
+          <span class="category">${H(o.category,t.language)}</span>
+        </span>
+      </button>
+      ${l?d`<div class="synopsis">
+            ${p?d`<div class="details">${p} · ${v(new Date(o.start))}–${v(new Date(o.end))}</div>`:c}
+            ${o.synopsis?d`<p>${o.synopsis}</p>`:c}
+          </div>`:c}
+    </li>`}function Ht(o){let t=new Map(o.channels.map(i=>[i.id,i])),e=o.category?o.programmes.filter(i=>t.has(i.channel_id)):o.programmes.filter(i=>i.channel_id===o.channelId),r=Nt(st(e,o.category));return d`
+    ${o.category?c:d`<div class="logos" role="tablist" aria-label=${u(o.language,"channels")}>
+          ${o.channels.map(i=>d`
+            <button role="tab" class="pick ${i.id===o.channelId?"picked":""}"
+              aria-selected=${i.id===o.channelId?"true":"false"} @click=${()=>o.pickChannel(i.id)}>
+              ${B(i,o.dark)}
+            </button>`)}
+        </div>`}
+    <div class="chips" aria-label=${u(o.language,"categories")}>
+      ${rt.filter(i=>i!=="other").map(i=>d`
+        <button class="chip ${o.category===i?"on":""}" aria-pressed=${o.category===i?"true":"false"}
+          style="--category: ${U(i,o.dark)}"
+          @click=${()=>o.pickCategory(o.category===i?null:i)}>
+          ${H(i,o.language)}
+        </button>`)}
+    </div>
+    <div class="chips sections" aria-label=${u(o.language,"sections")}>
+      ${D.map(i=>d`
+        <button class="chip plain" ?disabled=${!r[i].length} @click=${()=>o.jump(i)}>${u(o.language,i)}</button>`)}
+    </div>
+    <div class="list">
+      ${D.every(i=>!r[i].length)?d`<div class="empty">${u(o.language,"empty")}</div>`:D.filter(i=>r[i].length).map(i=>d`
+            <h3 class="section" data-section=${i}>${u(o.language,i)}</h3>
+            <ul>${r[i].map(s=>se(s,o,t))}</ul>`)}
+    </div>`}var It=w`
+  .logos, .chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 12px;
+    scrollbar-width: none;
+  }
+  .logos::-webkit-scrollbar, .chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chips.sections {
+    padding-top: 0;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+  }
+  .pick {
+    flex: none;
+    padding: 4px 6px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+  }
+  .pick.picked {
+    border-color: var(--primary-color);
+  }
+  .chip {
+    flex: none;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid var(--divider-color);
+    white-space: nowrap;
+  }
+  .chip:not(.plain)::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--category);
+  }
+  .chip.on {
+    border-color: var(--category);
+    background: color-mix(in srgb, var(--category) 18%, transparent);
+  }
+  .chip:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .list {
+    max-height: 480px;
+    overflow-y: auto;
+    position: relative;
+    padding: 0 12px 12px;
+  }
+  .section {
+    position: sticky;
+    top: 0;
+    margin: 0;
+    padding: 8px 0 4px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--secondary-text-color);
+    background: var(--ha-card-background, var(--card-background-color));
+    z-index: 1;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .item {
+    border-left: 4px solid var(--category);
+    border-radius: 4px;
+    margin: 4px 0;
+  }
+  .item.past {
+    opacity: 0.45;
+  }
+  .item.on-air {
+    background: color-mix(in srgb, var(--category) 12%, transparent);
+  }
+  .line {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    padding: 8px 8px;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+  .time {
+    flex: none;
+    width: 42px;
+    font-variant-numeric: tabular-nums;
+    color: var(--secondary-text-color);
+  }
+  .line .logo {
+    width: 36px;
+    height: 24px;
+  }
+  .what {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .what .title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .what .category {
+    font-size: 12px;
+    color: var(--secondary-text-color);
+  }
+  .synopsis {
+    padding: 0 8px 10px 60px;
+    font-size: 13px;
+    color: var(--secondary-text-color);
+  }
+  .synopsis p {
+    margin: 4px 0 0;
+  }
+  .empty {
+    padding: 16px 0;
+    color: var(--secondary-text-color);
+  }
+`;var at=["now","today","tomorrow"],ne=6e4,Lt=60*6e4,lt=class extends ${constructor(){super(...arguments);this._programmes=[];this._days={today:[],tomorrow:[]};this._view="now";this._channelId=null;this._category=null;this._open=null;this._scrolled="";this._shownChannel=null;this._now=new Date;this._loadedAt=0;this._loading=!1}static{this.properties={hass:{attribute:!1},_config:{state:!0},_channels:{state:!0},_programmes:{state:!0},_error:{state:!0},_now:{state:!0},_view:{state:!0},_channelId:{state:!0},_category:{state:!0},_open:{state:!0}}}static getStubConfig(){return{}}setConfig(e){if(e.default_view&&!at.includes(e.default_view))throw new Error(`default_view must be one of ${at.join(", ")}`);this._config=e,this._view=e.default_view??"now"}getCardSize(){return 1+(this._channels?.length??3)*2}getGridOptions(){return{columns:"full",min_columns:6}}connectedCallback(){super.connectedCallback(),this._now=new Date,this._timer=setInterval(()=>{this._now=new Date,Date.now()-this._loadedAt>Lt&&this._load()},ne)}disconnectedCallback(){super.disconnectedCallback(),clearInterval(this._timer)}willUpdate(e){e.has("hass")&&this.hass&&!this._loadedAt&&!this._loading&&this._load()}async _load(){if(!(!this.hass||this._loading)){this._loading=!0;try{let[e,r,i]=await Promise.all([this.hass.callWS({type:"guida_tv/channels"}),this.hass.callWS({type:"guida_tv/programmes",day:"today"}),this.hass.callWS({type:"guida_tv/programmes",day:"tomorrow"})]),s=new Set;this._programmes=[...r,...i].filter(n=>{let l=`${n.channel_id}@${n.start}`;return s.has(l)?!1:(s.add(l),!0)}),this._days={today:r,tomorrow:i},this._channels=e,this._error=void 0,this._loadedAt=Date.now()}catch(e){this._error=e.code==="not_loaded"?"not_loaded":String(e.message??e),this._loadedAt=Date.now()-Lt+5*6e4}finally{this._loading=!1}}}get _language(){return this.hass?.locale?.language??this.hass?.language??"en"}_followed(e){let r=kt(this._config?.followed_player),i=r?this.hass?.states[r]?.attributes.channel:null;return typeof i=="string"&&e.some(s=>s.name===i)?i:null}render(){if(!this.hass||!this._config)return c;let e=this._language;if(this._error)return d`<ha-card><div class="message">${this._error==="not_loaded"?u(e,"not_loaded"):this._error}</div></ha-card>`;if(!this._channels)return d`<ha-card><div class="message">${u(e,"loading")}</div></ha-card>`;let r=this._followed(this._channels),i=Dt(this._channels,r),s=!!this.hass.themes?.darkMode,n=this._view,l=this._channelId??i[0]?.id??null;return this._shownChannel=l,d`<ha-card>
+      <div class="tabs" role="tablist" aria-label=${u(e,"views")}>
+        ${at.map(a=>d`
+          <button role="tab" class="tab ${a===n?"on":""}" aria-selected=${a===n?"true":"false"}
+            @click=${()=>this._pickView(a)}>${u(e,a)}</button>`)}
+      </div>
+      ${n==="now"?Mt({channels:i,programmes:this._programmes,followed:r?i[0].id:null,now:this._now,dark:s,language:e}):Ht({channels:i,programmes:this._days[n],channelId:l,category:this._category,open:this._open,now:this._now,dark:s,language:e,pickChannel:a=>{this._channelId=a,this._category=null,this._open=null},pickCategory:a=>{this._category=a,this._open=null},toggle:a=>{this._open=this._open===a?null:a},jump:a=>this._scrollTo(`[data-section="${a}"]`)})}
+    </ha-card>`}_pickView(e){this._view=e,this._open=null}_scrollTo(e){let r=this.renderRoot.querySelector(".list"),i=r?.querySelector(e);if(!r||!i)return;let s=i.matches(".section")?0:r.querySelector(".section")?.offsetHeight??0;r.scrollTop=i.getBoundingClientRect().top-r.getBoundingClientRect().top+r.scrollTop-s}updated(){if(this._view==="now"||!this._channels)return;let e=`${this._view}|${this._shownChannel}|${this._category}|${this._loadedAt}`;if(e===this._scrolled)return;this._scrolled=e;let r=this._view==="today"?Ot(this._days.today,this._shownChannel,this._category,this._now):void 0;r?this._scrollTo(`[data-key="${nt(r)}"]`):this.renderRoot.querySelector(".list")?.scrollTo({top:0})}static{this.styles=[w`
       ha-card {
         overflow: hidden;
+      }
+      .tabs {
+        display: flex;
+        border-bottom: 1px solid var(--divider-color);
+      }
+      .tab {
+        flex: 1;
+        font: inherit;
+        color: var(--secondary-text-color);
+        background: none;
+        border: none;
+        border-bottom: 2px solid transparent;
+        padding: 12px 8px 10px;
+        cursor: pointer;
+      }
+      .tab.on {
+        color: var(--primary-text-color);
+        border-bottom-color: var(--primary-color);
+        font-weight: 500;
       }
       .message {
         padding: 16px;
         color: var(--secondary-text-color);
       }
-    `,Et]}};customElements.get("guida-tv-card")||customElements.define("guida-tv-card",tt);window.customCards=window.customCards??[];window.customCards.some(o=>o.type==="guida-tv-card")||window.customCards.push({type:"guida-tv-card",name:"Guida TV",description:"What is on now, today and tomorrow on the picked channels.",preview:!1});export{tt as GuidaTvCard};
+    `,Ut,It]}};customElements.get("guida-tv-card")||customElements.define("guida-tv-card",lt);window.customCards=window.customCards??[];window.customCards.some(o=>o.type==="guida-tv-card")||window.customCards.push({type:"guida-tv-card",name:"Guida TV",description:"What is on now, today and tomorrow on the picked channels.",preview:!1});export{lt as GuidaTvCard};

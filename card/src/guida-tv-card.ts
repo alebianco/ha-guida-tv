@@ -1,7 +1,10 @@
 import { css, html, LitElement, nothing, type PropertyValues } from "lit";
-import { orderChannels, followedSensor } from "./data";
+import type { Category } from "./categories";
+import { followedSensor, orderChannels } from "./data";
+import { dayStyles, programmeKey, renderDay } from "./day-view";
+import { openingProgramme } from "./filter";
 import { nowStyles, renderNow } from "./now-view";
-import { t } from "./strings";
+import { t, type StringKey } from "./strings";
 import type { CardConfig, ChannelDict, HomeAssistant, ProgrammeDict, View } from "./types";
 
 const VIEWS: View[] = ["now", "today", "tomorrow"];
@@ -16,12 +19,23 @@ export class GuidaTvCard extends LitElement {
     _programmes: { state: true },
     _error: { state: true },
     _now: { state: true },
+    _view: { state: true },
+    _channelId: { state: true },
+    _category: { state: true },
+    _open: { state: true },
   };
 
   hass?: HomeAssistant;
   _config?: CardConfig;
   _channels?: ChannelDict[];
   _programmes: ProgrammeDict[] = [];
+  _days: Record<"today" | "tomorrow", ProgrammeDict[]> = { today: [], tomorrow: [] };
+  _view: View = "now";
+  _channelId: number | null = null;
+  _category: Category | null = null;
+  _open: string | null = null;
+  private _scrolled = "";
+  private _shownChannel: number | null = null;
   _error?: string;
   _now = new Date();
   private _timer?: ReturnType<typeof setInterval>;
@@ -37,6 +51,7 @@ export class GuidaTvCard extends LitElement {
       throw new Error(`default_view must be one of ${VIEWS.join(", ")}`);
     }
     this._config = config;
+    this._view = config.default_view ?? "now";
   }
 
   getCardSize(): number {
@@ -79,6 +94,7 @@ export class GuidaTvCard extends LitElement {
         const key = `${p.channel_id}@${p.start}`;
         return seen.has(key) ? false : (seen.add(key), true);
       });
+      this._days = { today, tomorrow };
       this._channels = channels;
       this._error = undefined;
       this._loadedAt = Date.now();
@@ -109,16 +125,56 @@ export class GuidaTvCard extends LitElement {
     if (!this._channels) return html`<ha-card><div class="message">${t(language, "loading")}</div></ha-card>`;
     const followedName = this._followed(this._channels);
     const channels = orderChannels(this._channels, followedName);
+    const dark = Boolean(this.hass.themes?.darkMode);
+    const view = this._view;
+    const channelId = this._channelId ?? channels[0]?.id ?? null;
+    this._shownChannel = channelId;
     return html`<ha-card>
-      ${renderNow({
-        channels,
-        programmes: this._programmes,
-        followed: followedName ? channels[0].id : null,
-        now: this._now,
-        dark: Boolean(this.hass.themes?.darkMode),
-        language,
-      })}
+      <div class="tabs" role="tablist" aria-label=${t(language, "views")}>
+        ${VIEWS.map((v) => html`
+          <button role="tab" class="tab ${v === view ? "on" : ""}" aria-selected=${v === view ? "true" : "false"}
+            @click=${() => this._pickView(v)}>${t(language, v as StringKey)}</button>`)}
+      </div>
+      ${view === "now"
+        ? renderNow({
+            channels, programmes: this._programmes, followed: followedName ? channels[0].id : null,
+            now: this._now, dark, language,
+          })
+        : renderDay({
+            channels, programmes: this._days[view], channelId, category: this._category, open: this._open,
+            now: this._now, dark, language,
+            pickChannel: (id) => { this._channelId = id; this._category = null; this._open = null; },
+            pickCategory: (c) => { this._category = c; this._open = null; },
+            toggle: (key) => { this._open = this._open === key ? null : key; },
+            jump: (section) => this._scrollTo(`[data-section="${section}"]`),
+          })}
     </ha-card>`;
+  }
+
+  private _pickView(view: View): void {
+    this._view = view;
+    this._open = null;
+  }
+
+  /** Scrolls the day list, never the page, so a dashboard does not jump. */
+  private _scrollTo(selector: string): void {
+    const list = this.renderRoot.querySelector<HTMLElement>(".list");
+    const target = list?.querySelector<HTMLElement>(selector);
+    if (!list || !target) return;
+    const header = target.matches(".section") ? 0 : (list.querySelector<HTMLElement>(".section")?.offsetHeight ?? 0);
+    list.scrollTop = target.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop - header;
+  }
+
+  protected updated(): void {
+    if (this._view === "now" || !this._channels) return;
+    const key = `${this._view}|${this._shownChannel}|${this._category}|${this._loadedAt}`;
+    if (key === this._scrolled) return;
+    this._scrolled = key;
+    const onAir = this._view === "today"
+      ? openingProgramme(this._days.today, this._shownChannel, this._category, this._now)
+      : undefined;
+    if (onAir) this._scrollTo(`[data-key="${programmeKey(onAir)}"]`);
+    else this.renderRoot.querySelector<HTMLElement>(".list")?.scrollTo({ top: 0 });
   }
 
   static styles = [
@@ -126,12 +182,32 @@ export class GuidaTvCard extends LitElement {
       ha-card {
         overflow: hidden;
       }
+      .tabs {
+        display: flex;
+        border-bottom: 1px solid var(--divider-color);
+      }
+      .tab {
+        flex: 1;
+        font: inherit;
+        color: var(--secondary-text-color);
+        background: none;
+        border: none;
+        border-bottom: 2px solid transparent;
+        padding: 12px 8px 10px;
+        cursor: pointer;
+      }
+      .tab.on {
+        color: var(--primary-text-color);
+        border-bottom-color: var(--primary-color);
+        font-weight: 500;
+      }
       .message {
         padding: 16px;
         color: var(--secondary-text-color);
       }
     `,
     nowStyles,
+    dayStyles,
   ];
 }
 
