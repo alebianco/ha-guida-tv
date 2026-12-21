@@ -1,0 +1,214 @@
+"""The guide model: Sky's guide as plain data, with no Home Assistant import.
+
+Sky's guide API is undocumented, so every field is optional: an item that
+lacks what it needs is skipped and the rest are kept.
+
+Episodes often carry only the episode title in ``eventTitle`` (``Ep. 18 -
+Alice nel paese delle cattiverie``). The series name is in
+``epgEventTitle``, as ``S12 Ep18 - C.S.I. - Scena del crimine``, sometimes
+cut short with ``..``.
+"""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass
+from datetime import date, datetime, time, timedelta
+from zoneinfo import ZoneInfo
+
+CATEGORIES = ("film", "fiction", "entertainment", "news", "sport", "documentary", "kids", "other")
+
+_GENRES = {
+    "film": "film",
+    "informazione": "news",
+    "sport": "sport",
+    "mondo e tendenze": "documentary",
+    "ragazzi e musica": "kids",
+}
+_SERIES = re.compile(r"^S\d+\s*Ep\d+\s*-\s*(?P<series>.+)$")
+_DAY_START = time(6)
+
+
+@dataclass(frozen=True)
+class Channel:
+    """A Sky channel. Logo paths are relative to https://guidatv.sky.it."""
+
+    id: int
+    name: str
+    logo: str | None
+    logo_dark: str | None
+
+
+@dataclass(frozen=True)
+class Programme:
+    """One event in Sky's guide. Times are aware, in UTC."""
+
+    event_id: int
+    channel_id: int
+    title: str
+    series: str | None
+    start: datetime
+    end: datetime
+    genre: str | None
+    subgenre: str | None
+    synopsis: str | None
+
+    @property
+    def category(self) -> str:
+        return category_for(self.genre, self.subgenre)
+
+    @property
+    def minutes(self) -> int:
+        return int((self.end - self.start).total_seconds() // 60)
+
+
+def category_for(genre: str | None, subgenre: str | None) -> str:
+    """The colour group of a Sky genre and subgenre."""
+    g = (genre or "").strip().casefold()
+    if g == "intrattenimento":
+        return "fiction" if (subgenre or "").strip().casefold() == "fiction" else "entertainment"
+    return _GENRES.get(g, "other")
+
+
+def _items(payload: object, *keys: str) -> list:
+    if isinstance(payload, list):
+        return payload
+    if isinstance(payload, dict):
+        for key in keys:
+            if isinstance(payload.get(key), list):
+                return payload[key]
+    return []
+
+
+def _int(value: object) -> int | None:
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str) and value.strip().isdigit():
+        return int(value)
+    return None
+
+
+def _str(value: object) -> str | None:
+    return value.strip() or None if isinstance(value, str) else None
+
+
+def _name(value: object) -> str | None:
+    return _str(value.get("name")) if isinstance(value, dict) else None
+
+
+def parse_channels(payload: object) -> list[Channel]:
+    """Sky's channel list (``{"channels": [...]}``) as Channels."""
+    out = []
+    for item in _items(payload, "channels", "content"):
+        if not isinstance(item, dict):
+            continue
+        cid, name = _int(item.get("id")), _str(item.get("name"))
+        if cid is None or name is None:
+            continue
+        out.append(Channel(cid, name, _str(item.get("logo")), _str(item.get("logoDark"))))
+    return out
+
+
+def _time(value: object) -> datetime | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value)
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo is not None else None
+
+
+def _series(epg_title: str | None) -> str | None:
+    match = _SERIES.match(epg_title or "")
+    if not match:
+        return None
+    return match["series"].strip().rstrip(".").strip() or None
+
+
+def _programme(item: object) -> Programme | None:
+    if not isinstance(item, dict):
+        return None
+    content = item.get("content") if isinstance(item.get("content"), dict) else {}
+    event_id = _int(item.get("eventId"))
+    channel_id = _int(item["channel"].get("id")) if isinstance(item.get("channel"), dict) else None
+    start, end = _time(item.get("starttime")), _time(item.get("endtime"))
+    title = _str(item.get("eventTitle")) or _str(content.get("contentTitle"))
+    if event_id is None or channel_id is None or start is None or end is None or title is None:
+        return None
+    if end <= start:
+        return None
+    return Programme(
+        event_id=event_id,
+        channel_id=channel_id,
+        title=title,
+        series=_series(_str(item.get("epgEventTitle"))),
+        start=start,
+        end=end,
+        genre=_name(content.get("genre")),
+        subgenre=_name(content.get("subgenre")),
+        synopsis=_str(item.get("eventSynopsis")),
+    )
+
+
+def parse_events(payload: object) -> list[Programme]:
+    """Sky's events (``{"events": [...]}``), sorted by channel then start.
+
+    A duplicate ``eventId`` keeps its first copy.
+    """
+    seen: dict[int, Programme] = {}
+    for item in _items(payload, "events", "content"):
+        programme = _programme(item)
+        if programme is not None and programme.event_id not in seen:
+            seen[programme.event_id] = programme
+    return sorted(seen.values(), key=lambda p: (p.channel_id, p.start, p.event_id))
+
+
+def guide_day_bounds(day: date, tz: ZoneInfo) -> tuple[datetime, datetime]:
+    """06:00 on ``day`` to 06:00 the next day, in ``tz``."""
+    return (datetime.combine(day, _DAY_START, tzinfo=tz),
+            datetime.combine(day + timedelta(days=1), _DAY_START, tzinfo=tz))
+
+
+def guide_day_of(at: datetime, tz: ZoneInfo) -> date:
+    """The guide day ``at`` falls in: before 06:00 it is the day before."""
+    local = at.astimezone(tz)
+    return local.date() if local.time() >= _DAY_START else local.date() - timedelta(days=1)
+
+
+def normalise_name(name: str) -> str:
+    """Lowercase ASCII letters and digits, without a trailing ``hd``."""
+    ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    flat = re.sub(r"[^a-z0-9]", "", ascii_name.lower())
+    return flat[:-2] if flat.endswith("hd") and len(flat) > 2 else flat
+
+
+def match_channel(name: str, channels: Iterable[Channel], overrides: Mapping[str, int]) -> Channel | None:
+    """The channel a TV's channel name means: an override first, then by name."""
+    key = normalise_name(name or "")
+    if not key:
+        return None
+    channels = list(channels)
+    wanted = {normalise_name(k): v for k, v in overrides.items()}.get(key)
+    if wanted is not None:
+        return next((c for c in channels if c.id == wanted), None)
+    return next((c for c in channels if normalise_name(c.name) == key), None)
+
+
+def now_and_next(programmes: Sequence[Programme], at: datetime) -> tuple[Programme | None, Programme | None]:
+    """The programme on air at ``at`` and the one after it, from one channel's sorted list."""
+    current = next((p for p in programmes if p.start <= at < p.end), None)
+    if current is not None:
+        return current, next((p for p in programmes if p.start >= current.end), None)
+    return None, next((p for p in programmes if p.start > at), None)
+
+
+def display_title(p: Programme) -> str:
+    """The title to show: the series name first when the title is an episode's."""
+    if p.series and p.series.casefold() not in p.title.casefold():
+        return f"{p.series} · {p.title}"
+    return p.title

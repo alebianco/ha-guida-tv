@@ -1,0 +1,219 @@
+"""The guide model: parsing Sky's guide, categories, guide days, matching."""
+
+from __future__ import annotations
+
+import json
+import sys
+import unittest
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "custom_components" / "guida_tv"))
+
+import model  # noqa: E402
+
+ROME = ZoneInfo("Europe/Rome")
+FIXTURES = ROOT / "tests" / "fixtures"
+ITALIA_1 = 10454
+IRIS = 10467
+
+
+def load(name: str) -> object:
+    return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
+
+
+def rome(*args: int) -> datetime:
+    return datetime(*args, tzinfo=ROME)
+
+
+def event(event_id: object = "1", channel: int = 1, start: str = "2026-12-21T20:00:00Z",
+          end: str = "2026-12-21T21:00:00Z", title: str = "T", **content: object) -> dict:
+    e = {"eventId": event_id, "channel": {"id": channel}, "starttime": start,
+         "endtime": end, "eventTitle": title}
+    if content:
+        e["content"] = content
+    return e
+
+
+class CategoryTest(unittest.TestCase):
+    def test_sky_genres_map_to_the_seven_groups_and_other(self) -> None:
+        cases = {
+            ("Film", "Azione"): "film",
+            ("Intrattenimento", "Fiction"): "fiction",
+            ("Intrattenimento", "Talk Show"): "entertainment",
+            ("Informazione", None): "news",
+            ("Sport", "Calcio"): "sport",
+            ("Mondo e Tendenze", "Cucina"): "documentary",
+            ("Ragazzi e Musica", "Cartoni"): "kids",
+            ("Altri Programmi", "Altri"): "other",
+            (None, None): "other",
+            ("Qualcosa di nuovo", "Boh"): "other",
+        }
+        for (genre, subgenre), want in cases.items():
+            with self.subTest(genre=genre, subgenre=subgenre):
+                self.assertEqual(model.category_for(genre, subgenre), want)
+
+    def test_every_category_is_listed(self) -> None:
+        self.assertEqual(model.CATEGORIES, ("film", "fiction", "entertainment", "news",
+                                            "sport", "documentary", "kids", "other"))
+
+
+class ParseChannelsTest(unittest.TestCase):
+    def test_the_fixture_has_the_defaults_with_logos(self) -> None:
+        channels = {c.id: c for c in model.parse_channels(load("channels.json"))}
+        self.assertEqual(len(channels), 144)
+        italia1 = channels[ITALIA_1]
+        self.assertEqual(italia1.name, "Italia 1 HD")
+        self.assertTrue(italia1.logo.startswith("/logo/"))
+        self.assertIn("Dark", italia1.logo_dark)
+
+    def test_items_without_an_id_or_name_are_skipped(self) -> None:
+        payload = {"channels": [{"id": 1, "name": "A"}, {"name": "B"}, {"id": 3}, "x",
+                                {"id": "4", "name": "D"}]}
+        self.assertEqual([c.id for c in model.parse_channels(payload)], [1, 4])
+        self.assertEqual(model.parse_channels(None), [])
+        self.assertEqual(model.parse_channels({"content": [{"id": 5, "name": "E"}]})[0].name, "E")
+
+
+class ParseEventsTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.programmes = model.parse_events(load("events.json"))
+
+    def dune(self) -> model.Programme:
+        return next(p for p in self.programmes if p.title == "Dune")
+
+    def test_dune_is_a_long_film_from_20_31_utc(self) -> None:
+        dune = self.dune()
+        self.assertEqual(dune.channel_id, ITALIA_1)
+        self.assertEqual(dune.start.replace(second=0), datetime(2026, 12, 21, 20, 31, tzinfo=UTC))
+        self.assertGreaterEqual(dune.minutes, 180)
+        self.assertEqual(dune.category, "film")
+        self.assertEqual((dune.genre, dune.subgenre), ("Film", "Azione"))
+        self.assertIn("Arrakis", dune.synopsis)
+
+    def test_sorted_by_channel_then_start(self) -> None:
+        keys = [(p.channel_id, p.start) for p in self.programmes]
+        self.assertEqual(keys, sorted(keys))
+        self.assertEqual(len(self.programmes), 154)
+
+    def test_the_series_name_comes_from_the_epg_title(self) -> None:
+        csi = next(p for p in self.programmes if p.title.startswith("Ep. 18 - Alice"))
+        self.assertEqual(csi.series, "C.S.I. - Scena del crimine")
+        self.assertEqual(model.display_title(csi),
+                         "C.S.I. - Scena del crimine · Ep. 18 - Alice nel paese delle cattiverie")
+        cut = next(p for p in self.programmes if p.title == "Ep. 6 - Parco nazionale del Grand Canyon")
+        self.assertEqual(cut.series, "Alla scoperta dei parchi nazionali del")
+        self.assertIsNone(self.dune().series)
+        self.assertEqual(model.display_title(self.dune()), "Dune")
+
+    def test_a_series_already_in_the_title_is_not_repeated(self) -> None:
+        mag = next(p for p in self.programmes if p.title == "STUDIO APERTO MAG")
+        self.assertEqual(model.display_title(mag), "STUDIO APERTO MAG")
+
+    def test_broken_events_are_skipped_and_the_rest_kept(self) -> None:
+        payload = {"events": [
+            event("1", title="No content"),
+            event("2", start="2026-12-21T21:00:00Z", end="2026-12-21T21:00:00Z"),
+            event("3", start="2026-12-21T22:00:00Z", end="2026-12-21T21:30:00Z"),
+            event("4", title="First copy", genre={"name": "Film"}),
+            event("4", title="Second copy", genre={"name": "Film"}),
+            event("x5", title="Not a number"),
+            event("6", channel=None, title="No channel"),
+            event("7", start="yesterday", title="Bad time"),
+            event("8", title="", content={}),
+            {"eventId": "9"},
+            "junk",
+        ]}
+        got = model.parse_events(payload)
+        self.assertEqual([(p.event_id, p.title) for p in got], [(1, "No content"), (4, "First copy")])
+        self.assertEqual(got[0].category, "other")
+        self.assertIsNone(got[0].genre)
+        self.assertEqual(model.parse_events(None), [])
+
+    def test_a_programme_across_the_spring_change_keeps_its_true_length(self) -> None:
+        # 2027-03-28: 01:30 CET to 04:30 CEST is two hours, not three.
+        got = model.parse_events([event("1", start="2027-03-28T00:30:00Z", end="2027-03-28T02:30:00Z")])
+        self.assertEqual(got[0].minutes, 120)
+
+
+class GuideDayTest(unittest.TestCase):
+    def test_a_guide_day_runs_from_six_to_six_rome(self) -> None:
+        self.assertEqual(model.guide_day_bounds(date(2026, 12, 21), ROME),
+                         (rome(2026, 12, 21, 6), rome(2026, 12, 22, 6)))
+
+    def test_half_past_midnight_belongs_to_the_day_before(self) -> None:
+        self.assertEqual(model.guide_day_of(rome(2026, 12, 22, 0, 30), ROME), date(2026, 12, 21))
+        self.assertEqual(model.guide_day_of(rome(2026, 12, 22, 5, 59), ROME), date(2026, 12, 21))
+        self.assertEqual(model.guide_day_of(rome(2026, 12, 22, 6, 0), ROME), date(2026, 12, 22))
+        self.assertEqual(model.guide_day_of(datetime(2026, 12, 21, 23, 30, tzinfo=UTC), ROME),
+                         date(2026, 12, 21))
+
+    def test_the_boundary_stays_at_six_across_both_clock_changes(self) -> None:
+        # The clocks change at night, inside the guide day that began the morning before.
+        for day, hours in ((date(2027, 3, 27), 23), (date(2027, 10, 30), 25)):
+            with self.subTest(day=day):
+                start, end = model.guide_day_bounds(day, ROME)
+                self.assertEqual((start.astimezone(ROME).hour, end.astimezone(ROME).hour), (6, 6))
+                self.assertEqual(end - start, timedelta(hours=24))
+                self.assertEqual(end.astimezone(UTC) - start.astimezone(UTC), timedelta(hours=hours))
+                self.assertEqual(model.guide_day_of(rome(day.year, day.month, day.day + 1, 4, 0), ROME), day)
+
+
+class MatchChannelTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.channels = model.parse_channels(load("channels.json"))
+
+    def test_normalise_name(self) -> None:
+        self.assertEqual(model.normalise_name("Italia1 HD"), "italia1")
+        self.assertEqual(model.normalise_name("Italia 1 HD"), "italia1")
+        self.assertEqual(model.normalise_name("Rai 1"), "rai1")
+        self.assertEqual(model.normalise_name("Città TV"), "cittatv")
+        self.assertEqual(model.normalise_name("HD"), "hd")
+
+    def test_the_tv_name_matches_sky_s_channel(self) -> None:
+        self.assertEqual(model.match_channel("Italia1 HD", self.channels, {}).id, ITALIA_1)
+        self.assertEqual(model.match_channel("La7", self.channels, {}).name, "LA7 HD")
+
+    def test_an_override_wins(self) -> None:
+        self.assertEqual(model.match_channel("Italia1 HD", self.channels, {"italia1": IRIS}).id, IRIS)
+        self.assertEqual(model.match_channel("Mediaset Italia Uno", self.channels,
+                                             {"mediasetitaliauno": ITALIA_1}).id, ITALIA_1)
+
+    def test_no_match_is_none(self) -> None:
+        self.assertIsNone(model.match_channel("HDMI 1", self.channels, {}))
+        self.assertIsNone(model.match_channel("", self.channels, {}))
+        self.assertIsNone(model.match_channel("Italia1 HD", self.channels, {"italia1": 1}))
+
+
+class NowAndNextTest(unittest.TestCase):
+    def test_dune_is_on_at_21_36_and_the_next_follows(self) -> None:
+        italia1 = [p for p in model.parse_events(load("events.json")) if p.channel_id == ITALIA_1]
+        now, nxt = model.now_and_next(italia1, rome(2026, 12, 21, 21, 36))
+        self.assertEqual(now.title, "Dune")
+        # Sky leaves a few seconds between programmes.
+        self.assertTrue(now.end <= nxt.start < now.end + timedelta(minutes=1))
+        self.assertNotEqual(nxt.title, "Dune")
+
+    def test_in_a_gap_only_the_next(self) -> None:
+        progs = model.parse_events([
+            event("1", start="2026-12-21T20:00:00Z", end="2026-12-21T21:00:00Z", title="A"),
+            event("2", start="2026-12-21T21:30:00Z", end="2026-12-21T22:00:00Z", title="B"),
+        ])
+        self.assertEqual(model.now_and_next(progs, datetime(2026, 12, 21, 21, 10, tzinfo=UTC)),
+                         (None, progs[1]))
+        self.assertEqual(model.now_and_next(progs, datetime(2026, 12, 21, 23, 0, tzinfo=UTC)), (None, None))
+        self.assertEqual(model.now_and_next([], datetime(2026, 12, 21, 23, 0, tzinfo=UTC)), (None, None))
+
+    def test_a_programme_ends_exactly_when_the_next_starts(self) -> None:
+        progs = model.parse_events([
+            event("1", start="2026-12-21T20:00:00Z", end="2026-12-21T21:00:00Z", title="A"),
+            event("2", start="2026-12-21T21:00:00Z", end="2026-12-21T22:00:00Z", title="B"),
+        ])
+        now, nxt = model.now_and_next(progs, datetime(2026, 12, 21, 21, 0, tzinfo=UTC))
+        self.assertEqual((now.title, nxt), ("B", None))
+
+
+if __name__ == "__main__":
+    unittest.main()

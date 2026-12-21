@@ -1,0 +1,3697 @@
+{
+ "events": [
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 6 - Parco nazionale del Grand Canyon",
+    "episodeNumber": 6,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 12,
+     "name": "Natura"
+    }
+   },
+   "eventId": "416388669",
+   "starttime": "2026-12-21T05:14:42Z",
+   "endtime": "2026-12-21T06:11:42Z",
+   "eventTitle": "Ep. 6 - Parco nazionale del Grand Canyon",
+   "eventSynopsis": ".. Nord America - S1 Ep6 - Scolpito dalla natura nel corso di milioni di anni, il Gran Canyon e' forse la meraviglia naturale piu' conosciuta sulla Terra.",
+   "epgEventTitle": "S1 Ep6 - Alla scoperta dei parchi nazionali del.."
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Una ragazza nella squadra",
+    "episodeNumber": 23,
+    "seasonNumber": 4,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416352642",
+   "starttime": "2026-12-21T05:19:46Z",
+   "endtime": "2026-12-21T06:06:46Z",
+   "eventTitle": "Una ragazza nella squadra",
+   "eventSynopsis": "S4 Ep23 Una ragazza nella squadra - Kojak e una collega detective dovranno superare la loro reciproca antipatia per unire le loro forze e catturare un pericoloso stupratore e assassino.",
+   "epgEventTitle": "S4 Ep23 - Kojak"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "CCISS - Viaggiare informati",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 2,
+     "name": "Intrattenimento"
+    }
+   },
+   "eventId": "416346954",
+   "starttime": "2026-12-21T05:28:00Z",
+   "endtime": "2026-12-21T05:30:00Z",
+   "eventTitle": "CCISS - Viaggiare informati",
+   "eventSynopsis": "Previsioni sulla viabilita' CCISS Viaggiare informati",
+   "epgEventTitle": "CCISS - Viaggiare informati"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Tg1",
+    "genre": {
+     "id": 5,
+     "name": "Informazione"
+    },
+    "subgenre": {
+     "id": 13,
+     "name": "Notiziario"
+    }
+   },
+   "eventId": "416346956",
+   "starttime": "2026-12-21T05:30:00Z",
+   "endtime": "2026-12-21T06:00:00Z",
+   "eventTitle": "Tg1",
+   "eventSynopsis": "Notiziario",
+   "epgEventTitle": "Tg1"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Tg1",
+    "genre": {
+     "id": 5,
+     "name": "Informazione"
+    },
+    "subgenre": {
+     "id": 13,
+     "name": "Notiziario"
+    }
+   },
+   "eventId": "416346959",
+   "starttime": "2026-12-21T06:00:00Z",
+   "endtime": "2026-12-21T06:08:00Z",
+   "eventTitle": "Tg1",
+   "eventSynopsis": "Notiziario",
+   "epgEventTitle": "Tg1"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Pizza Connection",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 11,
+     "name": "Drammatico"
+    }
+   },
+   "eventId": "416352643",
+   "starttime": "2026-12-21T06:06:56Z",
+   "endtime": "2026-12-21T08:30:56Z",
+   "eventTitle": "Pizza Connection",
+   "eventSynopsis": "Mario, palermitano, killer della mafia emigrato a New York, e' incaricato di tornare a casa per eliminare un alto magistrato. Con Michele Placido e Mark Chase. Regia di D. Damiani; ITA 1985",
+   "epgEventTitle": "Pizza Connection"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Che tempo fa",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 2,
+     "name": "Intrattenimento"
+    }
+   },
+   "eventId": "416346961",
+   "starttime": "2026-12-21T06:08:00Z",
+   "endtime": "2026-12-21T07:00:00Z",
+   "eventTitle": "Che tempo fa",
+   "eventSynopsis": "Intrattenimento",
+   "epgEventTitle": "Che tempo fa"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 17 - Miss ranger",
+    "episodeNumber": 17,
+    "seasonNumber": 4,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416351537",
+   "starttime": "2026-12-21T06:12:39Z",
+   "endtime": "2026-12-21T07:00:39Z",
+   "eventTitle": "Ep. 17 - Miss ranger",
+   "eventSynopsis": "S4 Ep17 Miss Ranger - Nel corso di un'irruzione in un covo, il Ranger Walt Cobb viene ucciso da Lomax. Durante l'azione, Walker, viene a contatto con un'agente abile nelle arti marziali, Roberta Hunt.",
+   "epgEventTitle": "S4 Ep17 - Walker Texas Ranger"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Tg1",
+    "genre": {
+     "id": 5,
+     "name": "Informazione"
+    },
+    "subgenre": {
+     "id": 13,
+     "name": "Notiziario"
+    }
+   },
+   "eventId": "416346963",
+   "starttime": "2026-12-21T07:00:00Z",
+   "endtime": "2026-12-21T07:27:00Z",
+   "eventTitle": "Tg1",
+   "eventSynopsis": "Notiziario",
+   "epgEventTitle": "Tg1"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Vita mondana",
+    "episodeNumber": 18,
+    "seasonNumber": 6,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416351538",
+   "starttime": "2026-12-21T07:01:38Z",
+   "endtime": "2026-12-21T07:48:38Z",
+   "eventTitle": "Vita mondana",
+   "eventSynopsis": "S6 Ep18 Vita mondana - La squadra della Caserma 19 partecipa al Ballo dei Vigili del Fuoco, ma entra in azione quando avviene un disastro.",
+   "epgEventTitle": "S6 Ep18 - Station 19"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Che tempo fa",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 2,
+     "name": "Intrattenimento"
+    }
+   },
+   "eventId": "416346965",
+   "starttime": "2026-12-21T07:27:00Z",
+   "endtime": "2026-12-21T07:35:00Z",
+   "eventTitle": "Che tempo fa",
+   "eventSynopsis": "Intrattenimento",
+   "epgEventTitle": "Che tempo fa"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - Unomattina",
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 117,
+     "name": "Attualita"
+    }
+   },
+   "eventId": "416346968",
+   "starttime": "2026-12-21T07:35:00Z",
+   "endtime": "2026-12-21T07:55:00Z",
+   "eventTitle": "Stag. 2026 - Unomattina",
+   "eventSynopsis": "St2026 Puntata del 21/12/2026 - Il programma della mattina di Rai1 che racconta l'attualita' italiana ed estera celebra quest'anno il quarantesimo anniversario della sua nascita. Cronaca, politica, cultura, spettacolo, medicina...",
+   "epgEventTitle": "Stag. 2026 - Unomattina"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Momenti difficili",
+    "episodeNumber": 14,
+    "seasonNumber": 4,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416351539",
+   "starttime": "2026-12-21T07:48:43Z",
+   "endtime": "2026-12-21T08:36:43Z",
+   "eventTitle": "Momenti difficili",
+   "eventSynopsis": "S4 Ep14 Momenti difficili - Chili non riesce a gestire il suo problema di alcolismo e la cosa non sfugge a Severide che la convince a parlarne con il comandante Boden.",
+   "epgEventTitle": "S4 Ep14 - Chicago Fire"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Tg Parlamento",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 2,
+     "name": "Intrattenimento"
+    }
+   },
+   "eventId": "416346970",
+   "starttime": "2026-12-21T07:55:00Z",
+   "endtime": "2026-12-21T08:00:00Z",
+   "eventTitle": "Tg Parlamento",
+   "eventSynopsis": "Intrattenimento",
+   "epgEventTitle": "Tg Parlamento"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "TG1 LIS",
+    "genre": {
+     "id": 5,
+     "name": "Informazione"
+    },
+    "subgenre": {
+     "id": 13,
+     "name": "Notiziario"
+    }
+   },
+   "eventId": "416346971",
+   "starttime": "2026-12-21T08:00:00Z",
+   "endtime": "2026-12-21T08:03:00Z",
+   "eventTitle": "TG1 LIS",
+   "eventSynopsis": "Notiziario",
+   "epgEventTitle": "TG1 LIS"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - Unomattina",
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 117,
+     "name": "Attualita"
+    }
+   },
+   "eventId": "416346973",
+   "starttime": "2026-12-21T08:03:00Z",
+   "endtime": "2026-12-21T08:50:00Z",
+   "eventTitle": "Stag. 2026 - Unomattina",
+   "eventSynopsis": "St2026 Puntata del 21/12/2026 - Il programma della mattina di Rai1 che racconta l'attualita' italiana ed estera celebra quest'anno il quarantesimo anniversario della sua nascita. Cronaca, politica, cultura, spettacolo, medicina...",
+   "epgEventTitle": "Stag. 2026 - Unomattina"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Il mandolino del capitano Corelli",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 11,
+     "name": "Drammatico"
+    }
+   },
+   "eventId": "416352644",
+   "starttime": "2026-12-21T08:31:34Z",
+   "endtime": "2026-12-21T11:15:34Z",
+   "eventTitle": "Il mandolino del capitano Corelli",
+   "eventSynopsis": "In Grecia, durante la seconda guerra mondiale, un ufficiale italiano si innamora della figlia del medico del paese, ma la guerra rischia di dividerli. Regia di J. Madden; GBR 2001",
+   "epgEventTitle": "Il mandolino del capitano Corelli"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Squadra 51",
+    "episodeNumber": 15,
+    "seasonNumber": 4,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416351540",
+   "starttime": "2026-12-21T08:37:34Z",
+   "endtime": "2026-12-21T09:31:34Z",
+   "eventTitle": "Squadra 51",
+   "eventSynopsis": "S4 Ep15 Squadra 51 - Severide e Cruz indagano su un intervento richiesto al loro Presidio per un incidente che potrebbe non essere tale.",
+   "epgEventTitle": "S4 Ep15 - Chicago Fire"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - Storie italiane",
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 117,
+     "name": "Attualita"
+    }
+   },
+   "eventId": "416346975",
+   "starttime": "2026-12-21T08:50:00Z",
+   "endtime": "2026-12-21T10:55:00Z",
+   "eventTitle": "Stag. 2026 - Storie italiane",
+   "eventSynopsis": "St2026 Puntata del 21/12/2026 - Eleonora Daniele conduce il programma dedicato ai temi di stretta attualita' e ai principali casi di cronaca. In studio storie e protagonisti che raccontano in prima persona le loro esperienze.",
+   "epgEventTitle": "Stag. 2026 - Storie italiane"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Alla ricerca di Theo",
+    "episodeNumber": 8,
+    "seasonNumber": 18,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416351541",
+   "starttime": "2026-12-21T09:31:35Z",
+   "endtime": "2026-12-21T10:27:35Z",
+   "eventTitle": "Alla ricerca di Theo",
+   "eventSynopsis": "S18 Ep8 Alla ricerca di Theo - La scomparsa improvvisa di Theo, un bambino di sei anni, porta alla luce una situazione complessa che coinvolge Nadine e Fran, due donne sposate e poi divorziate.",
+   "epgEventTitle": "S18 Ep8 - Law & Order: Special Victims Unit"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Festa di compleanno",
+    "episodeNumber": 9,
+    "seasonNumber": 18,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416351543",
+   "starttime": "2026-12-21T10:27:48Z",
+   "endtime": "2026-12-21T11:24:48Z",
+   "eventTitle": "Festa di compleanno",
+   "eventSynopsis": "S18 Ep9 Festa di compleanno - Alla fine di una festa Sarah si trova nell'appartamento di Hendricks. Non ricorda nulla, ma e' semisvestita e dolorante e teme di essere stata violentata.",
+   "epgEventTitle": "S18 Ep9 - Law & Order: Special Victims Unit"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - E' sempre mezzogiorno!",
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 127,
+     "name": "Cucina"
+    }
+   },
+   "eventId": "416346977",
+   "starttime": "2026-12-21T10:55:00Z",
+   "endtime": "2026-12-21T12:30:00Z",
+   "eventTitle": "Stag. 2026 - E' sempre mezzogiorno!",
+   "eventSynopsis": "St2026 Puntata del 21/12/2026 - Antonella Clerici riapre la cucina piu' green della televisione italiana e torna con i suoi compagni di E' sempre mezzogiorno per un nuovo anno di interviste, giochi e sorprese.",
+   "epgEventTitle": "Stag. 2026 - E' sempre mezzogiorno!"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "L'ultimo appello",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 11,
+     "name": "Drammatico"
+    }
+   },
+   "eventId": "416352645",
+   "starttime": "2026-12-21T11:15:37Z",
+   "endtime": "2026-12-21T13:38:37Z",
+   "eventTitle": "L'ultimo appello",
+   "eventSynopsis": "Un giovane avvocato cerca di ottenere la grazia per suo nonno, razzista convinto, condannato a morte per aver ucciso due bambini. Con G. Hackman, F. Dunaway. Regia di J. Foley; USA 1996",
+   "epgEventTitle": "L'ultimo appello"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Studio Aperto",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 91,
+     "name": "Talk Show"
+    }
+   },
+   "eventId": "416351545",
+   "starttime": "2026-12-21T11:25:00Z",
+   "endtime": "2026-12-21T12:06:00Z",
+   "eventTitle": "Studio Aperto",
+   "eventSynopsis": "Notizie e approfondimenti in diretta sui temi di attualita' quotidiani a cura della redazione giornalistica di Studio Aperto.",
+   "epgEventTitle": "Studio Aperto",
+   "programHighlights": "L"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Edizione ore 13.05 del 21 dicembre",
+    "episodeNumber": 142,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 91,
+     "name": "Talk Show"
+    }
+   },
+   "eventId": "416351547",
+   "starttime": "2026-12-21T12:06:48Z",
+   "endtime": "2026-12-21T12:51:48Z",
+   "eventTitle": "Edizione ore 13.05 del 21 dicembre",
+   "eventSynopsis": "Approfondimento quotidiano in diretta sul mondo del calcio e dello sport a cura della redazione giornalistica di Sport Mediaset.",
+   "epgEventTitle": "S1 Ep142 - Sport mediaset 2026 ",
+   "programHighlights": "L"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "TELEGIORNALE",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 2,
+     "name": "Intrattenimento"
+    }
+   },
+   "eventId": "416346979",
+   "starttime": "2026-12-21T12:30:00Z",
+   "endtime": "2026-12-21T13:05:00Z",
+   "eventTitle": "TELEGIORNALE",
+   "eventSynopsis": "Intrattenimento",
+   "epgEventTitle": "TELEGIORNALE"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "21/12/2026",
+    "episodeNumber": 253,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 91,
+     "name": "Talk Show"
+    }
+   },
+   "eventId": "416351549",
+   "starttime": "2026-12-21T12:52:32Z",
+   "endtime": "2026-12-21T13:10:32Z",
+   "eventTitle": "21/12/2026",
+   "eventSynopsis": "Approfondimento quotidiano in diretta dedicato al mondo dei motori a cura della redazione giornalistica di Sport Mediaset.",
+   "epgEventTitle": "S1 Ep253 - Sport Mediaset Extra ",
+   "programHighlights": "L"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - La volta buona",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 2,
+     "name": "Intrattenimento"
+    }
+   },
+   "eventId": "416346982",
+   "starttime": "2026-12-21T13:05:00Z",
+   "endtime": "2026-12-21T14:50:00Z",
+   "eventTitle": "Stag. 2026 - La volta buona",
+   "eventSynopsis": "St2026 Puntata del 21/12/2026 - Interviste faccia a faccia, spettacolo, musica, tv, cinema, letteratura e attualita', ogni giorno in diretta con Caterina Balivo e i suoi ospiti.",
+   "epgEventTitle": "Stag. 2026 - La volta buona"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "S30E8 - Krusty il clown",
+    "episodeNumber": 8,
+    "seasonNumber": 30,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 56,
+     "name": "Animazione"
+    }
+   },
+   "eventId": "416351551",
+   "starttime": "2026-12-21T13:10:49Z",
+   "endtime": "2026-12-21T13:35:49Z",
+   "eventTitle": "S30E8 - Krusty il clown",
+   "eventSynopsis": "S30 Ep8 Krusty il clown - Nel nuovo riassetto del giornale della scuola, Lisa viene messa a fare riassunti e commenti dei programmi TV. Ma il ruolo le sta stretto e lo affida a Homer.",
+   "epgEventTitle": "S30 Ep8 - I Simpson"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "S30E9 - Il buio oltre casa Simpson",
+    "episodeNumber": 9,
+    "seasonNumber": 30,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 56,
+     "name": "Animazione"
+    }
+   },
+   "eventId": "416351553",
+   "starttime": "2026-12-21T13:36:33Z",
+   "endtime": "2026-12-21T14:01:33Z",
+   "eventTitle": "S30E9 - Il buio oltre casa Simpson",
+   "eventSynopsis": "S30 Ep9 Il buio oltre casa Simpson - Lisa e' presa dal libro \"Il Buio Oltre la Siepe\" e proietta scene del libro nella vita reale. La stima per suo padre raggiunge livelli spropositati.",
+   "epgEventTitle": "S30 Ep9 - I Simpson"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "L'uomo che uccise Don Chisciotte",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 63,
+     "name": "Avventura"
+    }
+   },
+   "eventId": "416352646",
+   "starttime": "2026-12-21T13:39:15Z",
+   "endtime": "2026-12-21T16:26:15Z",
+   "eventTitle": "L'uomo che uccise Don Chisciotte",
+   "eventSynopsis": "Toby e' un regista pubblicitario geniale che si trova su un set spagnolo in cui sta lavorando su un soggetto legato a Don Chisciotte. Regia di T. Gilliam; ESP 2018",
+   "epgEventTitle": "L'uomo che uccise Don Chisciotte"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 11 - Integrita'",
+    "episodeNumber": 11,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416351555",
+   "starttime": "2026-12-21T14:01:56Z",
+   "endtime": "2026-12-21T14:55:56Z",
+   "eventTitle": "Ep. 11 - Integrita'",
+   "eventSynopsis": "S1 Ep11 Integrita' - Un Ranger viene ucciso per far evadere un detenuto che veniva spostato dall'Ufficio dello Sceriffo al Texas. Riggs e Murtaugh sospettano di qualcuno dell'Ufficio dello Sceriffo.",
+   "epgEventTitle": "S1 Ep11 - Lethal Weapon"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Il paradiso delle signore - Stag. 11 Ep. 75 - Episodio 75",
+    "episodeNumber": 75,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416346984",
+   "starttime": "2026-12-21T14:50:00Z",
+   "endtime": "2026-12-21T15:40:00Z",
+   "eventTitle": "Il paradiso delle signore - Stag. 11 Ep. 75 - Episodio 75",
+   "eventSynopsis": "St11 Ep75 Episodio 75 - Villa Guarnieri si prepara a festeggiare il Natale con la famiglia al completo. Diana, rientrata a casa dall'ospedale dopo l'incidente, e' circondata dalle premure di Carla. Iacopo e Roberto trovan...",
+   "epgEventTitle": "Il paradiso delle signore - Stag. 11 Ep. 75 - Episodio 75"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Trasparenza",
+    "episodeNumber": 9,
+    "seasonNumber": 8,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416351556",
+   "starttime": "2026-12-21T14:56:18Z",
+   "endtime": "2026-12-21T15:56:18Z",
+   "eventTitle": "Trasparenza",
+   "eventSynopsis": "S8 Ep9 Trasparenza - Il team indaga sull'avvelenamento da polonio 210 di una donna russa, Katarina Polunin, che aveva lasciato il Paese d'origine nel 1988 per vivere negli Stati Uniti.",
+   "epgEventTitle": "S8 Ep9 - NCIS: Los Angeles"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Tg1",
+    "genre": {
+     "id": 5,
+     "name": "Informazione"
+    },
+    "subgenre": {
+     "id": 13,
+     "name": "Notiziario"
+    }
+   },
+   "eventId": "416346986",
+   "starttime": "2026-12-21T15:40:00Z",
+   "endtime": "2026-12-21T15:50:00Z",
+   "eventTitle": "Tg1",
+   "eventSynopsis": "Notiziario",
+   "epgEventTitle": "Tg1"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Tg1",
+    "genre": {
+     "id": 5,
+     "name": "Informazione"
+    },
+    "subgenre": {
+     "id": 13,
+     "name": "Notiziario"
+    }
+   },
+   "eventId": "416346988",
+   "starttime": "2026-12-21T15:50:00Z",
+   "endtime": "2026-12-21T16:45:00Z",
+   "eventTitle": "Tg1",
+   "eventSynopsis": "Cerimonia per lo scambio degli Auguri di Fine Anno - Quirinale: Cerimonia per lo scambio degli Auguri di Fine Anno con i Rappresentanti delle Istituzioni, delle Forze Politiche e della Societa' Civile da parte del Presidente della Repubblica Sergio M...",
+   "epgEventTitle": "Tg1"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "La testa del serpente",
+    "episodeNumber": 10,
+    "seasonNumber": 8,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416351558",
+   "starttime": "2026-12-21T15:56:57Z",
+   "endtime": "2026-12-21T16:49:57Z",
+   "eventTitle": "La testa del serpente",
+   "eventSynopsis": "S8 La testa del serpente - Una donna uccide due uomini, che fingono di essere Vicesceriffi della Polizia, davanti alla casa di Callen e il team si trova immerso nell'indagine sulla talpa.",
+   "epgEventTitle": "S8 Ep10 - NCIS: Los Angeles"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Il figlio di Kociss",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 63,
+     "name": "Avventura"
+    }
+   },
+   "eventId": "416352647",
+   "starttime": "2026-12-21T16:26:32Z",
+   "endtime": "2026-12-21T18:09:32Z",
+   "eventTitle": "Il figlio di Kociss",
+   "eventSynopsis": "Alla morte di Kociss i suoi figli si scontrano sulla condotta da tenere nei confronti dei bianchi: uno e' per la pace, l'altro per la guerra spietata. Regia di D. Sirk; USA 1954",
+   "epgEventTitle": "Il figlio di Kociss"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - Vita in diretta",
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 117,
+     "name": "Attualita"
+    }
+   },
+   "eventId": "416346989",
+   "starttime": "2026-12-21T16:45:00Z",
+   "endtime": "2026-12-21T17:40:00Z",
+   "eventTitle": "Stag. 2026 - Vita in diretta",
+   "eventSynopsis": "St2026 Puntata del 21/12/2026 - Alberto Matano conduce il programma di attualita', cronaca e spettacolo del pomeriggio di Rai 1. Collegamenti in diretta con inviati sul territorio, esperti e ospiti in studio per gli approfondimen...",
+   "epgEventTitle": "Stag. 2026 - Vita in diretta"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Sport mediaset '26 - anticipazione, 16",
+    "episodeNumber": 16,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 91,
+     "name": "Talk Show"
+    }
+   },
+   "eventId": "416351560",
+   "starttime": "2026-12-21T16:50:10Z",
+   "endtime": "2026-12-21T16:54:10Z",
+   "eventTitle": "Sport mediaset '26 - anticipazione, 16",
+   "eventSynopsis": ".. anticipazione (diretta) - - Approfondimento quotidiano in diretta sul mondo del calcio e dello sport a cura della redazione giornalistica di Sport Mediaset.",
+   "epgEventTitle": "S1 Ep16 - Sport mediaset '26 -..",
+   "programHighlights": "L"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "SPORT MEDIASET EDIZIONE ORE 18.00",
+    "episodeNumber": 51,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 91,
+     "name": "Talk Show"
+    }
+   },
+   "eventId": "416351562",
+   "starttime": "2026-12-21T16:54:32Z",
+   "endtime": "2026-12-21T17:19:32Z",
+   "eventTitle": "SPORT MEDIASET EDIZIONE ORE 18.00",
+   "eventSynopsis": "Approfondimento quotidiano in diretta sul mondo del calcio e dello sport a cura della redazione giornalistica di Sport Mediaset.",
+   "epgEventTitle": "S1 Ep51 - Sport mediaset ",
+   "programHighlights": "L"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Studio Aperto",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 91,
+     "name": "Talk Show"
+    }
+   },
+   "eventId": "416351563",
+   "starttime": "2026-12-21T17:19:57Z",
+   "endtime": "2026-12-21T17:29:57Z",
+   "eventTitle": "Studio Aperto",
+   "eventSynopsis": "Notizie e approfondimenti in diretta sui temi di attualita' quotidiani a cura della redazione giornalistica di Studio Aperto.",
+   "epgEventTitle": "Studio Aperto",
+   "programHighlights": "L"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Studio Aperto",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 91,
+     "name": "Talk Show"
+    }
+   },
+   "eventId": "416351566",
+   "starttime": "2026-12-21T17:30:00Z",
+   "endtime": "2026-12-21T17:56:00Z",
+   "eventTitle": "Studio Aperto",
+   "eventSynopsis": "Notizie e approfondimenti in diretta sui temi di attualita' quotidiani a cura della redazione giornalistica di Studio Aperto.",
+   "epgEventTitle": "Studio Aperto",
+   "programHighlights": "L"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - L'Eredita'",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 86,
+     "name": "Quiz"
+    }
+   },
+   "eventId": "416346990",
+   "starttime": "2026-12-21T17:40:00Z",
+   "endtime": "2026-12-21T19:00:00Z",
+   "eventTitle": "Stag. 2026 - L'Eredita'",
+   "eventSynopsis": "St2026 Puntata del 21/12/2026 - Il game show di Rai Uno in cui 7 concorrenti si sfidano in diverse prove ad eliminazione, fino ad arrivare alla fase finale del gioco, l'imperdibile Ghigliottina.",
+   "epgEventTitle": "Stag. 2026 - L'Eredita'"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "STUDIO APERTO MAG",
+    "episodeNumber": 355,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 7,
+     "name": "Altri Programmi"
+    },
+    "subgenre": {
+     "id": 36,
+     "name": "Altri"
+    }
+   },
+   "eventId": "416351568",
+   "starttime": "2026-12-21T17:56:32Z",
+   "endtime": "2026-12-21T18:32:32Z",
+   "eventTitle": "STUDIO APERTO MAG",
+   "eventSynopsis": "Notizie e approfondimenti in diretta sui temi di attualita' quotidiani a cura della redazione giornalistica di Studio Aperto.",
+   "epgEventTitle": "S1 Ep355 - Studio Aperto Mag"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Anatomia di un incendio",
+    "episodeNumber": 16,
+    "seasonNumber": 2,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416352648",
+   "starttime": "2026-12-21T18:10:16Z",
+   "endtime": "2026-12-21T19:09:16Z",
+   "eventTitle": "Ep. 16 - Anatomia di un incendio",
+   "eventSynopsis": "S2 Ep16 Anatomia di un incendio - Kojak lavora al caso di un cadavere rinvenuto in un palazzo andato a fuoco, forse per un incendio doloso. E' avvenuto prima l'omicidio o l'incendio?",
+   "epgEventTitle": "S2 Ep16 - Kojak"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 18 - Alice nel paese delle cattiverie",
+    "episodeNumber": 18,
+    "seasonNumber": 12,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416351570",
+   "starttime": "2026-12-21T18:32:57Z",
+   "endtime": "2026-12-21T19:39:57Z",
+   "eventTitle": "Ep. 18 - Alice nel paese delle cattiverie",
+   "eventSynopsis": "S12 Ep18 Alice nel paese delle cattiverie - La squadra della scientifica viene chiamata a indagare su un omicidio con rapina a un matrimonio in stile \"Alice nel paese delle meraviglie\".",
+   "epgEventTitle": "S12 Ep18 - C.S.I. - Scena del crimine"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "TELEGIORNALE",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 2,
+     "name": "Intrattenimento"
+    }
+   },
+   "eventId": "416346991",
+   "starttime": "2026-12-21T19:00:00Z",
+   "endtime": "2026-12-21T19:30:00Z",
+   "eventTitle": "TELEGIORNALE",
+   "eventSynopsis": "Intrattenimento",
+   "epgEventTitle": "TELEGIORNALE"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 18 - Missione in incognito",
+    "episodeNumber": 18,
+    "seasonNumber": 6,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416352649",
+   "starttime": "2026-12-21T19:09:39Z",
+   "endtime": "2026-12-21T20:12:39Z",
+   "eventTitle": "Missione in incognito",
+   "eventSynopsis": "S6 Ep18 Missione in incognito - Durante un'azione per sventare uno scambio di droga e armi, Trivette riconosce nell'individuo soprannominato Pantera, suo fratello Simon.",
+   "epgEventTitle": "S6 Ep18 - Walker Texas Ranger"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - Affari tuoi",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 86,
+     "name": "Quiz"
+    }
+   },
+   "eventId": "416346992",
+   "starttime": "2026-12-21T19:30:00Z",
+   "endtime": "2026-12-21T20:30:00Z",
+   "eventTitle": "Stag. 2026 - Affari tuoi",
+   "eventSynopsis": "St2026 Puntata del 21/12/2026 - Stefano De Martino conduce \"Affari tuoi\": 20 concorrenti, uno per regione d'Italia, sfidano la fortuna e il \"Dottore\" per trovare il pacco contenente 300.000 euro.",
+   "epgEventTitle": "Stag. 2026 - Affari tuoi"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 14 - Tieniti stretti gli amici",
+    "episodeNumber": 14,
+    "seasonNumber": 15,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416351573",
+   "starttime": "2026-12-21T19:40:33Z",
+   "endtime": "2026-12-21T20:31:33Z",
+   "eventTitle": "Ep. 14 - Tieniti stretti gli amici",
+   "eventSynopsis": "S15 Ep14 Tieniti stretti gli amici - Il team di Gibbs indaga sulla morte di un marine con l'aiuto dell'ex agente FBI Fornell, divenuto investigatore privato.",
+   "epgEventTitle": "S15 Ep14 - NCIS - Unita' Anticrimine"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Sherlock Holmes: Gioco di ombre",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 32,
+     "name": "Azione"
+    }
+   },
+   "eventId": "416352650",
+   "starttime": "2026-12-21T20:12:52Z",
+   "endtime": "2026-12-21T22:45:52Z",
+   "eventTitle": "Sherlock Holmes - Gioco di ombre",
+   "eventSynopsis": "Dietro alle bombe di supposta matrice anarchica esplose a Strasburgo e a Vienna, c'e' la mente geniale e diabolica del nemico di Sherlock Holmes: il prof. Moriarty. Regia di G. Ritchie; USA 2011",
+   "epgEventTitle": "Sherlock Holmes - Gioco di ombre"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - Celebration",
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 84,
+     "name": "Musica"
+    }
+   },
+   "eventId": "416346993",
+   "starttime": "2026-12-21T20:30:00Z",
+   "endtime": "2026-12-21T23:10:00Z",
+   "eventTitle": "Stag. 2026 - Doc Celebration Show",
+   "eventSynopsis": "St2026 Puntata del 21/12/2026 - DOC Celebration Show e' una grande serata-evento di intrattenimento che celebra DOC  nelle tue mani, la serie medical dei record prodotta da Lux Vide  societa' del Gruppo Fremantle  in collaborazio...",
+   "epgEventTitle": "Stag. 2026 - Doc Celebration Show"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Dune",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 32,
+     "name": "Azione"
+    }
+   },
+   "eventId": "416351575",
+   "starttime": "2026-12-21T20:31:34Z",
+   "endtime": "2026-12-21T23:35:34Z",
+   "eventTitle": "Dune",
+   "eventSynopsis": "Sul pianeta Arrakis e' possibile estrarre la Spezia, la materia che garantisce la sopravvivenza. Il futuro, in pericolo, e' nelle mani di Paul, l'erede dei \"buoni\". Regia di D. Villeneuve; USA 2021",
+   "epgEventTitle": "Dune"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Attacco a Mumbai : Una vera storia di coraggio",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 11,
+     "name": "Drammatico"
+    }
+   },
+   "eventId": "416352651",
+   "starttime": "2026-12-21T22:46:28Z",
+   "endtime": "2026-12-22T01:03:28Z",
+   "eventTitle": "Attacco a Mumbai - Una vera storia di coraggio",
+   "eventSynopsis": ".. coraggio - La vera storia dell'attentato al Taj Mahal Palace Hotel di Mumbai, in India. Uno chef coraggioso e un suo assistente rischiano la vita per salvare gli ospiti. Regia di A. Maras; AUS 2018",
+   "epgEventTitle": "Attacco a Mumbai - Una vera storia di coraggio"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Tg1",
+    "genre": {
+     "id": 5,
+     "name": "Informazione"
+    },
+    "subgenre": {
+     "id": 13,
+     "name": "Notiziario"
+    }
+   },
+   "eventId": "416354066",
+   "starttime": "2026-12-21T23:10:00Z",
+   "endtime": "2026-12-21T23:15:00Z",
+   "eventTitle": "Tg1",
+   "eventSynopsis": "Notiziario",
+   "epgEventTitle": "Tg1"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - XXI Secolo",
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 117,
+     "name": "Attualita"
+    }
+   },
+   "eventId": "416354067",
+   "starttime": "2026-12-21T23:15:00Z",
+   "endtime": "2026-12-22T00:45:00Z",
+   "eventTitle": "Stag. 2026 - XXI Secolo",
+   "eventSynopsis": "St2026 Puntata del 21/12/2026 - Francesco Giorgino dedica la puntata al Natale, al suo significato religioso e culturale e al dibattito sulla cancel culture. Con monsignor Vincenzo Paglia, una riflessione sull'attualita' del mess...",
+   "epgEventTitle": "Stag. 2026 - XXI Secolo"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Sport mediaset monday night 26'-27', 18",
+    "episodeNumber": 18,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 7,
+     "name": "Altri Programmi"
+    },
+    "subgenre": {
+     "id": 36,
+     "name": "Altri"
+    }
+   },
+   "eventId": "416351577",
+   "starttime": "2026-12-21T23:35:58Z",
+   "endtime": "2026-12-22T00:08:58Z",
+   "eventTitle": "Sport mediaset monday night 26'-27', 18",
+   "eventSynopsis": "Tutte le notizie sul mondo del calcio e dello sport a cura della redazione giornalistica di Sport Mediaset. Conduce Benedetta Radaelli.",
+   "epgEventTitle": "S1 Ep18 - Sport Mediaset Monday Night"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Puntata del 20 dicembre",
+    "episodeNumber": 51,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 91,
+     "name": "Talk Show"
+    }
+   },
+   "eventId": "416351579",
+   "starttime": "2026-12-22T00:09:27Z",
+   "endtime": "2026-12-22T00:38:27Z",
+   "eventTitle": "Puntata del 20 dicembre",
+   "eventSynopsis": "S1 Ep51 - Appuntamento con il Magazine Green all'insegna della sostenibilita'.",
+   "epgEventTitle": "S1 Ep51 - E-Planet"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Puntata del 19 dicembre #DriveUp",
+    "episodeNumber": 32,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 91,
+     "name": "Talk Show"
+    }
+   },
+   "eventId": "416351581",
+   "starttime": "2026-12-22T00:38:31Z",
+   "endtime": "2026-12-22T01:13:31Z",
+   "eventTitle": "Puntata del 19 dicembre #DriveUp",
+   "eventSynopsis": "Magazine di motori che ci guida tra supercar e auto da sogno, approfondimenti sui modelli piu' recenti e anticipazioni sulle novita' piu' interessanti.",
+   "epgEventTitle": "S1 Ep32 - Drive up '26 (it1)"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Che tempo fa",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 2,
+     "name": "Intrattenimento"
+    }
+   },
+   "eventId": "416354069",
+   "starttime": "2026-12-22T00:45:00Z",
+   "endtime": "2026-12-22T00:50:00Z",
+   "eventTitle": "Che tempo fa",
+   "eventSynopsis": "Intrattenimento",
+   "epgEventTitle": "Che tempo fa"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - Sottovoce",
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 117,
+     "name": "Attualita"
+    }
+   },
+   "eventId": "416354070",
+   "starttime": "2026-12-22T00:50:00Z",
+   "endtime": "2026-12-22T02:20:00Z",
+   "eventTitle": "Stag. 2026 - Sottovoce",
+   "eventSynopsis": "St2026 Puntata del 21/12/2026 - Gigi Marzullo ripercorre l'itinerario umano, artistico e professionale di personaggi dello sport, dello spettacolo o della cultura.",
+   "epgEventTitle": "Stag. 2026 - Sottovoce"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Bentornati al sud con Claudio Bisio e Alessandro Siani",
+    "episodeNumber": 52,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 23,
+     "name": "Show"
+    }
+   },
+   "eventId": "416352652",
+   "starttime": "2026-12-22T01:03:46Z",
+   "endtime": "2026-12-22T01:12:46Z",
+   "eventTitle": "Bentornati al sud con Claudio Bisio e Alessandro Siani",
+   "eventSynopsis": "La giornalista Anna Praderio firma questa rubrica che approfondisce, con servizi e interviste ai protagonisti del cinema italiano e internazionale, gli eventi legati al mondo dello spettacolo.",
+   "epgEventTitle": "S1 Ep52 - Note di cinema"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "L'uomo che uccise Don Chisciotte",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 63,
+     "name": "Avventura"
+    }
+   },
+   "eventId": "416352653",
+   "starttime": "2026-12-22T01:13:14Z",
+   "endtime": "2026-12-22T03:21:14Z",
+   "eventTitle": "L'uomo che uccise Don Chisciotte",
+   "eventSynopsis": "Toby e' un regista pubblicitario geniale che si trova su un set spagnolo in cui sta lavorando su un soggetto legato a Don Chisciotte. Regia di T. Gilliam; ESP 2018",
+   "epgEventTitle": "L'uomo che uccise Don Chisciotte"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Studio Aperto - La giornata",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 91,
+     "name": "Talk Show"
+    }
+   },
+   "eventId": "416351583",
+   "starttime": "2026-12-22T01:14:15Z",
+   "endtime": "2026-12-22T01:26:15Z",
+   "eventTitle": "Studio Aperto - La giornata",
+   "eventSynopsis": "I principali fatti e notizie della giornata a cura della redazione giornalistica di Studio Aperto.",
+   "epgEventTitle": "Studio Aperto - La giornata"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Land of the Lost",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 63,
+     "name": "Avventura"
+    }
+   },
+   "eventId": "416369115",
+   "starttime": "2026-12-22T01:27:06Z",
+   "endtime": "2026-12-22T02:56:06Z",
+   "eventTitle": "Land of the Lost",
+   "eventSynopsis": "Tre adulti finiscono in una terra misteriosa popolata da dinosauri e altre creature, compresa una pericolosa razza di uomini delle caverne. Con Will Ferrell Regia di B. Silberling; USA 2009",
+   "epgEventTitle": "Land of the Lost"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "RaiNews",
+    "genre": {
+     "id": 5,
+     "name": "Informazione"
+    },
+    "subgenre": {
+     "id": 13,
+     "name": "Notiziario"
+    }
+   },
+   "eventId": "416354071",
+   "starttime": "2026-12-22T02:20:00Z",
+   "endtime": "2026-12-22T04:55:00Z",
+   "eventTitle": "RaiNews",
+   "eventSynopsis": "Notiziario",
+   "epgEventTitle": "RaiNews"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 71 - Ti vuole De Marinis",
+    "episodeNumber": 15,
+    "seasonNumber": 6,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416419580",
+   "starttime": "2026-12-22T02:56:27Z",
+   "endtime": "2026-12-22T03:02:27Z",
+   "eventTitle": "Ep. 71 - Ti vuole De Marinis",
+   "eventSynopsis": "S1 Ep15 Ti vuole De Marinis - Le vicende degli impiegati di un'azienda si intrecciano intorno alla macchinetta del caffe'. Con Luca Bizzarri, Paolo Kessisoglu",
+   "epgEventTitle": "S6 Ep15 - Camera Cafe'"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 80 - Due paroline magiche",
+    "episodeNumber": 16,
+    "seasonNumber": 6,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416419581",
+   "starttime": "2026-12-22T03:03:01Z",
+   "endtime": "2026-12-22T03:09:01Z",
+   "eventTitle": "Episodio 80 - Due paroline magiche",
+   "eventSynopsis": "S6 Ep16 Due paroline magiche - Le vicende degli impiegati di un'azienda si intrecciano intorno alla macchinetta del caffe'. Con Luca Bizzarri, Paolo Kessisoglu",
+   "epgEventTitle": "S6 Ep16 - Camera Cafe'"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 26 - La giornata perfetta",
+    "episodeNumber": 17,
+    "seasonNumber": 6,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416419582",
+   "starttime": "2026-12-22T03:09:20Z",
+   "endtime": "2026-12-22T03:14:20Z",
+   "eventTitle": "Ep. 26 - La giornata perfetta",
+   "eventSynopsis": "S6 Ep17 La giornata perfetta - Le vicende degli impiegati di un'azienda si intrecciano intorno alla macchinetta del caffe'. Con Luca Bizzarri, Paolo Kessisoglu",
+   "epgEventTitle": "S6 Ep17 - Camera Cafe'"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 3 - Incontri ravvicinati in Alaska",
+    "episodeNumber": 3,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 53,
+     "name": "Scienza"
+    }
+   },
+   "eventId": "416369116",
+   "starttime": "2026-12-22T03:14:49Z",
+   "endtime": "2026-12-22T03:57:49Z",
+   "eventTitle": "Ep. 3 - Incontri ravvicinati in Alaska",
+   "eventSynopsis": "S1 Ep3 - Per decenni, nello stato dellAlaska si sono verificati fenomeni inspiegabili, tra sparizioni, avvistamenti e leggende.",
+   "epgEventTitle": "S1 Ep3 - Presenze aliene"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Il figlio di Kociss",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 63,
+     "name": "Avventura"
+    }
+   },
+   "eventId": "416352654",
+   "starttime": "2026-12-22T03:31:54Z",
+   "endtime": "2026-12-22T04:34:54Z",
+   "eventTitle": "Il figlio di Kociss",
+   "eventSynopsis": "Alla morte di Kociss i suoi figli si scontrano sulla condotta da tenere nei confronti dei bianchi: uno e' per la pace, l'altro per la guerra spietata. Regia di D. Sirk; USA 1954",
+   "epgEventTitle": "Il figlio di Kociss"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 4 - Il vortice di sedona in arizona",
+    "episodeNumber": 4,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 53,
+     "name": "Scienza"
+    }
+   },
+   "eventId": "416369117",
+   "starttime": "2026-12-22T03:58:05Z",
+   "endtime": "2026-12-22T04:41:05Z",
+   "eventTitle": "Ep. 4 - Il vortice di sedona in arizona",
+   "eventSynopsis": "S1 Ep4 Il vortice di sedona in arizona - Sedona, in Arizona, e' un punto di riferimento per gli avvistamenti UFO e per chi spera di vivere risvegli spirituali.",
+   "epgEventTitle": "S1 Ep4 - Presenze aliene"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Prezzo della verita'",
+    "episodeNumber": 22,
+    "seasonNumber": 4,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416352655",
+   "starttime": "2026-12-22T04:35:04Z",
+   "endtime": "2026-12-22T05:09:04Z",
+   "eventTitle": "Prezzo della verita'",
+   "eventSynopsis": "S4 Ep22 Prezzo della verita' - Una donna rimane paralizzata in seguito ad un colpo di arma da fuoco durante una rapina.",
+   "epgEventTitle": "S4 Ep22 - Kojak"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 5 - Le pinete del New Jersey",
+    "episodeNumber": 5,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 53,
+     "name": "Scienza"
+    }
+   },
+   "eventId": "416369118",
+   "starttime": "2026-12-22T04:41:21Z",
+   "endtime": "2026-12-22T05:27:21Z",
+   "eventTitle": "Ep. 5 - Le pinete del New Jersey",
+   "eventSynopsis": "S1 Ep5 - In Pine Barrens, vasta pineta dello Stato del New Jersey, tanti sostengono di aver visto strane luci fluttuanti, UFO e apparizioni spettrali.",
+   "epgEventTitle": "S1 Ep5 - Presenze aliene"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - 1mattina News",
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 117,
+     "name": "Attualita"
+    }
+   },
+   "eventId": "416354072",
+   "starttime": "2026-12-22T04:55:00Z",
+   "endtime": "2026-12-22T05:28:00Z",
+   "eventTitle": "Stag. 2026 - 1mattina News",
+   "eventSynopsis": "St2026 Puntata del 22/12/2026 - Notizie e attualita' in tempo reale dall'Italia e dal mondo. Approfondimenti, ospiti in studio, inviati del Tg1 e interviste ai protagonisti della cronaca, dello sport, della cultura e dello spetta...",
+   "epgEventTitle": "Stag. 2026 - 1mattina News"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Sister maria",
+    "episodeNumber": 24,
+    "seasonNumber": 4,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416350818",
+   "starttime": "2026-12-22T05:09:04Z",
+   "endtime": "2026-12-22T05:56:04Z",
+   "eventTitle": "Sister maria",
+   "eventSynopsis": "S4 Ep24 Sister Maria - Una suora nutre forti rancori nei confronti di un dirigente di una compagnia aerea che lei sospetta essere responsabile della morte della sorella.",
+   "epgEventTitle": "S4 Ep24 - Kojak"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Olympic",
+    "episodeNumber": 1,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 12,
+     "name": "Natura"
+    }
+   },
+   "eventId": "416348985",
+   "starttime": "2026-12-22T05:27:59Z",
+   "endtime": "2026-12-22T06:22:59Z",
+   "eventTitle": "Olympic",
+   "eventSynopsis": ".. Nord America - S1 Ep7 - Dalla vasta distesa dell'Oceano Pacifico sorge la penisola olimpica con la sua costa frastagliata, le foreste bagnate dalla pioggia e le alte vette.",
+   "epgEventTitle": "S1 Ep1 - Alla scoperta dei parchi nazionali del.."
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "CCISS - Viaggiare informati",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 2,
+     "name": "Intrattenimento"
+    }
+   },
+   "eventId": "416362844",
+   "starttime": "2026-12-22T05:28:00Z",
+   "endtime": "2026-12-22T05:30:00Z",
+   "eventTitle": "CCISS - Viaggiare informati",
+   "eventSynopsis": "Previsioni sulla viabilita' CCISS Viaggiare informati",
+   "epgEventTitle": "CCISS - Viaggiare informati"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Tg1",
+    "genre": {
+     "id": 5,
+     "name": "Informazione"
+    },
+    "subgenre": {
+     "id": 13,
+     "name": "Notiziario"
+    }
+   },
+   "eventId": "416362846",
+   "starttime": "2026-12-22T05:30:00Z",
+   "endtime": "2026-12-22T06:00:00Z",
+   "eventTitle": "Tg1",
+   "eventSynopsis": "Notiziario",
+   "epgEventTitle": "Tg1"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Caccia al traditore",
+    "episodeNumber": 25,
+    "seasonNumber": 4,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416350819",
+   "starttime": "2026-12-22T05:56:32Z",
+   "endtime": "2026-12-22T06:43:32Z",
+   "eventTitle": "Caccia al traditore",
+   "eventSynopsis": "S4 Ep25 Caccia al traditore - Una zingara e' determinata a vendicarsi delle persone che ritiene responsabili del massacro della sua famiglia. Il suo piano prevede in coinvolgimento di Kojak.",
+   "epgEventTitle": "S4 Ep25 - Kojak"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Tg1",
+    "genre": {
+     "id": 5,
+     "name": "Informazione"
+    },
+    "subgenre": {
+     "id": 13,
+     "name": "Notiziario"
+    }
+   },
+   "eventId": "416362848",
+   "starttime": "2026-12-22T06:00:00Z",
+   "endtime": "2026-12-22T06:08:00Z",
+   "eventTitle": "Tg1",
+   "eventSynopsis": "Notiziario",
+   "epgEventTitle": "Tg1"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Che tempo fa",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 2,
+     "name": "Intrattenimento"
+    }
+   },
+   "eventId": "416362850",
+   "starttime": "2026-12-22T06:08:00Z",
+   "endtime": "2026-12-22T07:00:00Z",
+   "eventTitle": "Che tempo fa",
+   "eventSynopsis": "Intrattenimento",
+   "epgEventTitle": "Che tempo fa"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 18 - La pillola del diavolo",
+    "episodeNumber": 18,
+    "seasonNumber": 4,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416349013",
+   "starttime": "2026-12-22T06:23:19Z",
+   "endtime": "2026-12-22T07:09:19Z",
+   "eventTitle": "Ep. 18 - La pillola del diavolo",
+   "eventSynopsis": "S4 Ep18 La pillola del diavolo - Per smascherare un grosso spacciatore di anfetamine ed anabolizzanti, che rifornisce soprattutto studenti del liceo, Walker si improvvisa professore.",
+   "epgEventTitle": "S4 Ep18 - Walker Texas Ranger"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "In nome del Papa Re",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 11,
+     "name": "Drammatico"
+    }
+   },
+   "eventId": "416350820",
+   "starttime": "2026-12-22T06:43:58Z",
+   "endtime": "2026-12-22T09:02:58Z",
+   "eventTitle": "In nome del Papa Re",
+   "eventSynopsis": "Secondo film di una trilogia sul tema del rapporto tra popolo e aristocrazia romana, con il potere pontificio, nel periodo risorgimentale. Con Nino Manfredi. Regia di L. Magni; ITA 1977",
+   "epgEventTitle": "In nome del Papa Re"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Tg1",
+    "genre": {
+     "id": 5,
+     "name": "Informazione"
+    },
+    "subgenre": {
+     "id": 13,
+     "name": "Notiziario"
+    }
+   },
+   "eventId": "416362852",
+   "starttime": "2026-12-22T07:00:00Z",
+   "endtime": "2026-12-22T07:27:00Z",
+   "eventTitle": "Tg1",
+   "eventSynopsis": "Notiziario",
+   "epgEventTitle": "Tg1"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Il lavoro di questa donna",
+    "episodeNumber": 1,
+    "seasonNumber": 7,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416349019",
+   "starttime": "2026-12-22T07:10:17Z",
+   "endtime": "2026-12-22T07:57:17Z",
+   "eventTitle": "Il lavoro di questa donna",
+   "eventSynopsis": "S7 Ep1 Il lavoro di questa donna - Mentre Andy assume il comando della stazione, la vita di Jack e' in bilico e Natasha lotta per la sua carriera.",
+   "epgEventTitle": "S7 Ep1 - Station 19"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Che tempo fa",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 2,
+     "name": "Intrattenimento"
+    }
+   },
+   "eventId": "416362855",
+   "starttime": "2026-12-22T07:27:00Z",
+   "endtime": "2026-12-22T07:35:00Z",
+   "eventTitle": "Che tempo fa",
+   "eventSynopsis": "Intrattenimento",
+   "epgEventTitle": "Che tempo fa"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - Unomattina",
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 117,
+     "name": "Attualita"
+    }
+   },
+   "eventId": "416362856",
+   "starttime": "2026-12-22T07:35:00Z",
+   "endtime": "2026-12-22T07:55:00Z",
+   "eventTitle": "Stag. 2026 - Unomattina",
+   "eventSynopsis": "St2026 Puntata del 22/12/2026 - Il programma della mattina di Rai1 che racconta l'attualita' italiana ed estera celebra quest'anno il quarantesimo anniversario della sua nascita. Cronaca, politica, cultura, spettacolo, medicina...",
+   "epgEventTitle": "Stag. 2026 - Unomattina"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Tg Parlamento",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 2,
+     "name": "Intrattenimento"
+    }
+   },
+   "eventId": "416362858",
+   "starttime": "2026-12-22T07:55:00Z",
+   "endtime": "2026-12-22T08:00:00Z",
+   "eventTitle": "Tg Parlamento",
+   "eventSynopsis": "Intrattenimento",
+   "epgEventTitle": "Tg Parlamento"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Doppia T",
+    "episodeNumber": 16,
+    "seasonNumber": 4,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416349024",
+   "starttime": "2026-12-22T07:57:41Z",
+   "endtime": "2026-12-22T08:45:41Z",
+   "eventTitle": "Doppia T",
+   "eventSynopsis": "S4 Ep16 Doppia T - Casey decide di candidarsi a consigliere, ma Becks cerca di metterlo in cattiva luce. Herrmann ed i suoi colleghi vorrebbero organizzare l'addio al celibato di Mouch.",
+   "epgEventTitle": "S4 Ep16 - Chicago Fire"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "TG1 LIS",
+    "genre": {
+     "id": 5,
+     "name": "Informazione"
+    },
+    "subgenre": {
+     "id": 13,
+     "name": "Notiziario"
+    }
+   },
+   "eventId": "416362860",
+   "starttime": "2026-12-22T08:00:00Z",
+   "endtime": "2026-12-22T08:03:00Z",
+   "eventTitle": "TG1 LIS",
+   "eventSynopsis": "Notiziario",
+   "epgEventTitle": "TG1 LIS"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - Unomattina",
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 117,
+     "name": "Attualita"
+    }
+   },
+   "eventId": "416362862",
+   "starttime": "2026-12-22T08:03:00Z",
+   "endtime": "2026-12-22T08:50:00Z",
+   "eventTitle": "Stag. 2026 - Unomattina",
+   "eventSynopsis": "St2026 Puntata del 22/12/2026 - Il programma della mattina di Rai1 che racconta l'attualita' italiana ed estera celebra quest'anno il quarantesimo anniversario della sua nascita. Cronaca, politica, cultura, spettacolo, medicina...",
+   "epgEventTitle": "Stag. 2026 - Unomattina"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Courtney",
+    "episodeNumber": 17,
+    "seasonNumber": 4,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416349029",
+   "starttime": "2026-12-22T08:46:17Z",
+   "endtime": "2026-12-22T09:36:17Z",
+   "eventTitle": "Courtney",
+   "eventSynopsis": "S4 Ep17 Courtney - Viene trovato un cadavere in un camino e Severide sospetta che potrebbe essere una bambina scomparsa. Nel frattempo, la campagna elettorale di Casey incontra un ostacolo.",
+   "epgEventTitle": "S4 Ep17 - Chicago Fire"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - Storie italiane",
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 117,
+     "name": "Attualita"
+    }
+   },
+   "eventId": "416362864",
+   "starttime": "2026-12-22T08:50:00Z",
+   "endtime": "2026-12-22T10:55:00Z",
+   "eventTitle": "Stag. 2026 - Storie italiane",
+   "eventSynopsis": "St2026 Puntata del 22/12/2026 - Eleonora Daniele conduce il programma dedicato ai temi di stretta attualita' e ai principali casi di cronaca. In studio storie e protagonisti che raccontano in prima persona le loro esperienze.",
+   "epgEventTitle": "Stag. 2026 - Storie italiane"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Sherlock Holmes: Gioco di ombre",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 32,
+     "name": "Azione"
+    }
+   },
+   "eventId": "416350821",
+   "starttime": "2026-12-22T09:02:59Z",
+   "endtime": "2026-12-22T11:37:59Z",
+   "eventTitle": "Sherlock Holmes - Gioco di ombre",
+   "eventSynopsis": "Dietro alle bombe di supposta matrice anarchica esplose a Strasburgo e a Vienna, c'e' la mente geniale e diabolica del nemico di Sherlock Holmes: il prof. Moriarty. Regia di G. Ritchie; USA 2011",
+   "epgEventTitle": "Sherlock Holmes - Gioco di ombre"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Mai arrendersi",
+    "episodeNumber": 12,
+    "seasonNumber": 18,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416349037",
+   "starttime": "2026-12-22T09:36:29Z",
+   "endtime": "2026-12-22T10:28:29Z",
+   "eventTitle": "Mai arrendersi",
+   "eventSynopsis": "S18 Ep12 Mai arrendersi - Il capitano Beth Williams, prima donna Ranger, nonche' soldato di grande valore, viene aggredita e violentata.",
+   "epgEventTitle": "S18 Ep12 - Law & Order: Special Victims Unit"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Patrimonio netto",
+    "episodeNumber": 14,
+    "seasonNumber": 18,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416349041",
+   "starttime": "2026-12-22T10:28:46Z",
+   "endtime": "2026-12-22T11:24:46Z",
+   "eventTitle": "Patrimonio netto",
+   "eventSynopsis": "S18 Ep14 Patrimonio netto - Un giovane consulente presso una banca d'affari, durante una festa viene stuprata dal suo cliente piu' importante. La ragazza si rivolge all'Unita' Vittime Speciali.",
+   "epgEventTitle": "S18 Ep14 - Law & Order: Special Victims Unit"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - E' sempre mezzogiorno!",
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 127,
+     "name": "Cucina"
+    }
+   },
+   "eventId": "416362866",
+   "starttime": "2026-12-22T10:55:00Z",
+   "endtime": "2026-12-22T12:30:00Z",
+   "eventTitle": "Stag. 2026 - E' sempre mezzogiorno!",
+   "eventSynopsis": "St2026 Puntata del 22/12/2026 - Antonella Clerici riapre la cucina piu' green della televisione italiana e torna con i suoi compagni di E' sempre mezzogiorno per un nuovo anno di interviste, giochi e sorprese.",
+   "epgEventTitle": "Stag. 2026 - E' sempre mezzogiorno!"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Studio Aperto",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 91,
+     "name": "Talk Show"
+    }
+   },
+   "eventId": "416349046",
+   "starttime": "2026-12-22T11:25:00Z",
+   "endtime": "2026-12-22T12:06:00Z",
+   "eventTitle": "Studio Aperto",
+   "eventSynopsis": "Notizie e approfondimenti in diretta sui temi di attualita' quotidiani a cura della redazione giornalistica di Studio Aperto.",
+   "epgEventTitle": "Studio Aperto",
+   "programHighlights": "L"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Attacco a Mumbai : Una vera storia di coraggio",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 11,
+     "name": "Drammatico"
+    }
+   },
+   "eventId": "416350822",
+   "starttime": "2026-12-22T11:38:12Z",
+   "endtime": "2026-12-22T14:13:12Z",
+   "eventTitle": "Attacco a Mumbai - Una vera storia di coraggio",
+   "eventSynopsis": ".. coraggio - La vera storia dell'attentato al Taj Mahal Palace Hotel di Mumbai, in India. Uno chef coraggioso e un suo assistente rischiano la vita per salvare gli ospiti. Regia di A. Maras; AUS 2018",
+   "epgEventTitle": "Attacco a Mumbai - Una vera storia di coraggio"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "SPORT MEDIASET EDIZIONE ORE 13.05",
+    "episodeNumber": 143,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 91,
+     "name": "Talk Show"
+    }
+   },
+   "eventId": "416349052",
+   "starttime": "2026-12-22T12:06:51Z",
+   "endtime": "2026-12-22T12:51:51Z",
+   "eventTitle": "SPORT MEDIASET EDIZIONE ORE 13.05",
+   "eventSynopsis": "Approfondimento quotidiano in diretta sul mondo del calcio e dello sport a cura della redazione giornalistica di Sport Mediaset.",
+   "epgEventTitle": "S1 Ep143 - Sport mediaset 2026 ",
+   "programHighlights": "L"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Tg1",
+    "genre": {
+     "id": 5,
+     "name": "Informazione"
+    },
+    "subgenre": {
+     "id": 13,
+     "name": "Notiziario"
+    }
+   },
+   "eventId": "416362867",
+   "starttime": "2026-12-22T12:30:00Z",
+   "endtime": "2026-12-22T13:05:00Z",
+   "eventTitle": "Tg1",
+   "eventSynopsis": "Notiziario",
+   "epgEventTitle": "Tg1"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "22/12/2026",
+    "episodeNumber": 254,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 91,
+     "name": "Talk Show"
+    }
+   },
+   "eventId": "416349057",
+   "starttime": "2026-12-22T12:52:19Z",
+   "endtime": "2026-12-22T13:12:19Z",
+   "eventTitle": "22/12/2026",
+   "eventSynopsis": "Approfondimento quotidiano in diretta dedicato al mondo dei motori a cura della redazione giornalistica di Sport Mediaset.",
+   "epgEventTitle": "S1 Ep254 - Sport Mediaset Extra ",
+   "programHighlights": "L"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - La volta buona",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 2,
+     "name": "Intrattenimento"
+    }
+   },
+   "eventId": "416362870",
+   "starttime": "2026-12-22T13:05:00Z",
+   "endtime": "2026-12-22T15:00:00Z",
+   "eventTitle": "Stag. 2026 - La volta buona",
+   "eventSynopsis": "St2026 Puntata del 22/12/2026 - Interviste faccia a faccia, spettacolo, musica, tv, cinema, letteratura e attualita', ogni giorno in diretta con Caterina Balivo e i suoi ospiti.",
+   "epgEventTitle": "Stag. 2026 - La volta buona"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "S30E11 - Impazzito per il giocattolo",
+    "episodeNumber": 11,
+    "seasonNumber": 30,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416349064",
+   "starttime": "2026-12-22T13:12:46Z",
+   "endtime": "2026-12-22T13:36:46Z",
+   "eventTitle": "S30E11 - Impazzito per il giocattolo",
+   "eventSynopsis": "S30 Ep11 Impazzito per il giocattolo - Nonno Simpson da' fuori di testa quando Bart svuota un sacchetto di soldatini di plastica. Cosa nasconde questa inaspettata reazione?",
+   "epgEventTitle": "S30 Ep11 - I Simpson"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "S30E12 - La bambina dello scuolabus",
+    "episodeNumber": 12,
+    "seasonNumber": 30,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416349067",
+   "starttime": "2026-12-22T13:37:35Z",
+   "endtime": "2026-12-22T14:01:35Z",
+   "eventTitle": "La bambina dello scuolabus",
+   "eventSynopsis": "S30 Ep12 La bambina dello scuolabus - Lisa vede dallo scuolabus una bambina che le sembra molto affine a lei e, esasperata dal basso livello dei suoi familiari, decide di conoscerla.",
+   "epgEventTitle": "S30 Ep12 - I Simpson"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 10 - Strada a doppio senso",
+    "episodeNumber": 10,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416349072",
+   "starttime": "2026-12-22T14:01:41Z",
+   "endtime": "2026-12-22T14:56:41Z",
+   "eventTitle": "Ep. 10 - Strada a doppio senso",
+   "eventSynopsis": "S1 Ep10 Strada a doppio senso - Riggs e Murtaugh indagano sull'omicidio di un organizzatore di eventi, apparentemente collegato al traffico di droga e alla malavita coreana.",
+   "epgEventTitle": "S1 Ep10 - Lethal Weapon"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Fermati, o mamma spara",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 18,
+     "name": "Commedia"
+    }
+   },
+   "eventId": "416350823",
+   "starttime": "2026-12-22T14:13:36Z",
+   "endtime": "2026-12-22T16:13:36Z",
+   "eventTitle": "Fermati, o mamma spara",
+   "eventSynopsis": "Un poliziotto di Los Angeles riceve la visita della mamma di cui e' succube. Gli ostacolera' la vita privata ma lo aiutera' nelle indagini. Regia di R. Spottiswoode; USA 1992",
+   "epgEventTitle": "Fermati, o mamma spara"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Buone novelle",
+    "episodeNumber": 11,
+    "seasonNumber": 8,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416349077",
+   "starttime": "2026-12-22T14:57:05Z",
+   "endtime": "2026-12-22T15:56:05Z",
+   "eventTitle": "Buone novelle",
+   "eventSynopsis": "S8 Ep11 Buone novelle - Mentre il Natale si avvicina, il team indaga sulla scomparsa di una giovane Capitano di Corvetta, specializzata in crittologia.",
+   "epgEventTitle": "S8 Ep11 - NCIS: Los Angeles"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Il paradiso delle signore - Stag. 11 Ep. 76 - Episodio 76",
+    "episodeNumber": 76,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416362872",
+   "starttime": "2026-12-22T15:00:00Z",
+   "endtime": "2026-12-22T15:45:00Z",
+   "eventTitle": "Il paradiso delle signore - Stag. 11 Ep. 76 - Episodio 76",
+   "eventSynopsis": "St11 Ep76 Episodio 76 - Delia suggerisce un'idea romantica a Ciro per decorare la Caffetteria. L'atmosfera del Natale avvicina Carla e Diana che ritrovano un po' di serenita'. Il cagnolino smarrito riporta Iacopo a un tri...",
+   "epgEventTitle": "Il paradiso delle signore - Stag. 11 Ep. 76 - Episodio 76"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Tg1",
+    "genre": {
+     "id": 5,
+     "name": "Informazione"
+    },
+    "subgenre": {
+     "id": 13,
+     "name": "Notiziario"
+    }
+   },
+   "eventId": "416362874",
+   "starttime": "2026-12-22T15:45:00Z",
+   "endtime": "2026-12-22T15:55:00Z",
+   "eventTitle": "Tg1",
+   "eventSynopsis": "Notiziario",
+   "epgEventTitle": "Tg1"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - Vita in diretta",
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 117,
+     "name": "Attualita"
+    }
+   },
+   "eventId": "416362876",
+   "starttime": "2026-12-22T15:55:00Z",
+   "endtime": "2026-12-22T17:40:00Z",
+   "eventTitle": "Stag. 2026 - Vita in diretta",
+   "eventSynopsis": "St2026 Puntata del 22/12/2026 - Alberto Matano conduce il programma di attualita', cronaca e spettacolo del pomeriggio di Rai 1. Collegamenti in diretta con inviati sul territorio, esperti e ospiti in studio per gli approfondimen...",
+   "epgEventTitle": "Stag. 2026 - Vita in diretta"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Kulinda",
+    "episodeNumber": 12,
+    "seasonNumber": 8,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416349085",
+   "starttime": "2026-12-22T15:56:44Z",
+   "endtime": "2026-12-22T16:49:44Z",
+   "eventTitle": "Kulinda",
+   "eventSynopsis": "S8 Kulinda - Sam viene inviato sotto copertura presso una societa' di sicurezza privata con legami con diverse organizzazioni criminali.",
+   "epgEventTitle": "S8 Ep12 - Ncis: los angeles"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Free Fall - Caduta libera",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 32,
+     "name": "Azione"
+    }
+   },
+   "eventId": "416350824",
+   "starttime": "2026-12-22T16:13:45Z",
+   "endtime": "2026-12-22T18:11:45Z",
+   "eventTitle": "Free Fall - Caduta libera",
+   "eventSynopsis": "Dopo il misterioso suicidio di un collega, Jane, una giovane manager, viene coinvolta in un pericoloso intrigo che potrebbe costarle la vita. Regia di M. Akkad; USA 2014",
+   "epgEventTitle": "Free Fall - Caduta libera"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Sport mediaset '26 - anticipazione, 17",
+    "episodeNumber": 17,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 91,
+     "name": "Talk Show"
+    }
+   },
+   "eventId": "416349089",
+   "starttime": "2026-12-22T16:49:56Z",
+   "endtime": "2026-12-22T16:53:56Z",
+   "eventTitle": "Sport mediaset '26 - anticipazione, 17",
+   "eventSynopsis": ".. anticipazione (diretta) - - Approfondimento quotidiano in diretta sul mondo del calcio e dello sport a cura della redazione giornalistica di Sport Mediaset.",
+   "epgEventTitle": "S1 Ep17 - Sport mediaset '26 -..",
+   "programHighlights": "L"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "SPORT MEDIASET EDIZIONE ORE 18.00",
+    "episodeNumber": 52,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 91,
+     "name": "Talk Show"
+    }
+   },
+   "eventId": "416349093",
+   "starttime": "2026-12-22T16:54:03Z",
+   "endtime": "2026-12-22T17:19:03Z",
+   "eventTitle": "SPORT MEDIASET EDIZIONE ORE 18.00",
+   "eventSynopsis": "Approfondimento quotidiano in diretta sul mondo del calcio e dello sport a cura della redazione giornalistica di Sport Mediaset.",
+   "epgEventTitle": "S1 Ep52 - Sport mediaset ",
+   "programHighlights": "L"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Studio Aperto",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 91,
+     "name": "Talk Show"
+    }
+   },
+   "eventId": "416349098",
+   "starttime": "2026-12-22T17:19:33Z",
+   "endtime": "2026-12-22T17:29:33Z",
+   "eventTitle": "Studio Aperto",
+   "eventSynopsis": "Notizie e approfondimenti in diretta sui temi di attualita' quotidiani a cura della redazione giornalistica di Studio Aperto.",
+   "epgEventTitle": "Studio Aperto",
+   "programHighlights": "L"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Studio Aperto",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 91,
+     "name": "Talk Show"
+    }
+   },
+   "eventId": "416349102",
+   "starttime": "2026-12-22T17:30:00Z",
+   "endtime": "2026-12-22T17:56:00Z",
+   "eventTitle": "Studio Aperto",
+   "eventSynopsis": "Notizie e approfondimenti in diretta sui temi di attualita' quotidiani a cura della redazione giornalistica di Studio Aperto.",
+   "epgEventTitle": "Studio Aperto",
+   "programHighlights": "L"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - L'Eredita'",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 86,
+     "name": "Quiz"
+    }
+   },
+   "eventId": "416362879",
+   "starttime": "2026-12-22T17:40:00Z",
+   "endtime": "2026-12-22T19:00:00Z",
+   "eventTitle": "Stag. 2026 - L'Eredita'",
+   "eventSynopsis": "St2026 Puntata del 22/12/2026 - Il game show di Rai Uno in cui 7 concorrenti si sfidano in diverse prove ad eliminazione, fino ad arrivare alla fase finale del gioco, l'imperdibile Ghigliottina.",
+   "epgEventTitle": "Stag. 2026 - L'Eredita'"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "STUDIO APERTO MAG",
+    "episodeNumber": 356,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 7,
+     "name": "Altri Programmi"
+    },
+    "subgenre": {
+     "id": 36,
+     "name": "Altri"
+    }
+   },
+   "eventId": "416349105",
+   "starttime": "2026-12-22T17:56:52Z",
+   "endtime": "2026-12-22T18:31:52Z",
+   "eventTitle": "STUDIO APERTO MAG",
+   "eventSynopsis": "Notizie e approfondimenti in diretta sui temi di attualita' quotidiani a cura della redazione giornalistica di Studio Aperto.",
+   "epgEventTitle": "S1 Ep356 - Studio Aperto Mag"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Azione di uomini disperati",
+    "episodeNumber": 17,
+    "seasonNumber": 2,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416350825",
+   "starttime": "2026-12-22T18:12:22Z",
+   "endtime": "2026-12-22T19:10:22Z",
+   "eventTitle": "Azione di uomini disperati",
+   "eventSynopsis": "S2 Ep17 Azione di uomini disperati - Quando un cecchino inizia ad uccidere alcuni soci di un'azienda, un semplice contabile della societa' decide di affiancarlo per la propria vendetta.",
+   "epgEventTitle": "S2 Ep17 - Kojak"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 19 - Dna identici",
+    "episodeNumber": 19,
+    "seasonNumber": 12,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416349110",
+   "starttime": "2026-12-22T18:32:50Z",
+   "endtime": "2026-12-22T19:37:50Z",
+   "eventTitle": "Ep. 19 - Dna identici",
+   "eventSynopsis": "S12 Ep19 Dna identici - La squadra deve indagare su un omicidio avvenuto in uno dei casino' della citta'. Per poter trovare il killer, la squadra decide di chiudere tutto l'edificio.",
+   "epgEventTitle": "S12 Ep19 - C.S.I. - Scena del crimine"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Tg1",
+    "genre": {
+     "id": 5,
+     "name": "Informazione"
+    },
+    "subgenre": {
+     "id": 13,
+     "name": "Notiziario"
+    }
+   },
+   "eventId": "416362881",
+   "starttime": "2026-12-22T19:00:00Z",
+   "endtime": "2026-12-22T19:30:00Z",
+   "eventTitle": "Tg1",
+   "eventSynopsis": "Notiziario",
+   "epgEventTitle": "Tg1"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 19 - Scherzi della mente",
+    "episodeNumber": 19,
+    "seasonNumber": 6,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416350826",
+   "starttime": "2026-12-22T19:11:19Z",
+   "endtime": "2026-12-22T20:12:19Z",
+   "eventTitle": "Scherzi della mente",
+   "eventSynopsis": "S6 Ep19 Scherzi della mente - Dopo una festa al centro della speranza, fondato da Maisie, suo figlio Brian viene ucciso dalla moglie Caroline, con la complicita' del suo amante Peter.",
+   "epgEventTitle": "S6 Ep19 - Walker Texas Ranger"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - Affari tuoi",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 86,
+     "name": "Quiz"
+    }
+   },
+   "eventId": "416362883",
+   "starttime": "2026-12-22T19:30:00Z",
+   "endtime": "2026-12-22T20:30:00Z",
+   "eventTitle": "Stag. 2026 - Affari tuoi",
+   "eventSynopsis": "St2026 Puntata del 22/12/2026 - Stefano De Martino conduce \"Affari tuoi\": 20 concorrenti, uno per regione d'Italia, sfidano la fortuna e il \"Dottore\" per trovare il pacco contenente 300.000 euro.",
+   "epgEventTitle": "Stag. 2026 - Affari tuoi"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 15 - Tieniti piu' stretti i nemici",
+    "episodeNumber": 15,
+    "seasonNumber": 15,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416349116",
+   "starttime": "2026-12-22T19:37:50Z",
+   "endtime": "2026-12-22T20:27:50Z",
+   "eventTitle": "Ep. 15 - Tieniti piu' stretti i nemici",
+   "eventSynopsis": "S15 Ep15 Tieniti piu' stretti i nemici - Il team di Gibbs indaga sulla morte dell'avvocato di Gabriel Hicks, un presunto serial killer, scagionato erroneamente da Gibbs.",
+   "epgEventTitle": "S15 Ep15 - NCIS - Unita' Anticrimine"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "E' una sporca faccenda, tenente Parker!",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 68,
+     "name": "Poliziesco"
+    }
+   },
+   "eventId": "416350827",
+   "starttime": "2026-12-22T20:12:19Z",
+   "endtime": "2026-12-22T22:30:19Z",
+   "eventTitle": "E' una sporca faccenda, tenente Parker!",
+   "eventSynopsis": "J. Wayne interpreta un tenente della polizia di Seattle che, dopo essersi dimesso, indaga sull'omicidio di un suo ex collega. Regia di J. Sturges; USA 1974",
+   "epgEventTitle": "E' una sporca faccenda, tenente Parker!"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Miracolo nella 34esima strada",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 18,
+     "name": "Commedia"
+    }
+   },
+   "eventId": "416349122",
+   "starttime": "2026-12-22T20:27:54Z",
+   "endtime": "2026-12-22T22:46:54Z",
+   "eventTitle": "Miracolo nella 34esima strada",
+   "eventSynopsis": "Un anziano signore viene ingaggiato da un grande magazzino di New York per impersonare Babbo Natale. Remake dell'omonimo film del 1947. Regia di L. Mayfield; USA 1994",
+   "epgEventTitle": "Miracolo nella 34esima strada"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Natale senza babbo",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 4,
+     "name": "Cinema"
+    }
+   },
+   "eventId": "416362884",
+   "starttime": "2026-12-22T20:30:00Z",
+   "endtime": "2026-12-22T22:40:00Z",
+   "eventTitle": "Natale senza babbo",
+   "eventSynopsis": "Claus XVI, alias Babbo Natale, e' in crisi e decide di fuggire in una spa, lasciando la moglie Margaret alle prese con i preparativi natalizi. Per salvare la festa piu' attesa dell'anno, Margaret c...",
+   "epgEventTitle": "Natale senza babbo"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Gli uccelli",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 88,
+     "name": "Thriller"
+    }
+   },
+   "eventId": "416350828",
+   "starttime": "2026-12-22T22:30:37Z",
+   "endtime": "2026-12-23T00:53:37Z",
+   "eventTitle": "Gli uccelli",
+   "eventSynopsis": "Un capolavoro del maestro del brivido A. Hitchcock, con T. Hedren. Cosa accadrebbe se improvvisamente un gruppo di uccelli attaccasse le persone? Regia di A. Hitchcock; USA 1963",
+   "epgEventTitle": "Gli uccelli"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Tg1",
+    "genre": {
+     "id": 5,
+     "name": "Informazione"
+    },
+    "subgenre": {
+     "id": 13,
+     "name": "Notiziario"
+    }
+   },
+   "eventId": "416362885",
+   "starttime": "2026-12-22T22:40:00Z",
+   "endtime": "2026-12-22T22:45:00Z",
+   "eventTitle": "Tg1",
+   "eventSynopsis": "Notiziario",
+   "epgEventTitle": "Tg1"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - The Journey - Andrea Bocelli",
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 40,
+     "name": "Documentario"
+    }
+   },
+   "eventId": "416362886",
+   "starttime": "2026-12-22T22:45:00Z",
+   "endtime": "2026-12-22T23:40:00Z",
+   "eventTitle": "Stag. 2026 - The Journey - Andrea Bocelli",
+   "eventSynopsis": "St2026 The Journey - Andrea Bocelli - 22/12/2026 - Un viaggio di 400 chilometri a cavallo, da Roma a Lajatico, lungo l'antica Via Francigena. Il Maestro Andrea Bocelli ripercorre le strade della propria terra, tra paesaggi, incontri, musica e momen...",
+   "epgEventTitle": "Stag. 2026 - The Journey - Andrea Bocelli"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Un amico molto speciale",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 18,
+     "name": "Commedia"
+    }
+   },
+   "eventId": "416349124",
+   "starttime": "2026-12-22T22:47:44Z",
+   "endtime": "2026-12-23T00:19:44Z",
+   "eventTitle": "Un amico molto speciale",
+   "eventSynopsis": "La storia dell'amicizia tra il piccolo Antoine e un ladruncolo mascherato da Babbo Natale. Commedia natalizia dai produttori di \"Quasi amici\". Regia di A. Coffre; FRA 2014",
+   "epgEventTitle": "Un amico molto speciale"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Che tempo fa",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 2,
+     "name": "Intrattenimento"
+    }
+   },
+   "eventId": "416362745",
+   "starttime": "2026-12-22T23:40:00Z",
+   "endtime": "2026-12-22T23:45:00Z",
+   "eventTitle": "Che tempo fa",
+   "eventSynopsis": "Intrattenimento",
+   "epgEventTitle": "Che tempo fa"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - Sottovoce",
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 117,
+     "name": "Attualita"
+    }
+   },
+   "eventId": "416362748",
+   "starttime": "2026-12-22T23:45:00Z",
+   "endtime": "2026-12-23T01:15:00Z",
+   "eventTitle": "Stag. 2026 - Sottovoce",
+   "eventSynopsis": "St2026 Puntata del 22/12/2026 - Gigi Marzullo ripercorre l'itinerario umano, artistico e professionale di personaggi dello sport, dello spettacolo o della cultura.",
+   "epgEventTitle": "Stag. 2026 - Sottovoce"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Bar spot '26",
+    "genre": {
+     "id": 7,
+     "name": "Altri Programmi"
+    },
+    "subgenre": {
+     "id": 36,
+     "name": "Altri"
+    }
+   },
+   "eventId": "416417905",
+   "starttime": "2026-12-23T00:20:33Z",
+   "endtime": "2026-12-23T00:49:33Z",
+   "eventTitle": "Bar spot '26",
+   "eventSynopsis": "Bar spot '26 ITA 2026",
+   "epgEventTitle": "Bar spot '26"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Bentornati al sud",
+    "episodeNumber": 5,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 23,
+     "name": "Show"
+    }
+   },
+   "eventId": "416417119",
+   "starttime": "2026-12-23T00:50:32Z",
+   "endtime": "2026-12-23T00:53:32Z",
+   "eventTitle": "Bentornati al sud",
+   "eventSynopsis": "Rubrica cinematografica sulle ultime novita' in sala",
+   "epgEventTitle": "S1 Ep5 - Ciak speciale '26"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Studio Aperto - La giornata",
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 91,
+     "name": "Talk Show"
+    }
+   },
+   "eventId": "416349129",
+   "starttime": "2026-12-23T00:53:32Z",
+   "endtime": "2026-12-23T01:10:32Z",
+   "eventTitle": "Studio Aperto - La giornata",
+   "eventSynopsis": "I principali fatti e notizie della giornata a cura della redazione giornalistica di Studio Aperto.",
+   "epgEventTitle": "Studio Aperto - La giornata"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Fermati, o mamma spara",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 18,
+     "name": "Commedia"
+    }
+   },
+   "eventId": "416350829",
+   "starttime": "2026-12-23T00:54:33Z",
+   "endtime": "2026-12-23T02:26:33Z",
+   "eventTitle": "Fermati, o mamma spara",
+   "eventSynopsis": "Un poliziotto di Los Angeles riceve la visita della mamma di cui e' succube. Gli ostacolera' la vita privata ma lo aiutera' nelle indagini. Regia di R. Spottiswoode; USA 1992",
+   "epgEventTitle": "Fermati, o mamma spara"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "22/12/2026",
+    "episodeNumber": 356,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 91,
+     "name": "Talk Show"
+    }
+   },
+   "eventId": "416349133",
+   "starttime": "2026-12-23T01:11:15Z",
+   "endtime": "2026-12-23T01:26:15Z",
+   "eventTitle": "22/12/2026",
+   "eventSynopsis": "Le principali notizie sportive della giornata a cura della redazione giornalistica di Sport Mediaset.",
+   "epgEventTitle": "S1 Ep356 - Sport Mediaset - La giornata"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 3",
+    "episodeNumber": 3,
+    "seasonNumber": 5,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416362751",
+   "starttime": "2026-12-23T01:15:00Z",
+   "endtime": "2026-12-23T02:00:00Z",
+   "eventTitle": "Ep. 3",
+   "eventSynopsis": "St5 Ep3 Episodio 3 - Martin e Louisa sono alle prese con loro figlio che li costringe a lunghe notti insonni.",
+   "epgEventTitle": "S5 Ep3 - Doc Martin"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Wild child",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 11,
+     "name": "Drammatico"
+    }
+   },
+   "eventId": "416386065",
+   "starttime": "2026-12-23T01:26:26Z",
+   "endtime": "2026-12-23T02:53:26Z",
+   "eventTitle": "Wild child",
+   "eventSynopsis": "Un'adolescente viziata viene mandata in un rigido collegio inglese dove avra' l'occasione di maturare e scoprire il senso dell'amicizia. Regia di N. Moore; USA 2008",
+   "epgEventTitle": "Wild child"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "RaiNews",
+    "genre": {
+     "id": 5,
+     "name": "Informazione"
+    },
+    "subgenre": {
+     "id": 13,
+     "name": "Notiziario"
+    }
+   },
+   "eventId": "416362754",
+   "starttime": "2026-12-23T02:00:00Z",
+   "endtime": "2026-12-23T04:55:00Z",
+   "eventTitle": "RaiNews",
+   "eventSynopsis": "Notiziario",
+   "epgEventTitle": "RaiNews"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Free Fall - Caduta libera",
+    "genre": {
+     "id": 3,
+     "name": "Film"
+    },
+    "subgenre": {
+     "id": 32,
+     "name": "Azione"
+    }
+   },
+   "eventId": "416350830",
+   "starttime": "2026-12-23T02:27:20Z",
+   "endtime": "2026-12-23T03:48:20Z",
+   "eventTitle": "Free Fall - Caduta libera",
+   "eventSynopsis": "Dopo il misterioso suicidio di un collega, Jane, una giovane manager, viene coinvolta in un pericoloso intrigo che potrebbe costarle la vita. Regia di M. Akkad; USA 2014",
+   "epgEventTitle": "Free Fall - Caduta libera"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 145 - L'ispezione fiscale",
+    "episodeNumber": 169,
+    "seasonNumber": 6,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416419542",
+   "starttime": "2026-12-23T02:54:11Z",
+   "endtime": "2026-12-23T02:59:11Z",
+   "eventTitle": "Ep. 145 - L'ispezione fiscale",
+   "eventSynopsis": "S6 Ep169 L' ispezione fiscale - Le vicende degli impiegati di un'azienda si intrecciano intorno alla macchinetta del caffe'. Con Luca Bizzarri, Paolo Kessisoglu",
+   "epgEventTitle": "S6 Ep169 - Camera Cafe'"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 13 - Aspettatemi",
+    "episodeNumber": 168,
+    "seasonNumber": 6,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416419544",
+   "starttime": "2026-12-23T02:59:36Z",
+   "endtime": "2026-12-23T03:04:36Z",
+   "eventTitle": "Ep. 13 - Aspettatemi",
+   "eventSynopsis": "S6 Ep168 Aspettatemi (natalizio) - Le vicende degli impiegati di un'azienda si intrecciano intorno alla macchinetta del caffe'. Con Luca Bizzarri, Paolo Kessisoglu",
+   "epgEventTitle": "S6 Ep168 - Camera Cafe'"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 174 - Panini a domicilio",
+    "episodeNumber": 32,
+    "seasonNumber": 6,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416419545",
+   "starttime": "2026-12-23T03:05:00Z",
+   "endtime": "2026-12-23T03:11:00Z",
+   "eventTitle": "Episodio 174 - Panini a domicilio",
+   "eventSynopsis": "S6 Ep32 Panini a domicilio - Le vicende degli impiegati di un'azienda si intrecciano intorno alla macchinetta del caffe'. Con Luca Bizzarri, Paolo Kessisoglu",
+   "epgEventTitle": "S6 Ep32 - Camera Cafe'"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 6 - Il triangolo di Falkirk in Scozia",
+    "episodeNumber": 6,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 53,
+     "name": "Scienza"
+    }
+   },
+   "eventId": "416386067",
+   "starttime": "2026-12-23T03:11:32Z",
+   "endtime": "2026-12-23T03:54:32Z",
+   "eventTitle": "Ep. 6 - Il triangolo di Falkirk in Scozia",
+   "eventSynopsis": "S1 Ep6 - La Scozia e' un paese in cui da decenni si verificano avvistamenti di UFO e incontri ravvicinati del terzo tipo.",
+   "epgEventTitle": "S1 Ep6 - Presenze aliene"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Autunno estate primavera inverno",
+    "episodeNumber": 23,
+    "seasonNumber": 2,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416350831",
+   "starttime": "2026-12-23T03:48:47Z",
+   "endtime": "2026-12-23T04:09:47Z",
+   "eventTitle": "Autunno estate primavera inverno",
+   "eventSynopsis": "S2 Ep23  - Le avventure quotidiane di Orazio, fotografo e padre di famiglia, alle prese con imprevisti, equivoci e relazioni domestiche, risolti con ironia e buon senso.",
+   "epgEventTitle": "S2 Ep23 - Orazio"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 7 - I segreti di dulce in Nuovo Messico",
+    "episodeNumber": 7,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 53,
+     "name": "Scienza"
+    }
+   },
+   "eventId": "416386069",
+   "starttime": "2026-12-23T03:54:47Z",
+   "endtime": "2026-12-23T04:37:47Z",
+   "eventTitle": "Ep. 7 - I segreti di dulce in Nuovo Messico",
+   "eventSynopsis": "S1 Ep7 - Nel deserto del Nuovo Messico si intrecciano avvistamenti di UFO, inspiegabili mutilazioni di bestiame e occulte attivita' militari.",
+   "epgEventTitle": "S1 Ep7 - Presenze aliene"
+  },
+  {
+   "channel": {
+    "id": 10467,
+    "name": "Iris HD"
+   },
+   "content": {
+    "contentTitle": "Cento di questi giorni",
+    "episodeNumber": 24,
+    "seasonNumber": 2,
+    "genre": {
+     "id": 1,
+     "name": "Intrattenimento"
+    },
+    "subgenre": {
+     "id": 9,
+     "name": "Fiction"
+    }
+   },
+   "eventId": "416350832",
+   "starttime": "2026-12-23T04:10:33Z",
+   "endtime": "2026-12-23T05:29:33Z",
+   "eventTitle": "Cento di questi giorni",
+   "eventSynopsis": "S2 Ep24  - Le avventure quotidiane di Orazio, fotografo e padre di famiglia, alle prese con imprevisti, equivoci e relazioni domestiche, risolti con ironia e buon senso.",
+   "epgEventTitle": "S2 Ep24 - Orazio"
+  },
+  {
+   "channel": {
+    "id": 10454,
+    "name": "Italia 1 HD"
+   },
+   "content": {
+    "contentTitle": "Ep. 8 - Tra le alture e le coste della California",
+    "episodeNumber": 8,
+    "seasonNumber": 1,
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 53,
+     "name": "Scienza"
+    }
+   },
+   "eventId": "416386070",
+   "starttime": "2026-12-23T04:38:02Z",
+   "endtime": "2026-12-23T05:24:02Z",
+   "eventTitle": "Ep. 8 - Tra le alture e le coste della California",
+   "eventSynopsis": "S1 Ep8 - La California pare una delle mete predilette dai visitatori alieni. I ricercatori puntano i radiotelescopi verso lo spazio, nella speranza di captare segnali.",
+   "epgEventTitle": "S1 Ep8 - Presenze aliene"
+  },
+  {
+   "channel": {
+    "id": 899,
+    "name": "Rai 1 HD"
+   },
+   "content": {
+    "contentTitle": "Stag. 2026 - 1mattina News",
+    "genre": {
+     "id": 4,
+     "name": "Mondo e Tendenze"
+    },
+    "subgenre": {
+     "id": 117,
+     "name": "Attualita"
+    }
+   },
+   "eventId": "416362756",
+   "starttime": "2026-12-23T04:55:00Z",
+   "endtime": "2026-12-23T05:28:00Z",
+   "eventTitle": "Stag. 2026 - 1mattina News",
+   "eventSynopsis": "St2026 Puntata del 23/12/2026 - Notizie e attualita' in tempo reale dall'Italia e dal mondo. Approfondimenti, ospiti in studio, inviati del Tg1 e interviste ai protagonisti della cronaca, dello sport, della cultura e dello spetta...",
+   "epgEventTitle": "Stag. 2026 - 1mattina News"
+  }
+ ],
+ "total": 154
+}
