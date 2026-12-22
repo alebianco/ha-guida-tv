@@ -1,6 +1,6 @@
 [project]
 name = "ha-guida-tv"
-version = "0.1.2"
+version = "0.1.3"
 description = "An Italian TV guide for Home Assistant, from Sky Italia's guide"
 requires-python = ">=3.14.2,<3.15"
 license = "MIT"
