@@ -26,6 +26,10 @@ LOOKBACK = timedelta(hours=4)
 
 STORE_VERSION = 1
 
+# The entities of a followed player, by the kind in their unique id.
+KIND_PROGRAMME = "programme"
+KIND_FILM = "film"
+
 CONF_CHANNELS = "channels"
 CONF_PLAYERS = "players"
 CONF_CHANNEL_ATTRIBUTE = "channel_attribute"

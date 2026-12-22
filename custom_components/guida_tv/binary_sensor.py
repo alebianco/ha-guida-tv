@@ -7,6 +7,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import GuidaTvConfigEntry
+from .const import KIND_FILM
 from .coordinator import GuideCoordinator
 from .entity import PlayerEntity
 from .player import PlayerFollower
@@ -23,7 +24,7 @@ class GuidePlayerFilm(PlayerEntity, BinarySensorEntity):
     """On while the player shows a long film, after the dwell and through the grace."""
 
     def __init__(self, coordinator: GuideCoordinator, follower: PlayerFollower) -> None:
-        super().__init__(coordinator, follower, "film", "binary_sensor")
+        super().__init__(coordinator, follower, KIND_FILM, "binary_sensor")
 
     @property
     def is_on(self) -> bool:

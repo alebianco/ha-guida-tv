@@ -44,8 +44,8 @@ type: module
 
 | Option | Default | What it does |
 |---|---|---|
-| Channels | 14 main free channels | Each gets a sensor and a calendar. |
-| Followed media players | none | Each gets a programme sensor and a Film sensor. |
+| Channels | 14 main free channels | Each gets a sensor and a calendar. Unticking a channel removes both. |
+| Followed media players | none | Each gets a programme sensor and a Film sensor. No longer following one removes both. |
 | Shortest film | 100 min | A shorter film does not turn the Film sensor on. |
 | Time on the channel | 2 min | How long a player must stay on a channel before the Film sensor turns on, so flicking through channels does not. |
 | Wait after a film's end | 30 min | Sky's end times are scheduled, not real: the Film sensor stays on this long after the end, unless the channel changes. |

@@ -10,6 +10,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
 from . import GuidaTvConfigEntry
+from .const import KIND_PROGRAMME
 from .coordinator import GuideCoordinator
 from .entity import UNRECORDED, ChannelEntity, PlayerEntity, programme_attributes, state_title
 from .model import Channel
@@ -57,7 +58,7 @@ class GuidePlayerSensor(PlayerEntity, SensorEntity):
     _unrecorded_attributes = UNRECORDED
 
     def __init__(self, coordinator: GuideCoordinator, follower: PlayerFollower) -> None:
-        super().__init__(coordinator, follower, "programme", "sensor")
+        super().__init__(coordinator, follower, KIND_PROGRAMME, "sensor")
 
     @property
     def native_value(self) -> str | None:
