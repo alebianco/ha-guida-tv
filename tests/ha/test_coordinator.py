@@ -38,11 +38,13 @@ async def test_the_first_refresh_fetches_today_and_tomorrow(
 ) -> None:
     await setup(hass, entry)
     assert entry.state is ConfigEntryState.LOADED
-    [query] = events_query(sky)
-    # 06:00 Rome on the 21st, less the four-hour lookback, to 06:00 on the 23rd.
-    assert (query["from"], query["to"]) == ("2026-12-21T01:00:00Z", "2026-12-23T05:00:00Z")
-    assert query["channels"] == "10454,10467,899"
-    assert query["env"] == "DTH"
+    queries = events_query(sky)
+    # One request per channel: see test_a_channel_that_takes_over_a_combined_answer_hides_no_other.
+    assert sorted(q["channels"] for q in queries) == ["10454", "10467", "899"]
+    for query in queries:
+        # 06:00 Rome on the 21st, less the four-hour lookback, to 06:00 on the 23rd.
+        assert (query["from"], query["to"]) == ("2026-12-21T01:00:00Z", "2026-12-23T05:00:00Z")
+        assert query["env"] == "DTH"
     guide = entry.runtime_data.data
     assert set(guide.channels) == set(PICKED)
     assert guide.channels[ITALIA_1].name == "Italia 1 HD"
@@ -55,8 +57,7 @@ async def test_before_six_the_guide_day_is_yesterday_s(
 ) -> None:
     freezer.move_to(datetime(2026, 12, 22, 3, 0, tzinfo=GUIDE_TZ))
     await setup(hass, entry)
-    [query] = events_query(sky)
-    assert (query["from"], query["to"]) == ("2026-12-21T01:00:00Z", "2026-12-23T05:00:00Z")
+    assert {(q["from"], q["to"]) for q in events_query(sky)} == {("2026-12-21T01:00:00Z", "2026-12-23T05:00:00Z")}
 
 
 async def test_the_programme_on_at_six_is_kept_and_older_ones_dropped(
@@ -197,8 +198,9 @@ async def test_the_guide_refreshes_after_six(
     async_fire_time_changed(hass, rollover)
     await hass.async_block_till_done()
     queries = events_query(sky)
-    assert len(queries) == 2
-    assert queries[1]["from"] == "2026-12-22T01:00:00Z"
+    # Two refreshes, one request per picked channel each.
+    assert len(queries) == 2 * len(PICKED)
+    assert {q["from"] for q in queries[len(PICKED):]} == {"2026-12-22T01:00:00Z"}
 
 
 async def test_sky_pages_are_followed(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker) -> None:
@@ -207,9 +209,28 @@ async def test_sky_pages_are_followed(hass: HomeAssistant, aioclient_mock: Aioht
         aioclient_mock.get(f"{SKY_API}/events", params={"pageNum": str(page)},
                            json={"events": events[page * 50:(page + 1) * 50]})
     client = SkyClient(async_get_clientsession(hass), page_size=50)
-    got = await client.events(PICKED, utc("2026-12-21T05:00:00Z"), utc("2026-12-23T05:00:00Z"))
+    got = await client.events([ITALIA_1], utc("2026-12-21T05:00:00Z"), utc("2026-12-23T05:00:00Z"))
     assert len(got) == 154
     assert aioclient_mock.call_count == 4
+
+
+async def test_a_channel_that_takes_over_a_combined_answer_hides_no_other(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
+) -> None:
+    # Sky's quirk, seen 2026-12-22: asked for several channels at once, some (Rai Gulp,
+    # Rai Yoyo, DeAKids) answer alone and every other channel's events are left out.
+    events = fixture("events.json")["events"]
+
+    def of(cid: int) -> dict[str, Any]:
+        return {"events": [e for e in events if e["channel"]["id"] == cid]}
+
+    aioclient_mock.get(f"{SKY_API}/events", params={"channels": "10454,10467,899"}, json=of(RAI_1))
+    for cid in PICKED:
+        aioclient_mock.get(f"{SKY_API}/events", params={"channels": str(cid)}, json=of(cid))
+    client = SkyClient(async_get_clientsession(hass))
+    got = await client.events(PICKED, utc("2026-12-21T05:00:00Z"), utc("2026-12-23T05:00:00Z"))
+    assert {p.channel_id for p in got} == set(PICKED)
+    assert len(got) == 154
 
 
 @pytest.mark.parametrize("answer", [{"status": 500}, {"text": "<html>down</html>"}, {"json": {"oops": 1}}])
