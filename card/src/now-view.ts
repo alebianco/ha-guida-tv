@@ -16,6 +16,8 @@ export interface NowContext {
   language: string;
   category: Category | null;
   pickCategory(category: Category | null): void;
+  /** Switches the followed TV to a channel; null when the TV is off or there is none. */
+  watch: ((channelId: number) => void) | null;
 }
 
 export function logo(channel: ChannelDict, dark: boolean): TemplateResult {
@@ -40,6 +42,10 @@ function row(channel: ChannelDict, ctx: NowContext): TemplateResult {
               <div class="meta">
                 <span>${clock(new Date(on.start))}–${clock(new Date(on.end))}</span>
                 ${followed ? html`<span class="badge">${t(ctx.language, "followed")}</span>` : nothing}
+                ${ctx.watch && !followed
+                  ? html`<button class="watch" title=${t(ctx.language, "watch_on")}
+                      @click=${() => ctx.watch?.(channel.id)}>▶ ${t(ctx.language, "watch")}</button>`
+                  : nothing}
               </div>
               <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"
                 aria-valuenow=${Math.round(progress(new Date(on.start), new Date(on.end), ctx.now) * 100)}>
@@ -116,6 +122,20 @@ export const nowStyles = css`
   .badge {
     color: var(--primary-color);
     font-weight: 500;
+  }
+  .watch {
+    margin-left: auto;
+    padding: 1px 9px;
+    border: none;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 500;
+    color: var(--primary-color);
+    background: color-mix(in srgb, var(--primary-color) 14%, transparent);
+    cursor: pointer;
+  }
+  .watch:hover {
+    background: color-mix(in srgb, var(--primary-color) 24%, transparent);
   }
   .progress {
     height: 3px;

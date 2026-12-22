@@ -1,7 +1,7 @@
 import { css, html, LitElement, nothing, type PropertyValues } from "lit";
 import type { Category } from "./categories";
 import { checkConfig, configForm, VIEWS } from "./config";
-import { followedSensor, orderChannels } from "./data";
+import { followedSensor, orderChannels, watchablePlayer } from "./data";
 import { dayStyles, programmeKey, renderDay } from "./day-view";
 import { openingProgramme } from "./filter";
 import { nowStyles, renderNow } from "./now-view";
@@ -155,6 +155,7 @@ export class GuidaTvCard extends LitElement {
             channels, programmes: this._programmes, followed: followedName ? channels[0].id : null,
             now: this._now, dark, language, category: this._category,
             pickCategory: (c) => { this._category = c; },
+            watch: this._watcher(),
           })
         : renderDay({
             channels, programmes: this._days[view], channelId, category: this._category, open: this._open,
@@ -165,6 +166,19 @@ export class GuidaTvCard extends LitElement {
             jump: (section) => this._scrollTo(`[data-section="${section}"]`),
           })}
     </ha-card>`;
+  }
+
+  /** Switches the followed TV through Guida TV's watch action, and says so when it cannot. */
+  private _watcher(): ((channelId: number) => void) | null {
+    const hass = this.hass;
+    const player = hass ? watchablePlayer(this._config?.followed_player, hass.states) : null;
+    if (!hass || !player) return null;
+    return (channelId) => {
+      hass.callService("guida_tv", "watch", { entity_id: player, channel: channelId }).catch((err: unknown) => {
+        const message = err instanceof Error ? err.message : (err as { message?: string })?.message ?? String(err);
+        this.dispatchEvent(new CustomEvent("hass-notification", { detail: { message }, bubbles: true, composed: true }));
+      });
+    };
   }
 
   private _pickView(view: View): void {

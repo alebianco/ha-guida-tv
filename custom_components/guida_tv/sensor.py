@@ -65,4 +65,7 @@ class GuidePlayerSensor(PlayerEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        return programme_attributes(self.follower.now, self.follower.next, self.follower.channel)
+        # The player lets a card that follows this sensor reach the player itself.
+        return programme_attributes(self.follower.now, self.follower.next, self.follower.channel) | {
+            "player": self.follower.entity_id,
+        }

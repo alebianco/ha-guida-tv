@@ -102,6 +102,20 @@
           "description": "Solo i titoli che contengono questo testo, senza badare alle maiuscole."
         }
       }
+    },
+    "watch": {
+      "name": "Guarda",
+      "description": "Porta una TV LG webOS su un canale scelto, trovando il nome che la TV gli dà.",
+      "fields": {
+        "entity_id": {
+          "name": "TV",
+          "description": "Una TV dell'integrazione LG webOS TV."
+        },
+        "channel": {
+          "name": "Canale",
+          "description": "Id o nome Sky di un canale scelto."
+        }
+      }
     }
   },
   "exceptions": {
@@ -110,6 +124,15 @@
     },
     "unknown_channel": {
       "message": "Nessun canale scelto si chiama {channel}."
+    },
+    "not_webos": {
+      "message": "{player} non è una TV LG webOS, quindi Guida TV non può leggerne i canali."
+    },
+    "no_channel_list": {
+      "message": "{player} non ha ancora mandato la lista dei canali. Accendi la TV e apri la TV in diretta una volta."
+    },
+    "not_on_tv": {
+      "message": "{player} non ha un canale che corrisponda a {channel}. Aggiungi un nome alternativo nelle opzioni di Guida TV."
     }
   },
   "selector": {

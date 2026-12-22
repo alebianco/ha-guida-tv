@@ -102,6 +102,20 @@
           "description": "Only titles containing this text, ignoring case."
         }
       }
+    },
+    "watch": {
+      "name": "Watch",
+      "description": "Switches an LG webOS TV to a picked channel, finding the TV's own name for it.",
+      "fields": {
+        "entity_id": {
+          "name": "TV",
+          "description": "An LG webOS TV from the LG webOS TV integration."
+        },
+        "channel": {
+          "name": "Channel",
+          "description": "A picked channel's id or Sky name."
+        }
+      }
     }
   },
   "exceptions": {
@@ -110,6 +124,15 @@
     },
     "unknown_channel": {
       "message": "No picked channel is called {channel}."
+    },
+    "not_webos": {
+      "message": "{player} is not an LG webOS TV, so Guida TV cannot read its channel list."
+    },
+    "no_channel_list": {
+      "message": "{player} has not sent its channel list yet. Turn the TV on and open Live TV once."
+    },
+    "not_on_tv": {
+      "message": "{player} has no channel matching {channel}. Add a name override for it in Guida TV's options."
     }
   },
   "selector": {

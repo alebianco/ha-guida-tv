@@ -1,4 +1,4 @@
-import type { ChannelDict, ProgrammeDict } from "./types";
+import type { ChannelDict, HomeAssistant, ProgrammeDict } from "./types";
 
 /** The programme on air on a channel at `at`, and the one after it. */
 export function nowAndNext(
@@ -24,4 +24,17 @@ export function followedSensor(entityId: string | undefined): string | null {
   if (entityId.startsWith("sensor.guida_tv_")) return entityId;
   const objectId = entityId.split(".", 2)[1];
   return objectId ? `sensor.guida_tv_${objectId}_programme` : null;
+}
+
+const OFF = new Set(["off", "standby", "unavailable", "unknown"]);
+
+/** The followed media player, when it is on and so can be switched to a channel. */
+export function watchablePlayer(
+  followed: string | undefined, states: HomeAssistant["states"],
+): string | null {
+  if (!followed) return null;
+  const player = followed.startsWith("sensor.") ? states[followed]?.attributes.player : followed;
+  if (typeof player !== "string") return null;
+  const state = states[player]?.state;
+  return state && !OFF.has(state) ? player : null;
 }

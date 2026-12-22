@@ -64,7 +64,7 @@ For each picked channel, for example Italia 1:
 For each followed player, for example `media_player.lg_tv`:
 
 - `sensor.guida_tv_lg_tv_programme`: what the player shows, with the same
-  attributes and the channel's name.
+  attributes, the channel's name and `player`, the player's entity id.
 - `binary_sensor.guida_tv_lg_tv_film`: on while a film of at least the
   shortest length is on, after the time on the channel.
 
@@ -141,6 +141,25 @@ actions:
       entity_id: scene.film
 ```
 
+### Watch a channel
+
+`guida_tv.watch` switches an LG webOS TV to a picked channel:
+
+```yaml
+action: guida_tv.watch
+data:
+  entity_id: media_player.lg_tv
+  channel: Italia 1 HD
+```
+
+`channel` is a picked channel's id or Sky name. The LG webOS TV
+integration switches channel only by the TV's own name for it, which is
+often spelt differently ("Italia1 HD"), so the action reads the channel list
+that integration holds for the TV and picks the matching name: a name
+override first, then the same name, the HD one when Sky's is HD. The TV
+sends its list once it is on; if it has not, or no channel matches, the
+action says so. It works only with the LG webOS TV integration.
+
 ## Card
 
 ```yaml
@@ -168,6 +187,10 @@ category by its colour (and its name on hover). **Today** and **Tomorrow** list 
 opened at the programme on air. The section chips jump to morning,
 afternoon, evening or night. A category chip lists that category across
 all channels. Tap a programme for its synopsis.
+
+While the followed player is on, each programme on air in Now has a
+**Watch** button that switches the TV to its channel through
+`guida_tv.watch`.
 
 ## Development
 

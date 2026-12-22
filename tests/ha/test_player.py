@@ -65,6 +65,7 @@ async def test_the_player_s_channel_drives_both_sensors(
     assert programme.attributes["friendly_name"] == "Guida TV TV programme"
     assert programme.attributes["logo"] == "/api/guida_tv/logo/10454/light"
     assert programme.attributes["logo_dark"] == "/api/guida_tv/logo/10454/dark"
+    assert programme.attributes["player"] == PLAYER
     assert hass.states.get(FILM).state == STATE_OFF
 
     await tick(hass, freezer, rome(21, 21, 41))

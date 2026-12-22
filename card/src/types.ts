@@ -36,4 +36,5 @@ export interface HomeAssistant {
   language?: string;
   locale?: { language?: string };
   callWS<T>(msg: Record<string, unknown>): Promise<T>;
+  callService(domain: string, service: string, data?: Record<string, unknown>): Promise<unknown>;
 }

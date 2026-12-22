@@ -16,6 +16,7 @@ from .coordinator import GuideCoordinator
 from .logos import LogoView
 from .player import PlayerFollower
 from .services import async_register_services
+from .watch import async_register_watch
 from .sky import SkyClient
 from .websocket import async_register_websocket
 
@@ -29,6 +30,7 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Register the action and the card's websocket commands, once per start."""
     async_register_services(hass)
+    async_register_watch(hass)
     async_register_websocket(hass)
     hass.http.register_view(LogoView(hass))
     return True

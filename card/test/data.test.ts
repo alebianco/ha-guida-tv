@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { followedSensor, nowAndNext, orderChannels } from "../src/data";
+import { followedSensor, nowAndNext, orderChannels, watchablePlayer } from "../src/data";
 import type { ChannelDict, ProgrammeDict } from "../src/types";
 
 function p(channel_id: number, title: string, start: string, end: string): ProgrammeDict {
@@ -59,5 +59,25 @@ describe("followedSensor", () => {
   });
   test("nothing configured is nothing", () => {
     expect(followedSensor(undefined)).toBeNull();
+  });
+});
+
+describe("watchablePlayer", () => {
+  const states = (player: string, state: string) => ({
+    [player]: { state, attributes: {} },
+    "sensor.guida_tv_lg_tv_programme": { state: "Dune", attributes: { player: "media_player.lg_tv" } },
+  });
+  test("a followed media player that is on can be switched", () => {
+    expect(watchablePlayer("media_player.lg_tv", states("media_player.lg_tv", "on"))).toBe("media_player.lg_tv");
+  });
+  test("a followed Guida TV sensor leads to its player", () => {
+    expect(watchablePlayer("sensor.guida_tv_lg_tv_programme", states("media_player.lg_tv", "playing"))).toBe("media_player.lg_tv");
+  });
+  test.each(["off", "standby", "unavailable", "unknown"])("a player that is %s cannot", (state) => {
+    expect(watchablePlayer("media_player.lg_tv", states("media_player.lg_tv", state))).toBeNull();
+  });
+  test("no followed player, or one missing, cannot", () => {
+    expect(watchablePlayer(undefined, {})).toBeNull();
+    expect(watchablePlayer("media_player.gone", {})).toBeNull();
   });
 });
