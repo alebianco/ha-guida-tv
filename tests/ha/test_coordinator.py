@@ -13,7 +13,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
-from custom_components.guida_tv.const import GUIDE_TZ, SKY_API, UPDATE_INTERVAL
+from custom_components.guida_tv.const import CONF_CHANNELS, GUIDE_TZ, SKY_API, UPDATE_INTERVAL
 from custom_components.guida_tv.sky import SkyClient, SkyError
 
 from .conftest import IRIS, ITALIA_1, PICKED, RAI_1, fixture
@@ -126,6 +126,8 @@ async def test_a_restart_without_sky_answers_from_the_store(
     assert hass_storage[f"guida_tv.{entry.entry_id}"]["version"] == 1
     assert await hass.config_entries.async_unload(entry.entry_id)
 
+    # Old enough that the restart asks Sky again.
+    now.tick(UPDATE_INTERVAL + timedelta(minutes=1))
     sky.clear_requests()
     sky.get(f"{SKY_API}/channels", status=500)
     sky.get(f"{SKY_API}/events", status=500)
@@ -138,6 +140,63 @@ async def test_a_restart_without_sky_answers_from_the_store(
     assert current.start == utc("2026-12-21T20:31:34Z")
     assert following.start >= current.end
     assert coordinator.data.channels[ITALIA_1].logo_dark
+
+
+async def restart(hass: HomeAssistant, entry: MockConfigEntry, sky: AiohttpClientMocker) -> None:
+    """Unload and set the entry up again, with Sky answering and its request log empty."""
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    sky.clear_requests()
+    sky.get(f"{SKY_API}/channels", json=fixture("channels.json"))
+    sky.get(f"{SKY_API}/events", json=fixture("events.json"))
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert entry.state is ConfigEntryState.LOADED
+
+
+async def test_a_restart_soon_after_a_fetch_answers_from_the_store_without_sky(
+    hass: HomeAssistant, entry: MockConfigEntry, sky: AiohttpClientMocker, now: FrozenDateTimeFactory
+) -> None:
+    await setup(hass, entry)
+    now.tick(timedelta(hours=1))
+    await restart(hass, entry, sky)
+    assert sky.call_count == 0
+    current, _ = entry.runtime_data.now_next(ITALIA_1, NOW_UTC)
+    assert current.title == "Dune"
+
+    # The next fetch is due six hours after the stored one, not after the restart.
+    due = NOW_UTC + UPDATE_INTERVAL + timedelta(seconds=1)
+    now.move_to(due)
+    async_fire_time_changed(hass, due)
+    await hass.async_block_till_done()
+    assert len(events_query(sky)) == len(PICKED)
+
+
+async def test_a_restart_after_six_hours_fetches(
+    hass: HomeAssistant, entry: MockConfigEntry, sky: AiohttpClientMocker, now: FrozenDateTimeFactory
+) -> None:
+    await setup(hass, entry)
+    now.tick(UPDATE_INTERVAL + timedelta(minutes=1))
+    await restart(hass, entry, sky)
+    assert len(events_query(sky)) == len(PICKED)
+
+
+async def test_a_restart_after_the_rollover_fetches(
+    hass: HomeAssistant, entry: MockConfigEntry, sky: AiohttpClientMocker, freezer: FrozenDateTimeFactory
+) -> None:
+    freezer.move_to(datetime(2026, 12, 22, 5, 0, tzinfo=GUIDE_TZ))
+    await setup(hass, entry)
+    freezer.move_to(datetime(2026, 12, 22, 6, 10, tzinfo=GUIDE_TZ))
+    await restart(hass, entry, sky)
+    assert {q["from"] for q in events_query(sky)} == {"2026-12-22T01:00:00Z"}
+
+
+async def test_a_newly_picked_channel_fetches(
+    hass: HomeAssistant, entry: MockConfigEntry, sky: AiohttpClientMocker, now: FrozenDateTimeFactory
+) -> None:
+    await setup(hass, entry)
+    hass.config_entries.async_update_entry(entry, options={**entry.options, CONF_CHANNELS: [*PICKED, 6608]})
+    await restart(hass, entry, sky)
+    assert sorted(q["channels"] for q in events_query(sky)) == sorted(str(c) for c in [*PICKED, 6608])
 
 
 async def test_without_sky_and_without_a_store_setup_retries(

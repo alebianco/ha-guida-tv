@@ -6,6 +6,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
+from homeassistant.util import dt as dt_util
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
@@ -34,10 +35,13 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: GuidaTvConfigEntry) -> bool:
-    """Load the stored guide, fetch a fresh one, and set up the entities."""
+    """Load the stored guide, fetch a fresh one if it is not, and set up the entities."""
     coordinator = GuideCoordinator(hass, entry, SkyClient(async_get_clientsession(hass)))
     await coordinator.async_load_stored()
-    await coordinator.async_refresh()
+    if coordinator.stored_is_fresh(dt_util.utcnow()):
+        coordinator.use_stored(dt_util.utcnow())
+    else:
+        await coordinator.async_refresh()
     if coordinator.data is None:
         raise ConfigEntryNotReady("Sky's guide is unavailable and nothing is stored")
     entry.runtime_data = coordinator

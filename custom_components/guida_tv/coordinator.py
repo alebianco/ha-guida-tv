@@ -105,6 +105,26 @@ class GuideCoordinator(DataUpdateCoordinator[Guide]):
         if stored is not None:
             self.data = stored
 
+    def stored_is_fresh(self, at: datetime) -> bool:
+        """Whether the stored guide can stand in for a fetch at ``at``.
+
+        It was fetched less than UPDATE_INTERVAL ago, with no rollover since,
+        and holds every picked channel.
+        """
+        if self.data is None:
+            return False
+        fetched = self.data.fetched_at
+        return (
+            at - UPDATE_INTERVAL < fetched <= at
+            and _next_rollover(fetched) > at
+            and set(self.channel_ids) <= set(self.data.programmes)
+        )
+
+    def use_stored(self, at: datetime) -> None:
+        """Answer from the stored guide; the next fetch is due UPDATE_INTERVAL after it was fetched."""
+        assert self.data is not None
+        self.update_interval = self.data.fetched_at + UPDATE_INTERVAL - at
+
     async def _async_update_data(self) -> Guide:
         ids = self.channel_ids
         now = dt_util.utcnow()
