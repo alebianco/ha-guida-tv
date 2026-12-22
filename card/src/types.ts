@@ -25,6 +25,8 @@ export interface CardConfig {
   type: string;
   followed_player?: string;
   default_view?: View;
+  /** A CSS length: the card keeps it and its lists scroll inside. */
+  height?: string;
 }
 
 /** The small part of Home Assistant's frontend object the card uses. */

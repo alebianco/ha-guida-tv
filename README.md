@@ -150,6 +150,7 @@ default_view: now
 |---|---|---|
 | `followed_player` | none | The followed player (or its `sensor.guida_tv_…_programme`). Its channel comes first in Now and opens Today. |
 | `default_view` | `now` | `now`, `today` or `tomorrow`. |
+| `height` | none | A CSS length, such as `600px` or `calc(100vh - 160px)` (a bare number is pixels). The card keeps that height: the tabs and chips stay at the top and the lists scroll inside. Without it the card grows with Now's rows. |
 
 Channels come in the order a TV lists them: by their national antenna
 number (Rai 1, Rai 2, Rai 3, Rete 4, Canale 5 and so on), then the

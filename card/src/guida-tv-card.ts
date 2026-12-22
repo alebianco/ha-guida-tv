@@ -1,5 +1,6 @@
 import { css, html, LitElement, nothing, type PropertyValues } from "lit";
 import type { Category } from "./categories";
+import { checkConfig, VIEWS } from "./config";
 import { followedSensor, orderChannels } from "./data";
 import { dayStyles, programmeKey, renderDay } from "./day-view";
 import { openingProgramme } from "./filter";
@@ -8,7 +9,6 @@ import { t, type StringKey } from "./strings";
 import { guideDay } from "./time";
 import type { CardConfig, ChannelDict, HomeAssistant, ProgrammeDict, View } from "./types";
 
-const VIEWS: View[] = ["now", "today", "tomorrow"];
 const TICK_MS = 60_000;
 const RELOAD_MS = 60 * 60_000;
 /** The integration fetches the new guide day at 06:05; the card turns its day after that. */
@@ -55,11 +55,10 @@ export class GuidaTvCard extends LitElement {
   }
 
   setConfig(config: CardConfig): void {
-    if (config.default_view && !VIEWS.includes(config.default_view)) {
-      throw new Error(`default_view must be one of ${VIEWS.join(", ")}`);
-    }
-    this._config = config;
-    this._view = config.default_view ?? "now";
+    this._config = checkConfig(config);
+    this._view = this._config.default_view ?? "now";
+    if (this._config.height) this.style.setProperty("--guida-tv-height", this._config.height);
+    else this.style.removeProperty("--guida-tv-height");
   }
 
   getCardSize(): number {
@@ -140,7 +139,7 @@ export class GuidaTvCard extends LitElement {
     const view = this._view;
     const channelId = this._channelId ?? channels[0]?.id ?? null;
     this._shownChannel = channelId;
-    return html`<ha-card>
+    return html`<ha-card class=${this._config.height ? "fixed" : ""}>
       <div class="tabs" role="tablist" aria-label=${t(language, "views")}>
         ${VIEWS.map((v) => html`
           <button role="tab" class="tab ${v === view ? "on" : ""}" aria-selected=${v === view ? "true" : "false"}
@@ -192,6 +191,22 @@ export class GuidaTvCard extends LitElement {
     css`
       ha-card {
         overflow: hidden;
+      }
+      /* With a height, the tabs and chips stay put and the list scrolls. */
+      ha-card.fixed {
+        height: var(--guida-tv-height);
+        display: flex;
+        flex-direction: column;
+      }
+      ha-card.fixed > * {
+        flex: none;
+      }
+      ha-card.fixed > .now,
+      ha-card.fixed > .list {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: none;
+        overflow-y: auto;
       }
       .tabs {
         display: flex;
