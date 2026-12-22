@@ -1,6 +1,6 @@
 import { css, html, LitElement, nothing, type PropertyValues } from "lit";
 import type { Category } from "./categories";
-import { checkConfig, VIEWS } from "./config";
+import { checkConfig, configForm, VIEWS } from "./config";
 import { followedSensor, orderChannels } from "./data";
 import { dayStyles, programmeKey, renderDay } from "./day-view";
 import { openingProgramme } from "./filter";
@@ -52,6 +52,11 @@ export class GuidaTvCard extends LitElement {
 
   static getStubConfig(): Partial<CardConfig> {
     return {};
+  }
+
+  /** Home Assistant draws the card editor from this form. */
+  static getConfigForm() {
+    return configForm(document.documentElement.lang || navigator.language || "en");
   }
 
   setConfig(config: CardConfig): void {
