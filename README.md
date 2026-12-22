@@ -195,7 +195,7 @@ now. The chips are the colours' legend: the lists show a programme's
 category by its colour (and its name on hover). **Today** and **Tomorrow** list one channel's guide day,
 opened at the programme on air. The section chips jump to morning,
 afternoon, evening or night. A category chip lists that category across
-all channels. Tap a programme for its synopsis.
+all channels. In every view, tap a programme for its genre and synopsis.
 
 While the followed player is on, each programme on air in Now has a
 **Watch** button that switches the TV to its channel through

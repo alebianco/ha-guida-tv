@@ -1,6 +1,7 @@
 import { css, html, nothing, type TemplateResult } from "lit";
 import { categoryColour, categoryLabel, type Category } from "./categories";
 import { categoryChips } from "./chips";
+import { programmeKey, renderDetails } from "./details";
 import { bySection, filterProgrammes } from "./filter";
 import { logo } from "./now-view";
 import { t } from "./strings";
@@ -22,10 +23,6 @@ export interface DayContext {
   jump(section: string): void;
 }
 
-export function programmeKey(p: ProgrammeDict): string {
-  return `${p.channel_id}@${p.start}`;
-}
-
 function item(p: ProgrammeDict, ctx: DayContext, byId: Map<number, ChannelDict>): TemplateResult {
   const key = programmeKey(p);
   const t0 = ctx.now.getTime();
@@ -33,7 +30,6 @@ function item(p: ProgrammeDict, ctx: DayContext, byId: Map<number, ChannelDict>)
   const onAir = Date.parse(p.start) <= t0 && t0 < Date.parse(p.end);
   const open = ctx.open === key;
   const channel = byId.get(p.channel_id);
-  const details = [p.genre, p.subgenre].filter(Boolean).join(" · ");
   return html`
     <li class="item ${past ? "past" : ""} ${onAir ? "on-air" : ""}" data-key=${key}
       title=${categoryLabel(p.category, ctx.language)} style="--category: ${categoryColour(p.category, ctx.dark)}">
@@ -44,12 +40,7 @@ function item(p: ProgrammeDict, ctx: DayContext, byId: Map<number, ChannelDict>)
           <span class="title">${p.title}</span>
         </span>
       </button>
-      ${open
-        ? html`<div class="synopsis">
-            ${details ? html`<div class="details">${details} · ${clock(new Date(p.start))}–${clock(new Date(p.end))}</div>` : nothing}
-            ${p.synopsis ? html`<p>${p.synopsis}</p>` : nothing}
-          </div>`
-        : nothing}
+      ${open ? renderDetails(p) : nothing}
     </li>`;
 }
 
@@ -215,3 +206,5 @@ export const dayStyles = css`
     color: var(--secondary-text-color);
   }
 `;
+
+export { programmeKey };

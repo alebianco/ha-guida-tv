@@ -2,7 +2,8 @@ import { css, html, LitElement, nothing, type PropertyValues } from "lit";
 import type { Category } from "./categories";
 import { checkConfig, configForm, VIEWS } from "./config";
 import { followedSensor, orderChannels, watchablePlayer } from "./data";
-import { dayStyles, programmeKey, renderDay } from "./day-view";
+import { dayStyles, renderDay } from "./day-view";
+import { programmeKey } from "./details";
 import { openingProgramme } from "./filter";
 import { nowStyles, renderNow } from "./now-view";
 import { t, type StringKey } from "./strings";
@@ -153,8 +154,9 @@ export class GuidaTvCard extends LitElement {
       ${view === "now"
         ? renderNow({
             channels, programmes: this._programmes, followed: followedName ? channels[0].id : null,
-            now: this._now, dark, language, category: this._category,
-            pickCategory: (c) => { this._category = c; },
+            now: this._now, dark, language, category: this._category, open: this._open,
+            pickCategory: (c) => { this._category = c; this._open = null; },
+            toggle: (key) => { this._open = this._open === key ? null : key; },
             watch: this._watcher(),
           })
         : renderDay({

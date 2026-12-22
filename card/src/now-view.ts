@@ -2,6 +2,7 @@ import { css, html, nothing, type TemplateResult } from "lit";
 import { type Category, categoryColour, categoryLabel } from "./categories";
 import { nowAndNext } from "./data";
 import { categoryChips } from "./chips";
+import { hasDetails, programmeKey, renderDetails } from "./details";
 import { channelsShowing } from "./filter";
 import { t } from "./strings";
 import { clock, progress } from "./time";
@@ -15,7 +16,10 @@ export interface NowContext {
   dark: boolean;
   language: string;
   category: Category | null;
+  /** The opened programme's key, as programmeKey gives it. */
+  open: string | null;
   pickCategory(category: Category | null): void;
+  toggle(key: string): void;
   /** Switches the followed TV to a channel; null when the TV is off or there is none. */
   watch: ((channelId: number) => void) | null;
 }
@@ -31,9 +35,23 @@ function row(channel: ChannelDict, ctx: NowContext): TemplateResult {
   const { now: on, next } = nowAndNext(ctx.programmes, channel.id, ctx.now);
   const colour = categoryColour(on?.category ?? "other", ctx.dark);
   const followed = channel.id === ctx.followed;
+  const key = on && hasDetails(on) ? programmeKey(on) : null;
+  const open = key !== null && ctx.open === key;
+  // The whole row opens the details, except its Watch button.
+  const toggle = (e: Event) => {
+    if (key === null || (e.target as Element | null)?.closest?.(".watch")) return;
+    if (e instanceof KeyboardEvent) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+    }
+    ctx.toggle(key);
+  };
   return html`
-    <div class="row ${followed ? "followed" : ""}" style="--category: ${colour}"
-      title=${on ? categoryLabel(on.category, ctx.language) : nothing}>
+    <div class="row ${followed ? "followed" : ""} ${key ? "openable" : ""}" style="--category: ${colour}"
+      title=${on ? categoryLabel(on.category, ctx.language) : nothing}
+      role=${key ? "button" : nothing} tabindex=${key ? "0" : nothing}
+      aria-expanded=${key ? (open ? "true" : "false") : nothing}
+      @click=${toggle} @keydown=${toggle}>
       ${logo(channel, ctx.dark)}
       <div class="body">
         ${on
@@ -55,6 +73,7 @@ function row(channel: ChannelDict, ctx: NowContext): TemplateResult {
         ${next
           ? html`<div class="next">${t(ctx.language, "next")} ${clock(new Date(next.start))} · ${next.title}</div>`
           : nothing}
+        ${open && on ? renderDetails(on, false) : nothing}
       </div>
     </div>`;
 }
@@ -79,6 +98,23 @@ export const nowStyles = css`
   }
   .row + .row {
     border-top: 1px solid var(--divider-color);
+  }
+  .row.openable {
+    cursor: pointer;
+  }
+  .row.openable:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: -2px;
+  }
+  .row .synopsis {
+    padding: 0;
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--secondary-text-color);
+  }
+  .row .synopsis p {
+    margin: 4px 0 2px;
+    white-space: normal;
   }
   .row.followed {
     background: color-mix(in srgb, var(--primary-color) 10%, transparent);
