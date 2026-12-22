@@ -56,7 +56,9 @@ For each picked channel, for example Italia 1:
   attributes hold the times, the genre, the category, the synopsis and the
   next programme.
 - `calendar.guida_tv_channel_italia_1_hd`: today's and tomorrow's
-  programmes.
+  programmes. The calendars start hidden, so they stay off the Calendar
+  page; automations and cards still use them. To show one, open it in
+  Settings → Entities and turn on Visible.
 
 For each followed player, for example `media_player.lg_tv`:
 

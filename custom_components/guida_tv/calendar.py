@@ -35,7 +35,13 @@ def calendar_event(p: Programme) -> CalendarEvent:
 
 
 class GuideChannelCalendar(ChannelEntity, CalendarEntity):
-    """A picked channel's programmes as calendar events."""
+    """A picked channel's programmes as calendar events.
+
+    Hidden when created, so a calendar per channel does not crowd the Calendar
+    page; automations and cards still use them, and Settings can show one.
+    """
+
+    _attr_entity_registry_visible_default = False
 
     def __init__(self, coordinator: GuideCoordinator, channel: Channel) -> None:
         super().__init__(coordinator, channel, "calendar")

@@ -123,3 +123,14 @@ async def test_the_calendar_lists_tomorrow_s_programmes(
     assert dune.summary == "Dune"
     assert dune.description.startswith("Film · Azione\n\n")
     assert "Arrakis" in dune.description
+
+
+async def test_the_channel_calendars_start_hidden_and_the_sensors_do_not(
+    hass: HomeAssistant, entry: MockConfigEntry, sky: AiohttpClientMocker, now: FrozenDateTimeFactory
+) -> None:
+    # Fifteen channel calendars would crowd the Calendar page; hidden, they still serve automations and cards.
+    await setup(hass, entry)
+    registry = er.async_get(hass)
+    assert registry.async_get(CALENDAR).hidden_by is er.RegistryEntryHider.INTEGRATION
+    assert registry.async_get(SENSOR).hidden_by is None
+    assert hass.states.get(CALENDAR) is not None
