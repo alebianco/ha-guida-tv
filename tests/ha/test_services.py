@@ -115,8 +115,9 @@ async def test_the_websocket_lists_the_channels_with_logos(
     await client.send_json_auto_id({"type": "guida_tv/channels"})
     msg = await client.receive_json()
     assert msg["success"]
-    assert [c["id"] for c in msg["result"]] == [ITALIA_1, IRIS, RAI_1]
-    assert msg["result"][0] == {
+    # Picked as Italia 1, Iris, Rai 1: served in the antenna's order.
+    assert [c["id"] for c in msg["result"]] == [RAI_1, ITALIA_1, IRIS]
+    assert msg["result"][1] == {
         "id": ITALIA_1,
         "name": "Italia 1 HD",
         "logo": f"/api/guida_tv/logo/{ITALIA_1}/light",

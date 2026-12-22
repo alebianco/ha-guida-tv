@@ -61,6 +61,9 @@ async def test_the_user_step_lists_sky_s_channels_with_the_defaults_ticked(
     options = selector_options(result, CONF_CHANNELS)
     assert len(options) == 144
     assert {"value": "10454", "label": "Italia 1 HD"} in options
+    # In the order a TV lists them, and the ticked defaults too.
+    assert [o["label"] for o in options[:3]] == ["Rai 1 HD", "Rai 2 HD", "Rai 3 HD"]
+    assert default_of(result, CONF_CHANNELS)[:2] == ["899", "898"]
 
 
 async def test_submitting_creates_the_entry_with_default_options(

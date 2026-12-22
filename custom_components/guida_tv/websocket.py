@@ -9,7 +9,7 @@ from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.util import dt as dt_util
 
-from .model import CATEGORIES
+from .model import CATEGORIES, tv_order
 from .services import DAYS, day_window, find_programmes, loaded_coordinator
 
 
@@ -20,7 +20,7 @@ def logo_url(channel_id: int, variant: str) -> str:
 @callback
 @websocket_api.websocket_command({vol.Required("type"): "guida_tv/channels"})
 def ws_channels(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-    """The picked channels in the options' order, with their logo URLs."""
+    """The picked channels in the order a TV lists them, with their logo URLs."""
     coordinator = loaded_coordinator(hass)
     if coordinator is None or coordinator.data is None:
         connection.send_error(msg["id"], "not_loaded", "Guida TV is not loaded")
@@ -33,8 +33,7 @@ def ws_channels(hass: HomeAssistant, connection: websocket_api.ActiveConnection,
             "logo": logo_url(c.id, "light") if c.logo else None,
             "logo_dark": logo_url(c.id, "dark") if c.logo_dark else None,
         }
-        for cid in coordinator.channel_ids
-        if (c := channels.get(cid)) is not None
+        for c in tv_order(channels[cid] for cid in coordinator.channel_ids if cid in channels)
     ])
 
 

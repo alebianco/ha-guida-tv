@@ -39,6 +39,7 @@ class Channel:
     name: str
     logo: str | None
     logo_dark: str | None
+    number: int | None = None  # Sky's own channel number
 
 
 @dataclass(frozen=True)
@@ -109,8 +110,34 @@ def parse_channels(payload: object) -> list[Channel]:
         cid, name = _int(item.get("id")), _str(item.get("name"))
         if cid is None or name is None:
             continue
-        out.append(Channel(cid, name, _str(item.get("logo")), _str(item.get("logoDark"))))
+        out.append(Channel(cid, name, _str(item.get("logo")), _str(item.get("logoDark")), _int(item.get("number"))))
     return out
+
+
+# The national antenna (digitale terrestre) numbers of channels Sky numbers
+# in its own range, by Sky channel id: Rai 1 is 101 on Sky and 1 on the
+# antenna. Checked against the national list of September 2026. Channels
+# only on the antenna are 5000 + their number on Sky, so they need no entry.
+_ANTENNA_NUMBERS: dict[int, int] = {
+    899: 1, 898: 2, 897: 3, 10464: 4, 10354: 5, 10454: 6, 319: 7, 8195: 8, 12116: 9,
+    10458: 20, 10467: 22, 8133: 26, 11342: 27, 7588: 28, 11430: 29, 10466: 30, 12117: 31,
+    12123: 33, 10893: 34, 10470: 35, 12126: 38, 10468: 39, 6460: 47, 895: 48, 10469: 49,
+    9117: 50, 10473: 51, 12120: 52, 10465: 55, 12127: 56, 807: 58,
+}
+_ANTENNA_ON_SKY = range(5001, 6000)
+
+
+def tv_order(channels: Iterable[Channel]) -> list[Channel]:
+    """Channels as a TV lists them: antenna numbers first, then Sky's numbers, then the rest."""
+    def key(c: Channel) -> tuple[int, int, str]:
+        if c.id in _ANTENNA_NUMBERS:
+            return 0, _ANTENNA_NUMBERS[c.id], c.name
+        if c.number in _ANTENNA_ON_SKY:
+            return 0, c.number - 5000, c.name
+        if c.number is not None:
+            return 1, c.number, c.name
+        return 2, 0, c.name
+    return sorted(channels, key=key)
 
 
 def _time(value: object) -> datetime | None:

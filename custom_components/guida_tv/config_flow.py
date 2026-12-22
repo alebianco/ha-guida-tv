@@ -35,7 +35,7 @@ from .const import (
     DEFAULT_GRACE_MINUTES,
     DOMAIN,
 )
-from .model import Channel, normalise_name
+from .model import Channel, normalise_name, tv_order
 from .sky import SkyClient, SkyError
 
 # Form fields that are edited as text and stored as dicts.
@@ -97,7 +97,7 @@ def parse_attributes(text: str, players: list[str]) -> dict[str, str]:
 
 
 async def _sky_channels(flow: ConfigFlow | OptionsFlowWithReload) -> list[Channel]:
-    return await SkyClient(async_get_clientsession(flow.hass)).channels()
+    return tv_order(await SkyClient(async_get_clientsession(flow.hass)).channels())
 
 
 class GuidaTvConfigFlow(ConfigFlow, domain=DOMAIN):

@@ -77,6 +77,40 @@ class ParseChannelsTest(unittest.TestCase):
         self.assertEqual(model.parse_channels({"content": [{"id": 5, "name": "E"}]})[0].name, "E")
 
 
+class TvOrderTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.channels = {c.id: c for c in model.parse_channels(load("channels.json"))}
+
+    def names(self, ids: list[int]) -> list[str]:
+        return [c.name for c in model.tv_order([self.channels[i] for i in ids])]
+
+    def test_sky_s_number_is_kept(self) -> None:
+        self.assertEqual(self.channels[ITALIA_1].number, 106)
+        self.assertIsNone(model.parse_channels({"channels": [{"id": 1, "name": "A"}]})[0].number)
+        self.assertIsNone(model.Channel(1, "A", None, None).number)
+
+    def test_the_defaults_follow_the_antenna_numbers(self) -> None:
+        sky_order = [8195, 12116, 10458, 11342, 10467, 10893, 899, 898, 897, 10464, 10354, 10454, 319, 6608]
+        self.assertEqual(self.names(sky_order), [
+            "Rai 1 HD", "Rai 2 HD", "Rai 3 HD", "Rete 4 HD", "Canale 5 HD", "Italia 1 HD", "LA7 HD",
+            "TV8 HD", "NOVE HD", "20Mediaset HD", "Iris HD", "Rai Movie", "27Twentyseven HD", "Cine34 HD",
+        ])
+
+    def test_antenna_only_channels_take_their_number_from_sky_s_5000s(self) -> None:
+        # Rai 4 is 5021 on Sky: 21 on the antenna, between 20 and Iris (22).
+        self.assertEqual(self.names([10467, 6622, 10458]), ["20Mediaset HD", "Rai 4", "Iris HD"])
+
+    def test_sky_only_channels_come_after_in_sky_s_order(self) -> None:
+        # Sky Atlantic (111) and Sky Uno (108) have no antenna number.
+        self.assertEqual(self.names([9095, 10893, 9115, 899]),
+                         ["Rai 1 HD", "Cine34 HD", "Sky Uno", "Sky Atlantic"])
+
+    def test_a_channel_without_a_number_comes_last(self) -> None:
+        loose = model.Channel(1, "Senza numero", None, None)
+        self.assertEqual([c.name for c in model.tv_order([loose, self.channels[9115], self.channels[899]])],
+                         ["Rai 1 HD", "Sky Uno", "Senza numero"])
+
+
 class ParseEventsTest(unittest.TestCase):
     def setUp(self) -> None:
         self.programmes = model.parse_events(load("events.json"))
