@@ -36,13 +36,12 @@ function item(p: ProgrammeDict, ctx: DayContext, byId: Map<number, ChannelDict>)
   const details = [p.genre, p.subgenre].filter(Boolean).join(" · ");
   return html`
     <li class="item ${past ? "past" : ""} ${onAir ? "on-air" : ""}" data-key=${key}
-      style="--category: ${categoryColour(p.category, ctx.dark)}">
+      title=${categoryLabel(p.category, ctx.language)} style="--category: ${categoryColour(p.category, ctx.dark)}">
       <button class="line" aria-expanded=${open ? "true" : "false"} @click=${() => ctx.toggle(key)}>
         <span class="time">${clock(new Date(p.start))}</span>
         ${ctx.category && channel ? logo(channel, ctx.dark) : nothing}
         <span class="what">
           <span class="title">${p.title}</span>
-          <span class="category">${categoryLabel(p.category, ctx.language)}</span>
         </span>
       </button>
       ${open
@@ -178,7 +177,7 @@ export const dayStyles = css`
     align-items: center;
     width: 100%;
     padding: 4px 8px;
-    min-height: 40px;
+    min-height: 36px;
     box-sizing: border-box;
   }
   .time {
@@ -202,10 +201,6 @@ export const dayStyles = css`
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-  .what .category {
-    font-size: 11px;
-    color: var(--secondary-text-color);
   }
   .synopsis {
     padding: 0 8px 10px 60px;

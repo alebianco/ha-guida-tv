@@ -30,7 +30,8 @@ function row(channel: ChannelDict, ctx: NowContext): TemplateResult {
   const colour = categoryColour(on?.category ?? "other", ctx.dark);
   const followed = channel.id === ctx.followed;
   return html`
-    <div class="row ${followed ? "followed" : ""}" style="--category: ${colour}">
+    <div class="row ${followed ? "followed" : ""}" style="--category: ${colour}"
+      title=${on ? categoryLabel(on.category, ctx.language) : nothing}>
       ${logo(channel, ctx.dark)}
       <div class="body">
         ${on
@@ -38,7 +39,6 @@ function row(channel: ChannelDict, ctx: NowContext): TemplateResult {
               <div class="title">${on.title}</div>
               <div class="meta">
                 <span>${clock(new Date(on.start))}–${clock(new Date(on.end))}</span>
-                <span class="category">${categoryLabel(on.category, ctx.language)}</span>
                 ${followed ? html`<span class="badge">${t(ctx.language, "followed")}</span>` : nothing}
               </div>
               <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"
@@ -112,15 +112,6 @@ export const nowStyles = css`
     gap: 2px 8px;
     font-size: 11px;
     color: var(--secondary-text-color);
-  }
-  .category::before {
-    content: "";
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    margin-right: 4px;
-    border-radius: 50%;
-    background: var(--category);
   }
   .badge {
     color: var(--primary-color);

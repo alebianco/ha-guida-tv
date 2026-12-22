@@ -83,8 +83,10 @@ describe("channelsShowing", () => {
   const CHANNELS = [1, 2, 3, 4].map((id) => ({ id, name: `C${id}`, logo: null, logo_dark: null }));
   const at = new Date("2026-12-22T20:00:00Z");
 
-  test("with a category keeps the channels airing it now or next, in their order", () => {
-    expect(channelsShowing(CHANNELS, NOW, "film", at).map((c) => c.id)).toEqual([1, 2]);
+  test("with a category keeps only the channels airing it now, in their order", () => {
+    // Channel 2's film is next, not on air: a news row would not be a film.
+    expect(channelsShowing(CHANNELS, NOW, "film", at).map((c) => c.id)).toEqual([1]);
+    expect(channelsShowing(CHANNELS, NOW, "news", at).map((c) => c.id)).toEqual([2]);
   });
   test("without a category keeps every channel", () => {
     expect(channelsShowing(CHANNELS, NOW, null, at).map((c) => c.id)).toEqual([1, 2, 3, 4]);

@@ -205,6 +205,7 @@ export class GuidaTvCard extends LitElement {
         border: none;
         border-bottom: 2px solid transparent;
         padding: 10px 8px 8px;
+        text-align: center;
         cursor: pointer;
       }
       .tab.on {

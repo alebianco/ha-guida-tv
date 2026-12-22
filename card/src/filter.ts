@@ -35,13 +35,12 @@ export function openingProgramme(
   );
 }
 
-/** The channels airing a category (or anything) now or next, in the order given. */
+/** The channels airing a category (or anything) now, in the order given. */
 export function channelsShowing(
   channels: ChannelDict[], list: ProgrammeDict[], category: Category | null, at: Date,
 ): ChannelDict[] {
   if (category === null) return channels;
   return channels.filter((c) => {
-    const { now, next } = nowAndNext(list, c.id, at);
-    return now?.category === category || next?.category === category;
+    return nowAndNext(list, c.id, at).now?.category === category;
   });
 }

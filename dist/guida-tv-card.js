@@ -7,15 +7,15 @@ var L=globalThis,z=L.ShadowRoot&&(L.ShadyCSS===void 0||L.ShadyCSS.nativeShadow)&
         @click=${()=>r(o===i?null:i)}>
         ${k(i,e)}
       </button>`)}
-  </div>`}var P=["morning","afternoon","evening","night"],st="Europe/Rome",Ot=new Intl.DateTimeFormat("en-GB",{timeZone:st,hour:"numeric",hourCycle:"h23"}),ae=new Intl.DateTimeFormat("it-IT",{timeZone:st,hour:"2-digit",minute:"2-digit"});function at(o,t,e){let r=t.getTime()-o.getTime();return r<=0?e>=o?1:0:Math.min(1,Math.max(0,(e.getTime()-o.getTime())/r))}function Mt(o){let t=Number(Ot.format(o));return t<6?"night":t<12?"morning":t<18?"afternoon":"evening"}function v(o){return ae.format(o)}var le=new Intl.DateTimeFormat("en-CA",{timeZone:st,year:"numeric",month:"2-digit",day:"2-digit"});function Ut(o){let t=Number(Ot.format(o));return le.format(t<6?new Date(o.getTime()-12*36e5):o)}function lt(o,t){return o.filter(e=>t===null||e.category===t).sort((e,r)=>Date.parse(e.start)-Date.parse(r.start)||e.channel_id-r.channel_id)}function Ht(o){let t=Object.fromEntries(P.map(r=>[r,[]])),e=!1;for(let r of o){let i=Mt(new Date(r.start));i!=="night"&&(e=!0),t[i==="night"&&!e?"morning":i].push(r)}return t}function It(o,t,e,r){let i=r.getTime();return lt(o,e).find(n=>Date.parse(n.end)>i&&(e!==null||n.channel_id===t))}function Lt(o,t,e,r){return e===null?o:o.filter(i=>{let{now:n,next:s}=B(t,i.id,r);return n?.category===e||s?.category===e})}function G(o,t){let e=(t?o.logo_dark:o.logo)??o.logo??o.logo_dark;return e?d`<img class="logo" src=${e} alt=${o.name} title=${o.name} loading="lazy" />`:d`<span class="logo text" title=${o.name}>${o.name}</span>`}function ce(o,t){let{now:e,next:r}=B(t.programmes,o.id,t.now),i=E(e?.category??"other",t.dark),n=o.id===t.followed;return d`
-    <div class="row ${n?"followed":""}" style="--category: ${i}">
+  </div>`}var P=["morning","afternoon","evening","night"],st="Europe/Rome",Ot=new Intl.DateTimeFormat("en-GB",{timeZone:st,hour:"numeric",hourCycle:"h23"}),ae=new Intl.DateTimeFormat("it-IT",{timeZone:st,hour:"2-digit",minute:"2-digit"});function at(o,t,e){let r=t.getTime()-o.getTime();return r<=0?e>=o?1:0:Math.min(1,Math.max(0,(e.getTime()-o.getTime())/r))}function Mt(o){let t=Number(Ot.format(o));return t<6?"night":t<12?"morning":t<18?"afternoon":"evening"}function v(o){return ae.format(o)}var le=new Intl.DateTimeFormat("en-CA",{timeZone:st,year:"numeric",month:"2-digit",day:"2-digit"});function Ut(o){let t=Number(Ot.format(o));return le.format(t<6?new Date(o.getTime()-12*36e5):o)}function lt(o,t){return o.filter(e=>t===null||e.category===t).sort((e,r)=>Date.parse(e.start)-Date.parse(r.start)||e.channel_id-r.channel_id)}function Ht(o){let t=Object.fromEntries(P.map(r=>[r,[]])),e=!1;for(let r of o){let i=Mt(new Date(r.start));i!=="night"&&(e=!0),t[i==="night"&&!e?"morning":i].push(r)}return t}function It(o,t,e,r){let i=r.getTime();return lt(o,e).find(n=>Date.parse(n.end)>i&&(e!==null||n.channel_id===t))}function Lt(o,t,e,r){return e===null?o:o.filter(i=>B(t,i.id,r).now?.category===e)}function G(o,t){let e=(t?o.logo_dark:o.logo)??o.logo??o.logo_dark;return e?d`<img class="logo" src=${e} alt=${o.name} title=${o.name} loading="lazy" />`:d`<span class="logo text" title=${o.name}>${o.name}</span>`}function ce(o,t){let{now:e,next:r}=B(t.programmes,o.id,t.now),i=E(e?.category??"other",t.dark),n=o.id===t.followed;return d`
+    <div class="row ${n?"followed":""}" style="--category: ${i}"
+      title=${e?k(e.category,t.language):c}>
       ${G(o,t.dark)}
       <div class="body">
         ${e?d`
               <div class="title">${e.title}</div>
               <div class="meta">
                 <span>${v(new Date(e.start))}–${v(new Date(e.end))}</span>
-                <span class="category">${k(e.category,t.language)}</span>
                 ${n?d`<span class="badge">${g(t.language,"followed")}</span>`:c}
               </div>
               <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"
@@ -79,15 +79,6 @@ var L=globalThis,z=L.ShadowRoot&&(L.ShadyCSS===void 0||L.ShadyCSS.nativeShadow)&
     font-size: 11px;
     color: var(--secondary-text-color);
   }
-  .category::before {
-    content: "";
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    margin-right: 4px;
-    border-radius: 50%;
-    background: var(--category);
-  }
   .badge {
     color: var(--primary-color);
     font-weight: 500;
@@ -117,13 +108,12 @@ var L=globalThis,z=L.ShadowRoot&&(L.ShadyCSS===void 0||L.ShadyCSS.nativeShadow)&
   }
 `;function ct(o){return`${o.channel_id}@${o.start}`}function de(o,t,e){let r=ct(o),i=t.now.getTime(),n=Date.parse(o.end)<=i,s=Date.parse(o.start)<=i&&i<Date.parse(o.end),l=t.open===r,a=e.get(o.channel_id),p=[o.genre,o.subgenre].filter(Boolean).join(" \xB7 ");return d`
     <li class="item ${n?"past":""} ${s?"on-air":""}" data-key=${r}
-      style="--category: ${E(o.category,t.dark)}">
+      title=${k(o.category,t.language)} style="--category: ${E(o.category,t.dark)}">
       <button class="line" aria-expanded=${l?"true":"false"} @click=${()=>t.toggle(r)}>
         <span class="time">${v(new Date(o.start))}</span>
         ${t.category&&a?G(a,t.dark):c}
         <span class="what">
           <span class="title">${o.title}</span>
-          <span class="category">${k(o.category,t.language)}</span>
         </span>
       </button>
       ${l?d`<div class="synopsis">
@@ -241,7 +231,7 @@ var L=globalThis,z=L.ShadowRoot&&(L.ShadyCSS===void 0||L.ShadyCSS.nativeShadow)&
     align-items: center;
     width: 100%;
     padding: 4px 8px;
-    min-height: 40px;
+    min-height: 36px;
     box-sizing: border-box;
   }
   .time {
@@ -265,10 +255,6 @@ var L=globalThis,z=L.ShadowRoot&&(L.ShadyCSS===void 0||L.ShadyCSS.nativeShadow)&
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-  .what .category {
-    font-size: 11px;
-    color: var(--secondary-text-color);
   }
   .synopsis {
     padding: 0 8px 10px 60px;
@@ -305,6 +291,7 @@ var L=globalThis,z=L.ShadowRoot&&(L.ShadyCSS===void 0||L.ShadyCSS.nativeShadow)&
         border: none;
         border-bottom: 2px solid transparent;
         padding: 10px 8px 8px;
+        text-align: center;
         cursor: pointer;
       }
       .tab.on {

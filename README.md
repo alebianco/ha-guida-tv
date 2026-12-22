@@ -157,7 +157,8 @@ channels only Sky carries, in Sky's order.
 
 **Now** lists each channel's programme on air, with its progress and
 what comes next; a category chip keeps the channels airing that category
-now or next. **Today** and **Tomorrow** list one channel's guide day,
+now. The chips are the colours' legend: the lists show a programme's
+category by its colour (and its name on hover). **Today** and **Tomorrow** list one channel's guide day,
 opened at the programme on air. The section chips jump to morning,
 afternoon, evening or night. A category chip lists that category across
 all channels. Tap a programme for its synopsis.
