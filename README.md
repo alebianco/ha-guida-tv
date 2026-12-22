@@ -151,8 +151,13 @@ default_view: now
 | `followed_player` | none | The followed player (or its `sensor.guida_tv_…_programme`). Its channel comes first in Now and opens Today. |
 | `default_view` | `now` | `now`, `today` or `tomorrow`. |
 
+Channels come in the order a TV lists them: by their national antenna
+number (Rai 1, Rai 2, Rai 3, Rete 4, Canale 5 and so on), then the
+channels only Sky carries, in Sky's order.
+
 **Now** lists each channel's programme on air, with its progress and
-what comes next. **Today** and **Tomorrow** list one channel's guide day,
+what comes next; a category chip keeps the channels airing that category
+now or next. **Today** and **Tomorrow** list one channel's guide day,
 opened at the programme on air. The section chips jump to morning,
 afternoon, evening or night. A category chip lists that category across
 all channels. Tap a programme for its synopsis.

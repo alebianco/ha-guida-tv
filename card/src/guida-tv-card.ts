@@ -149,7 +149,8 @@ export class GuidaTvCard extends LitElement {
       ${view === "now"
         ? renderNow({
             channels, programmes: this._programmes, followed: followedName ? channels[0].id : null,
-            now: this._now, dark, language,
+            now: this._now, dark, language, category: this._category,
+            pickCategory: (c) => { this._category = c; },
           })
         : renderDay({
             channels, programmes: this._days[view], channelId, category: this._category, open: this._open,
@@ -172,8 +173,7 @@ export class GuidaTvCard extends LitElement {
     const list = this.renderRoot.querySelector<HTMLElement>(".list");
     const target = list?.querySelector<HTMLElement>(selector);
     if (!list || !target) return;
-    const header = target.matches(".section") ? 0 : (list.querySelector<HTMLElement>(".section")?.offsetHeight ?? 0);
-    list.scrollTop = target.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop - header;
+    list.scrollTop = target.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop;
   }
 
   protected updated(): void {
@@ -204,7 +204,7 @@ export class GuidaTvCard extends LitElement {
         background: none;
         border: none;
         border-bottom: 2px solid transparent;
-        padding: 12px 8px 10px;
+        padding: 10px 8px 8px;
         cursor: pointer;
       }
       .tab.on {

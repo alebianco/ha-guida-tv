@@ -1,6 +1,8 @@
 import { css, html, nothing, type TemplateResult } from "lit";
-import { categoryColour, categoryLabel } from "./categories";
+import { type Category, categoryColour, categoryLabel } from "./categories";
 import { nowAndNext } from "./data";
+import { categoryChips } from "./chips";
+import { channelsShowing } from "./filter";
 import { t } from "./strings";
 import { clock, progress } from "./time";
 import type { ChannelDict, ProgrammeDict } from "./types";
@@ -12,6 +14,8 @@ export interface NowContext {
   now: Date;
   dark: boolean;
   language: string;
+  category: Category | null;
+  pickCategory(category: Category | null): void;
 }
 
 export function logo(channel: ChannelDict, dark: boolean): TemplateResult {
@@ -50,15 +54,20 @@ function row(channel: ChannelDict, ctx: NowContext): TemplateResult {
 }
 
 export function renderNow(ctx: NowContext): TemplateResult {
-  return html`<div class="now">${ctx.channels.map((c) => row(c, ctx))}</div>`;
+  const shown = channelsShowing(ctx.channels, ctx.programmes, ctx.category, ctx.now);
+  return html`
+    ${categoryChips(ctx.category, ctx.dark, ctx.language, ctx.pickCategory)}
+    <div class="now">
+      ${shown.length ? shown.map((c) => row(c, ctx)) : html`<div class="empty">${t(ctx.language, "empty")}</div>`}
+    </div>`;
 }
 
 export const nowStyles = css`
   .row {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     align-items: flex-start;
-    padding: 10px 12px 10px 10px;
+    padding: 6px 12px 6px 8px;
     border-left: 4px solid var(--category);
     border-radius: 4px;
   }
@@ -70,8 +79,8 @@ export const nowStyles = css`
   }
   .logo {
     flex: none;
-    width: 48px;
-    height: 36px;
+    width: 40px;
+    height: 28px;
     object-fit: contain;
   }
   .logo.text {
@@ -87,6 +96,7 @@ export const nowStyles = css`
     min-width: 0;
   }
   .title {
+    font-size: 14px;
     font-weight: 500;
     white-space: nowrap;
     overflow: hidden;
@@ -99,8 +109,8 @@ export const nowStyles = css`
   .meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 8px;
-    font-size: 12px;
+    gap: 2px 8px;
+    font-size: 11px;
     color: var(--secondary-text-color);
   }
   .category::before {
@@ -118,10 +128,14 @@ export const nowStyles = css`
   }
   .progress {
     height: 3px;
-    margin: 6px 0 4px;
+    margin: 4px 0 3px;
     border-radius: 2px;
     background: var(--divider-color);
     overflow: hidden;
+  }
+  .now .empty {
+    padding: 12px;
+    color: var(--secondary-text-color);
   }
   .progress > div {
     height: 100%;
@@ -129,7 +143,7 @@ export const nowStyles = css`
     background: var(--category);
   }
   .next {
-    font-size: 12px;
+    font-size: 11px;
     color: var(--secondary-text-color);
     white-space: nowrap;
     overflow: hidden;

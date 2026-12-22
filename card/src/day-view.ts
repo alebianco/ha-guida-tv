@@ -1,5 +1,6 @@
 import { css, html, nothing, type TemplateResult } from "lit";
-import { CATEGORIES, categoryColour, categoryLabel, type Category } from "./categories";
+import { categoryColour, categoryLabel, type Category } from "./categories";
+import { categoryChips } from "./chips";
 import { bySection, filterProgrammes } from "./filter";
 import { logo } from "./now-view";
 import { t } from "./strings";
@@ -69,14 +70,7 @@ export function renderDay(ctx: DayContext): TemplateResult {
               ${logo(c, ctx.dark)}
             </button>`)}
         </div>`}
-    <div class="chips" aria-label=${t(ctx.language, "categories")}>
-      ${CATEGORIES.filter((c) => c !== "other").map((c) => html`
-        <button class="chip ${ctx.category === c ? "on" : ""}" aria-pressed=${ctx.category === c ? "true" : "false"}
-          style="--category: ${categoryColour(c, ctx.dark)}"
-          @click=${() => ctx.pickCategory(ctx.category === c ? null : c)}>
-          ${categoryLabel(c, ctx.language)}
-        </button>`)}
-    </div>
+    ${categoryChips(ctx.category, ctx.dark, ctx.language, ctx.pickCategory)}
     <div class="chips sections" aria-label=${t(ctx.language, "sections")}>
       ${SECTIONS.map((s) => html`
         <button class="chip plain" ?disabled=${!sections[s].length} @click=${() => ctx.jump(s)}>${t(ctx.language, s)}</button>`)}
@@ -93,9 +87,9 @@ export function renderDay(ctx: DayContext): TemplateResult {
 export const dayStyles = css`
   .logos, .chips {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     overflow-x: auto;
-    padding: 8px 12px;
+    padding: 6px 12px;
     scrollbar-width: none;
   }
   .logos::-webkit-scrollbar, .chips::-webkit-scrollbar {
@@ -115,7 +109,7 @@ export const dayStyles = css`
   }
   .pick {
     flex: none;
-    padding: 4px 6px;
+    padding: 2px 4px;
     border-radius: 8px;
     border: 2px solid transparent;
   }
@@ -124,9 +118,9 @@ export const dayStyles = css`
   }
   .chip {
     flex: none;
-    font-size: 13px;
-    padding: 4px 12px;
-    border-radius: 16px;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 14px;
     border: 1px solid var(--divider-color);
     white-space: nowrap;
   }
@@ -154,17 +148,13 @@ export const dayStyles = css`
     padding: 0 12px 12px;
   }
   .section {
-    position: sticky;
-    top: 0;
     margin: 0;
-    padding: 8px 0 4px;
+    padding: 6px 0 2px;
     font-size: 12px;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--secondary-text-color);
-    background: var(--ha-card-background, var(--card-background-color));
-    z-index: 1;
   }
   ul {
     list-style: none;
@@ -174,7 +164,7 @@ export const dayStyles = css`
   .item {
     border-left: 4px solid var(--category);
     border-radius: 4px;
-    margin: 4px 0;
+    margin: 3px 0;
   }
   .item.past {
     opacity: 0.45;
@@ -187,13 +177,14 @@ export const dayStyles = css`
     gap: 10px;
     align-items: center;
     width: 100%;
-    padding: 8px 8px;
-    min-height: 44px;
+    padding: 4px 8px;
+    min-height: 40px;
     box-sizing: border-box;
   }
   .time {
     flex: none;
-    width: 42px;
+    width: 40px;
+    font-size: 13px;
     font-variant-numeric: tabular-nums;
     color: var(--secondary-text-color);
   }
@@ -207,12 +198,13 @@ export const dayStyles = css`
     min-width: 0;
   }
   .what .title {
+    font-size: 14px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .what .category {
-    font-size: 12px;
+    font-size: 11px;
     color: var(--secondary-text-color);
   }
   .synopsis {

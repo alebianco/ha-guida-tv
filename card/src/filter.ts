@@ -1,6 +1,7 @@
 import type { Category } from "./categories";
+import { nowAndNext } from "./data";
 import { section, SECTIONS, type Section } from "./time";
-import type { ProgrammeDict } from "./types";
+import type { ChannelDict, ProgrammeDict } from "./types";
 
 /** The programmes of one category (or all of them), in start order, then by channel. */
 export function filterProgrammes(list: ProgrammeDict[], category: Category | null): ProgrammeDict[] {
@@ -32,4 +33,15 @@ export function openingProgramme(
   return filterProgrammes(list, category).find(
     (p) => Date.parse(p.end) > t && (category !== null || p.channel_id === channelId),
   );
+}
+
+/** The channels airing a category (or anything) now or next, in the order given. */
+export function channelsShowing(
+  channels: ChannelDict[], list: ProgrammeDict[], category: Category | null, at: Date,
+): ChannelDict[] {
+  if (category === null) return channels;
+  return channels.filter((c) => {
+    const { now, next } = nowAndNext(list, c.id, at);
+    return now?.category === category || next?.category === category;
+  });
 }

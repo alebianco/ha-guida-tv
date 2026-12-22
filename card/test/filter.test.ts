@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { bySection, filterProgrammes, openingProgramme } from "../src/filter";
+import { bySection, channelsShowing, filterProgrammes, openingProgramme } from "../src/filter";
 import type { ProgrammeDict } from "../src/types";
 
 function p(channel_id: number, title: string, start: string, category = "other"): ProgrammeDict {
@@ -64,5 +64,32 @@ describe("openingProgramme", () => {
   });
   test("is nothing when the channel has nothing left", () => {
     expect(openingProgramme(day, 2, null, at)).toBeUndefined();
+  });
+});
+
+describe("channelsShowing", () => {
+  function span(channel_id: number, title: string, start: string, end: string, category: string): ProgrammeDict {
+    return { ...p(channel_id, title, start, category), end };
+  }
+  // At 21:00 Rome (20:00Z): channel 1 airs a film, channel 2 news with a film next,
+  // channel 3 fiction with fiction next, channel 4 nothing at all.
+  const NOW = [
+    span(1, "Film on", "2026-12-22T19:30:00Z", "2026-12-22T21:30:00Z", "film"),
+    span(2, "News", "2026-12-22T19:45:00Z", "2026-12-22T20:10:00Z", "news"),
+    span(2, "Film next", "2026-12-22T20:10:00Z", "2026-12-22T22:00:00Z", "film"),
+    span(3, "Fiction", "2026-12-22T19:00:00Z", "2026-12-22T20:30:00Z", "fiction"),
+    span(3, "More fiction", "2026-12-22T20:30:00Z", "2026-12-22T21:30:00Z", "fiction"),
+  ];
+  const CHANNELS = [1, 2, 3, 4].map((id) => ({ id, name: `C${id}`, logo: null, logo_dark: null }));
+  const at = new Date("2026-12-22T20:00:00Z");
+
+  test("with a category keeps the channels airing it now or next, in their order", () => {
+    expect(channelsShowing(CHANNELS, NOW, "film", at).map((c) => c.id)).toEqual([1, 2]);
+  });
+  test("without a category keeps every channel", () => {
+    expect(channelsShowing(CHANNELS, NOW, null, at).map((c) => c.id)).toEqual([1, 2, 3, 4]);
+  });
+  test("a category nobody airs leaves none", () => {
+    expect(channelsShowing(CHANNELS, NOW, "sport", at)).toEqual([]);
   });
 });
