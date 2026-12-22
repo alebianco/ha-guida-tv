@@ -269,5 +269,102 @@ class NowAndNextTest(unittest.TestCase):
         self.assertEqual((now.title, nxt), ("B", None))
 
 
+
+def tivu_event(event_id: object = 1, start: str = "21-12-2026 21:00", end: str = "21-12-2026 22:30",
+               title: object = "T", categories: tuple[str, ...] = (), genres: tuple[str, ...] = (),
+               description: object = None) -> dict:
+    return {"id": event_id, "date_start": start, "date_end": end, "program": {
+        "title": title, "description": description,
+        "categories": [{"name": c} for c in categories], "genres": [{"name": g} for g in genres]}}
+
+
+K2 = model.TIVU_ID_OFFSET + 67
+TIVU_RAI_1 = model.TIVU_ID_OFFSET + 42
+
+
+class TivuChannelsTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.channels = model.parse_tivu_channels(load("tivu_channels.json"))
+
+    def test_only_antenna_channels_are_kept_with_ids_apart_from_sky_s(self) -> None:
+        by_name = {c.name: c for c in self.channels}
+        self.assertEqual(set(by_name), {"Rai 1 HD", "Boing", "K2", "Cartoonito", "FRISBEE"})
+        self.assertEqual(by_name["K2"].id, 1_000_067)
+        self.assertTrue(all(model.is_tivu(c.id) for c in self.channels))
+        self.assertFalse(model.is_tivu(ITALIA_1))
+
+    def test_a_tivu_channel_carries_its_antenna_number_and_its_logo_for_both_themes(self) -> None:
+        k2 = next(c for c in self.channels if c.name == "K2")
+        self.assertEqual(k2.number, 5041)
+        self.assertEqual(k2.logo, "/uploads/channel/853d68acb1f95c649d08569acc71b51a8aace48b.png")
+        self.assertEqual(k2.logo_dark, k2.logo)
+
+    def test_tivu_channels_sit_at_their_antenna_numbers_among_sky_s(self) -> None:
+        sky = {c.id: c for c in model.parse_channels(load("channels.json"))}
+        tivu = {c.name: c for c in self.channels}
+        ordered = model.tv_order([tivu["Cartoonito"], sky[IRIS], tivu["K2"], sky[899], tivu["Boing"]])
+        self.assertEqual([c.name for c in ordered], ["Rai 1 HD", "Iris HD", "Boing", "K2", "Cartoonito"])
+
+    def test_items_without_an_id_name_or_antenna_number_are_skipped(self) -> None:
+        payload = {"channels": [{"name": "No id", "is_dtt": True, "channel_dtt": 3},
+                                {"id": 5, "is_dtt": True, "channel_dtt": 3},
+                                {"id": 6, "name": "No number", "is_dtt": True},
+                                "junk",
+                                {"id": 7, "name": "Ok", "is_dtt": True, "channel_dtt": 7}]}
+        self.assertEqual([c.name for c in model.parse_tivu_channels(payload)], ["Ok"])
+
+
+class TivuEventsTest(unittest.TestCase):
+    def test_k2_s_day_parses_with_rome_times_in_utc(self) -> None:
+        got = model.parse_tivu_events(load("tivu_events_k2.json")["2026-12-21"], K2)
+        self.assertEqual(len(got), 77)
+        first = got[0]
+        self.assertEqual(first.channel_id, K2)
+        self.assertEqual(first.start, datetime(2026, 12, 21, 5, 0, tzinfo=UTC))
+        self.assertEqual([p.start for p in got], sorted(p.start for p in got))
+
+    def test_event_ids_are_negative_so_they_never_meet_sky_s(self) -> None:
+        [p] = model.parse_tivu_events({"events": [tivu_event(event_id=62650696)]}, K2)
+        self.assertEqual(p.event_id, -62650696)
+
+    def test_title_synopsis_and_times(self) -> None:
+        [p] = model.parse_tivu_events({"events": [tivu_event(title="Tom & Jerry", description="Gatto")]}, K2)
+        self.assertEqual((p.title, p.synopsis, p.series), ("Tom & Jerry", "Gatto", None))
+        self.assertEqual((p.start, p.end), (rome(2026, 12, 21, 21, 0), rome(2026, 12, 21, 22, 30)))
+
+    def test_broken_items_are_skipped(self) -> None:
+        payload = {"events": [tivu_event(event_id=None), tivu_event(title=" "), tivu_event(start="21/12/2026"),
+                              tivu_event(end="21-12-2026 20:00"), "junk", tivu_event(event_id=9)]}
+        self.assertEqual([p.event_id for p in model.parse_tivu_events(payload, K2)], [-9])
+
+    def test_tivu_categories_map_to_the_groups(self) -> None:
+        cases = {
+            ("Film", "Commedia"): "film",
+            ("Fiction", "Soap opera"): "fiction",
+            ("Serie", "Poliziesco"): "fiction",
+            ("Informazione", "Informazione"): "news",
+            ("Sport", "Calcio"): "sport",
+            ("Documentario", "Cultura"): "documentary",
+            ("Intrattenimento", "Varietà"): "entertainment",
+            ("Varie", "Intrattenimento"): "entertainment",
+        }
+        for (category, genre), want in cases.items():
+            with self.subTest(category=category):
+                [p] = model.parse_tivu_events({"events": [tivu_event(categories=(category,), genres=(genre,))]},
+                                              TIVU_RAI_1)
+                self.assertEqual((p.genre, p.subgenre, p.category), (category, genre, want))
+
+    def test_a_programme_with_no_category_is_other(self) -> None:
+        [p] = model.parse_tivu_events({"events": [tivu_event()]}, TIVU_RAI_1)
+        self.assertEqual(p.category, "other")
+
+    def test_on_a_kids_channel_everything_but_a_film_is_kids(self) -> None:
+        payload = {"events": [tivu_event(event_id=1), tivu_event(event_id=2, categories=("Serie",)),
+                              tivu_event(event_id=3, categories=("Film",), start="21-12-2026 22:30",
+                                         end="22-12-2026 00:10")]}
+        got = model.parse_tivu_events(payload, K2)
+        self.assertEqual([p.category for p in got], ["kids", "kids", "film"])
+
+
 if __name__ == "__main__":
     unittest.main()

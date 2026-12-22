@@ -1,4 +1,4 @@
-"""Serves the picked channels' logos from Home Assistant, fetched from Sky once."""
+"""Serves the picked channels' logos from Home Assistant, fetched from Sky or Tivù once."""
 
 from __future__ import annotations
 
@@ -13,7 +13,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.http import HomeAssistantView
 
-from .const import LOGO_BASE
+from .const import LOGO_BASE, TIVU_HOST
+from .model import is_tivu
 from .services import loaded_coordinator
 
 _LOGGER = logging.getLogger(__name__)
@@ -60,31 +61,30 @@ class LogoView(HomeAssistantView):
             raise web.HTTPNotFound
         channel = coordinator.data.channels.get(int(channel_id))
         source = (channel.logo_dark if variant == "dark" else channel.logo) if channel else None
-        # Sky's logo paths are absolute paths on its own host; anything else is not fetched.
+        # Logo paths are absolute paths on the source's own host; anything else is not fetched.
         if not source or not source.startswith("/") or source.startswith("//"):
             raise web.HTTPNotFound
 
         path = Path(self.hass.config.path(".storage", "guida_tv_logos", f"{channel.id}_{variant}.png"))
         body = await self.hass.async_add_executor_job(_read, path)
         if body is None:
-            body = await self._fetch(source)
+            body = await self._fetch(f"{TIVU_HOST if is_tivu(channel.id) else LOGO_BASE}{source}")
             if body is None:
                 raise web.HTTPNotFound
             await self.hass.async_add_executor_job(_write, path, body)
         return web.Response(body=body, content_type="image/png", headers=HEADERS)
 
-    async def _fetch(self, source: str) -> bytes | None:
-        url = f"{LOGO_BASE}{source}"
+    async def _fetch(self, url: str) -> bytes | None:
         try:
             async with async_get_clientsession(self.hass).get(url, timeout=TIMEOUT) as resp:
                 if resp.status != 200 or not resp.content_type.startswith("image/"):
-                    _LOGGER.warning("Sky gave no image for %s (%s, %s)", url, resp.status, resp.content_type)
+                    _LOGGER.warning("No image at %s (%s, %s)", url, resp.status, resp.content_type)
                     return None
                 body = bytearray()
                 async for chunk in resp.content.iter_chunked(64 * 1024):
                     body += chunk
                     if len(body) > MAX_BYTES:
-                        _LOGGER.warning("Sky's logo at %s is over %s bytes", url, MAX_BYTES)
+                        _LOGGER.warning("The logo at %s is over %s bytes", url, MAX_BYTES)
                         return None
                 return bytes(body)
         except (aiohttp.ClientError, TimeoutError) as err:

@@ -25,7 +25,7 @@ from custom_components.guida_tv.const import (
     SKY_API,
 )
 
-from .conftest import IRIS, ITALIA_1, RAI_1
+from .conftest import IRIS, ITALIA_1, K2, RAI_1, fixture
 
 DEFAULT_IDS = {899, 898, 897, 6608, 10464, 10354, 10454, 10467, 10893, 10458, 11342, 319, 12116, 8195}
 
@@ -51,6 +51,18 @@ def selector_options(result: dict[str, Any], key: str) -> list[dict[str, str]]:
     raise KeyError(key)
 
 
+@pytest.fixture
+def sky(sky: AiohttpClientMocker, tivu: AiohttpClientMocker) -> AiohttpClientMocker:
+    """The flows list Tivù's channels too."""
+    return sky
+
+
+@pytest.fixture
+def sky_only(aioclient_mock: AiohttpClientMocker, tivu_down: AiohttpClientMocker) -> AiohttpClientMocker:
+    aioclient_mock.get(f"{SKY_API}/channels", json=fixture("channels.json"))
+    return aioclient_mock
+
+
 async def test_the_user_step_lists_sky_s_channels_with_the_defaults_ticked(
     hass: HomeAssistant, sky: AiohttpClientMocker
 ) -> None:
@@ -59,10 +71,10 @@ async def test_the_user_step_lists_sky_s_channels_with_the_defaults_ticked(
     assert result["step_id"] == "user"
     assert {int(i) for i in default_of(result, CONF_CHANNELS)} == DEFAULT_IDS
     options = selector_options(result, CONF_CHANNELS)
-    assert len(options) == 144
+    assert len(options) == 144 + 5
     assert {"value": "10454", "label": "Italia 1 HD"} in options
     # In the order a TV lists them, and the ticked defaults too.
-    assert [o["label"] for o in options[:3]] == ["Rai 1 HD", "Rai 2 HD", "Rai 3 HD"]
+    assert [o["label"] for o in options[:4]] == ["Rai 1 HD", "Rai 1 HD · Tivù", "Rai 2 HD", "Rai 3 HD"]
     assert default_of(result, CONF_CHANNELS)[:2] == ["899", "898"]
 
 
@@ -204,3 +216,55 @@ async def test_without_sky_the_options_abort(
     result = await hass.config_entries.options.async_init(entry.entry_id)
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "cannot_connect"
+
+
+async def test_tivu_s_antenna_channels_are_listed_marked_at_their_antenna_numbers(
+    hass: HomeAssistant, sky: AiohttpClientMocker
+) -> None:
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    labels = [o["label"] for o in selector_options(result, CONF_CHANNELS)]
+    assert {"value": str(K2), "label": "K2 · Tivù"} in selector_options(result, CONF_CHANNELS)
+    # Sky's own Boing stays listed; Tivù's sits next to it, at 40, with K2 at 41.
+    at = labels.index("Boing · Tivù")
+    assert labels[at + 1] == "K2 · Tivù"
+    assert "Boing" in labels
+    # Defaults stay Sky's.
+    assert not [i for i in default_of(result, CONF_CHANNELS) if int(i) >= 1_000_000]
+
+
+async def test_without_tivu_the_setup_lists_sky_s_channels(
+    hass: HomeAssistant, sky_only: AiohttpClientMocker
+) -> None:
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    assert result["type"] is FlowResultType.FORM
+    assert len(selector_options(result, CONF_CHANNELS)) == 144
+
+
+async def test_without_tivu_the_options_still_open_when_no_tivu_channel_is_picked(
+    hass: HomeAssistant, sky_only: AiohttpClientMocker, entry: MockConfigEntry
+) -> None:
+    result = await options_form(hass, entry)
+    assert len(selector_options(result, CONF_CHANNELS)) == 144
+
+
+async def test_without_tivu_the_options_abort_when_a_tivu_channel_is_picked(
+    hass: HomeAssistant, sky_only: AiohttpClientMocker
+) -> None:
+    entry = MockConfigEntry(domain=DOMAIN, title="Guida TV", unique_id=DOMAIN, data={},
+                            options={CONF_CHANNELS: [ITALIA_1, K2]})
+    entry.add_to_hass(hass)
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "cannot_connect"
+
+
+async def test_an_override_names_the_picked_one_of_two_channels_with_one_name(
+    hass: HomeAssistant, sky: AiohttpClientMocker, entry: MockConfigEntry
+) -> None:
+    result = await options_form(hass, entry)
+    tivu_boing = str(1_000_029)
+    result = await hass.config_entries.options.async_configure(result["flow_id"], {
+        **VALID, CONF_CHANNELS: [str(ITALIA_1), tivu_boing], "overrides": "Boing HD = Boing", "attributes": "",
+    })
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert entry.options[CONF_NAME_OVERRIDES] == {"boing": 1_000_029}

@@ -8,7 +8,7 @@
           "channels": "Canali"
         },
         "data_description": {
-          "channels": "Ogni canale scelto ha un sensore e un calendario con i programmi di oggi e di domani."
+          "channels": "Ogni canale scelto ha un sensore e un calendario con i programmi di oggi e di domani. I canali segnati Tivù vengono dalla guida di Tivù: sceglili solo dove quella di Sky non ha programmi, come Boing, Cartoonito e K2."
         }
       }
     },
@@ -34,7 +34,7 @@
           "attributes": "Attributi del canale"
         },
         "data_description": {
-          "channels": "Ogni canale scelto ha un sensore e un calendario con i programmi di oggi e di domani.",
+          "channels": "Ogni canale scelto ha un sensore e un calendario con i programmi di oggi e di domani. I canali segnati Tivù vengono dalla guida di Tivù: sceglili solo dove quella di Sky non ha programmi, come Boing, Cartoonito e K2.",
           "players": "Ognuno ha un sensore per il programma che mostra e un sensore Film.",
           "film_minutes": "Un film più breve non accende il sensore Film.",
           "dwell_minutes": "Quanto un lettore resta su un canale prima che il sensore Film si accenda.",

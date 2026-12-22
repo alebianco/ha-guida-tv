@@ -5,10 +5,19 @@ channels you pick and gives calendars for today and tomorrow. It adds a
 Film sensor for any TV that reports its channel, and a dashboard card.
 
 The guide comes from Sky Italia's public TV guide
-([guidatv.sky.it](https://guidatv.sky.it)), read once every six hours. That
-API is undocumented and may change or go away without notice. When it
-fails, the integration keeps the last guide it stored and tries again
-later. This project is not affiliated with Sky.
+([guidatv.sky.it](https://guidatv.sky.it)), read once every six hours.
+Some antenna channels have no programmes there (Boing, Cartoonito) or are
+missing (K2, Frisbee): for those, pick the channel marked *Tivù* in the
+list, and its guide comes from Tivù's, the free-to-air platform's own
+([tivu.tv](https://www.tivu.tv)). Tivù gives few categories, so a Tivù
+channel's programmes are mostly *other*, except on the kids' channels,
+where everything but a film is *kids*. Tivù's logos are white, drawn for a
+dark theme.
+
+Both APIs are undocumented and may change or go away without notice. When
+one fails, the integration keeps the last guide it stored and tries again
+later; Tivù is asked only when a Tivù channel is picked. This project is
+not affiliated with Sky or Tivù.
 
 ## Install
 
@@ -177,8 +186,8 @@ default_view: now
 The card editor in edit mode offers the same three options.
 
 Channels come in the order a TV lists them: by their national antenna
-number (Rai 1, Rai 2, Rai 3, Rete 4, Canale 5 and so on), then the
-channels only Sky carries, in Sky's order.
+number (Rai 1, Rai 2, Rai 3, Rete 4, Canale 5 and so on, with Tivù's
+channels at theirs), then the channels only Sky carries, in Sky's order.
 
 **Now** lists each channel's programme on air, with its progress and
 what comes next; a category chip keeps the channels airing that category

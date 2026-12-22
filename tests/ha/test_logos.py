@@ -14,9 +14,9 @@ from pytest_homeassistant.common import MockConfigEntry
 from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 from pytest_homeassistant.typing import ClientSessionGenerator
 
-from custom_components.guida_tv.const import LOGO_BASE
+from custom_components.guida_tv.const import CONF_CHANNELS, LOGO_BASE, TIVU_HOST
 
-from .conftest import ITALIA_1
+from .conftest import ITALIA_1, K2, PICKED
 
 PNG = b"\x89PNG\r\n\x1a\nfake italia 1"
 
@@ -144,3 +144,21 @@ async def test_two_first_requests_for_one_logo_both_get_it(
     client = await hass_client_no_auth()
     responses = await asyncio.gather(*(client.get(f"/api/guida_tv/logo/{ITALIA_1}/dark") for _ in range(8)))
     assert [r.status for r in responses] == [200] * 8
+
+
+async def test_a_tivu_channel_s_logo_comes_from_tivu(
+    hass: HomeAssistant, entry: MockConfigEntry, sky: AiohttpClientMocker, tivu: AiohttpClientMocker,
+    now: FrozenDateTimeFactory, hass_client_no_auth: ClientSessionGenerator,
+) -> None:
+    entry = MockConfigEntry(domain=entry.domain, title=entry.title, unique_id=entry.unique_id, data={},
+                            options={**entry.options, CONF_CHANNELS: [*PICKED, K2]})
+    await setup(hass, entry)
+    path = entry.runtime_data.data.channels[K2].logo_dark
+    assert path == "/uploads/channel/853d68acb1f95c649d08569acc71b51a8aace48b.png"
+    sky.get(f"{TIVU_HOST}{path}", content=PNG, headers={"Content-Type": "image/png"})
+    client = await hass_client_no_auth()
+
+    for variant in ("dark", "light"):
+        resp = await client.get(f"/api/guida_tv/logo/{K2}/{variant}")
+        assert resp.status == 200
+        assert await resp.read() == PNG

@@ -26,8 +26,9 @@ from .const import (
     STORE_VERSION,
     UPDATE_INTERVAL,
 )
-from .model import Channel, Programme, guide_day_bounds, guide_day_of, now_and_next
-from .sky import SkyClient, SkyError
+from .model import Channel, Programme, guide_day_bounds, guide_day_of, is_tivu, now_and_next
+from .sky import SkyError
+from .source import GuideClient
 
 if TYPE_CHECKING:
     from .player import PlayerFollower
@@ -87,7 +88,7 @@ class GuideCoordinator(DataUpdateCoordinator[Guide]):
 
     config_entry: ConfigEntry
 
-    def __init__(self, hass: HomeAssistant, entry: ConfigEntry, client: SkyClient) -> None:
+    def __init__(self, hass: HomeAssistant, entry: ConfigEntry, client: GuideClient) -> None:
         super().__init__(hass, _LOGGER, config_entry=entry, name=DOMAIN, update_interval=UPDATE_INTERVAL)
         self._client = client
         self._store: Store[dict[str, Any]] = Store(hass, STORE_VERSION, f"{DOMAIN}.{entry.entry_id}")
@@ -132,7 +133,7 @@ class GuideCoordinator(DataUpdateCoordinator[Guide]):
         start = guide_day_bounds(today, GUIDE_TZ)[0]
         end = guide_day_bounds(today + timedelta(days=1), GUIDE_TZ)[1]
         try:
-            channels = await self._client.channels()
+            channels = await self._client.channels(tivu=any(is_tivu(i) for i in ids))
             programmes = await self._client.events(ids, start - LOOKBACK, end)
             if ids and not programmes:
                 raise SkyError("events: no programme for the picked channels")
@@ -140,8 +141,8 @@ class GuideCoordinator(DataUpdateCoordinator[Guide]):
             self._retry = min(self._retry * 2, RETRY_MAX) if self._retry else RETRY_FIRST
             self.update_interval = self._retry
             if self.data is None:
-                raise UpdateFailed(f"Sky's guide is unavailable: {err}") from err
-            raise UpdateFailed(f"Sky's guide is unavailable, keeping the stored one: {err}") from err
+                raise UpdateFailed(f"The guide is unavailable: {err}") from err
+            raise UpdateFailed(f"The guide is unavailable, keeping the stored one: {err}") from err
         self._retry = None
         self.update_interval = UPDATE_INTERVAL
 

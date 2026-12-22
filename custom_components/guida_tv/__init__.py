@@ -1,4 +1,4 @@
-"""Guida TV: Sky Italia's TV guide in Home Assistant."""
+"""Guida TV: Sky Italia's TV guide, with Tivù's for the antenna channels Sky lacks, in Home Assistant."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from .logos import LogoView
 from .player import PlayerFollower
 from .services import async_register_services
 from .watch import async_register_watch
-from .sky import SkyClient
+from .source import GuideClient
 from .websocket import async_register_websocket
 
 PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.CALENDAR, Platform.SENSOR]
@@ -38,14 +38,14 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 async def async_setup_entry(hass: HomeAssistant, entry: GuidaTvConfigEntry) -> bool:
     """Load the stored guide, fetch a fresh one if it is not, and set up the entities."""
-    coordinator = GuideCoordinator(hass, entry, SkyClient(async_get_clientsession(hass)))
+    coordinator = GuideCoordinator(hass, entry, GuideClient(async_get_clientsession(hass)))
     await coordinator.async_load_stored()
     if coordinator.stored_is_fresh(dt_util.utcnow()):
         coordinator.use_stored(dt_util.utcnow())
     else:
         await coordinator.async_refresh()
     if coordinator.data is None:
-        raise ConfigEntryNotReady("Sky's guide is unavailable and nothing is stored")
+        raise ConfigEntryNotReady("The guide is unavailable and nothing is stored")
     entry.runtime_data = coordinator
     entry.async_on_unload(coordinator.async_start_rollover())
     for player in entry.options.get(CONF_PLAYERS, []):

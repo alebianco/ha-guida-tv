@@ -17,7 +17,7 @@ PARALLEL = 4
 
 
 class SkyError(Exception):
-    """Sky did not answer with a usable guide."""
+    """Sky did not answer with a usable guide. Tivù's TivuError is one too."""
 
 
 def _iso(at: datetime) -> str:

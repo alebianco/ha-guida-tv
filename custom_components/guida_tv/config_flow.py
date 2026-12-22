@@ -35,8 +35,10 @@ from .const import (
     DEFAULT_GRACE_MINUTES,
     DOMAIN,
 )
-from .model import Channel, normalise_name, tv_order
-from .sky import SkyClient, SkyError
+from .model import Channel, is_tivu, normalise_name, tv_order
+from .sky import SkyError
+from .source import GuideClient
+from .tivu import TivuError
 
 # Form fields that are edited as text and stored as dicts.
 FIELD_OVERRIDES = "overrides"
@@ -49,7 +51,8 @@ class InvalidLines(Exception):
 
 def _channel_selector(channels: list[Channel]) -> SelectSelector:
     return SelectSelector(SelectSelectorConfig(
-        options=[SelectOptionDict(value=str(c.id), label=c.name) for c in channels],
+        options=[SelectOptionDict(value=str(c.id), label=f"{c.name} · Tivù" if is_tivu(c.id) else c.name)
+                 for c in channels],
         multiple=True,
     ))
 
@@ -73,8 +76,11 @@ def _pairs(text: str, error: str) -> list[tuple[str, str]]:
 
 
 def parse_overrides(text: str, channels: list[Channel], picked: list[int]) -> dict[str, int]:
-    """``TV name = Sky name`` lines as normalised TV name → picked channel id."""
-    by_name = {normalise_name(c.name): c.id for c in channels}
+    """``TV name = Sky name`` lines as normalised TV name → picked channel id.
+
+    Of two channels with one name (Sky's Boing and Tivù's), the picked one is meant.
+    """
+    by_name = {normalise_name(c.name): c.id for c in sorted(channels, key=lambda c: c.id in picked)}
     out = {}
     for tv_name, sky_name in _pairs(text, "bad_override"):
         channel_id = by_name.get(normalise_name(sky_name))
@@ -96,8 +102,16 @@ def parse_attributes(text: str, players: list[str]) -> dict[str, str]:
     return out
 
 
-async def _sky_channels(flow: ConfigFlow | OptionsFlowWithReload) -> list[Channel]:
-    return tv_order(await SkyClient(async_get_clientsession(flow.hass)).channels())
+async def _guide_channels(flow: ConfigFlow | OptionsFlowWithReload, picked: list[int]) -> list[Channel]:
+    """Sky's and Tivù's channels. Without Tivù, Sky's alone, unless a Tivù channel is picked."""
+    client = GuideClient(async_get_clientsession(flow.hass))
+    channels = await client.sky.channels()
+    try:
+        channels += await client.tivu.channels()
+    except TivuError:
+        if any(is_tivu(i) for i in picked):
+            raise
+    return tv_order(channels)
 
 
 class GuidaTvConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -118,7 +132,7 @@ class GuidaTvConfigFlow(ConfigFlow, domain=DOMAIN):
         self._abort_if_unique_id_configured()
         if not self._channels:
             try:
-                self._channels = await _sky_channels(self)
+                self._channels = await _guide_channels(self, [])
             except SkyError:
                 return self.async_abort(reason="cannot_connect")
 
@@ -138,7 +152,7 @@ class GuidaTvConfigFlow(ConfigFlow, domain=DOMAIN):
             errors[CONF_CHANNELS] = "no_channels"
 
         wanted = {normalise_name(n) for n in DEFAULT_CHANNEL_NAMES}
-        defaults = [str(c.id) for c in self._channels if normalise_name(c.name) in wanted]
+        defaults = [str(c.id) for c in self._channels if not is_tivu(c.id) and normalise_name(c.name) in wanted]
         return self.async_show_form(
             step_id="user",
             data_schema=vol.Schema({
@@ -157,7 +171,7 @@ class GuidaTvOptionsFlow(OptionsFlowWithReload):
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         if not self._channels:
             try:
-                self._channels = await _sky_channels(self)
+                self._channels = await _guide_channels(self, self.config_entry.options.get(CONF_CHANNELS, []))
             except SkyError:
                 return self.async_abort(reason="cannot_connect")
         names = {c.id: c.name for c in self._channels}

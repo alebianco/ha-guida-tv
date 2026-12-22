@@ -13,10 +13,10 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
-from custom_components.guida_tv.const import CONF_CHANNELS, GUIDE_TZ, SKY_API, UPDATE_INTERVAL
+from custom_components.guida_tv.const import CONF_CHANNELS, GUIDE_TZ, SKY_API, TIVU_API, UPDATE_INTERVAL
 from custom_components.guida_tv.sky import SkyClient, SkyError
 
-from .conftest import IRIS, ITALIA_1, PICKED, RAI_1, fixture
+from .conftest import IRIS, ITALIA_1, K2, PICKED, RAI_1, fixture
 
 
 async def setup(hass: HomeAssistant, entry: MockConfigEntry) -> None:
@@ -303,3 +303,53 @@ async def test_a_bad_answer_is_a_sky_error(
 
 
 NOW_UTC = datetime(2026, 12, 21, 20, 36, tzinfo=UTC)
+
+
+def tivu_calls(aioclient_mock: AiohttpClientMocker) -> list[str]:
+    return [url.path for method, url, *_ in aioclient_mock.mock_calls if str(url).startswith(TIVU_API)]
+
+
+def with_k2(entry: MockConfigEntry) -> MockConfigEntry:
+    return MockConfigEntry(domain=entry.domain, title=entry.title, unique_id=entry.unique_id, data={},
+                           options={**entry.options, CONF_CHANNELS: [*PICKED, K2]})
+
+
+async def test_a_tivu_channel_comes_from_tivu_s_guide_days(
+    hass: HomeAssistant, entry: MockConfigEntry, sky: AiohttpClientMocker, tivu: AiohttpClientMocker,
+    now: FrozenDateTimeFactory,
+) -> None:
+    entry = with_k2(entry)
+    await setup(hass, entry)
+    assert entry.state is ConfigEntryState.LOADED
+    # Sky is asked only for its own channels.
+    assert sorted(q["channels"] for q in events_query(sky)) == ["10454", "10467", "899"]
+    # Tivù's days run 06:00 to 06:00: the 20th's reaches into the lookback, the 22nd's ends the guide.
+    assert sorted(p for p in tivu_calls(tivu) if "/date/" in p) == [
+        f"/api/epg/channels/67/date/2026-12-{d}" for d in (20, 21, 22)]
+    guide = entry.runtime_data.data
+    assert guide.channels[K2].name == "K2"
+    k2 = guide.programmes[K2]
+    assert k2[0].start <= utc("2026-12-21T06:00:00+01:00") < k2[0].end
+    assert k2[-1].end == utc("2026-12-23T06:00:00+01:00")
+    assert all(p.start < utc("2026-12-23T06:00:00+01:00") for p in k2)
+    assert {p.category for p in k2} <= {"kids", "film"}
+
+
+async def test_without_a_tivu_channel_tivu_is_never_asked(
+    hass: HomeAssistant, entry: MockConfigEntry, sky: AiohttpClientMocker, tivu_down: AiohttpClientMocker,
+    now: FrozenDateTimeFactory,
+) -> None:
+    await setup(hass, entry)
+    assert entry.state is ConfigEntryState.LOADED
+    assert tivu_calls(sky) == []
+
+
+async def test_without_tivu_and_without_a_store_a_picked_tivu_channel_setup_retries(
+    hass: HomeAssistant, entry: MockConfigEntry, aioclient_mock: AiohttpClientMocker, now: FrozenDateTimeFactory,
+) -> None:
+    entry = with_k2(entry)
+    aioclient_mock.get(f"{SKY_API}/channels", json=fixture("channels.json"))
+    aioclient_mock.get(f"{SKY_API}/events", json=fixture("events.json"))
+    aioclient_mock.get(f"{TIVU_API}/channels.json", status=500)
+    await setup(hass, entry)
+    assert entry.state is ConfigEntryState.SETUP_RETRY

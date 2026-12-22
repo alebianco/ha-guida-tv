@@ -8,7 +8,7 @@
           "channels": "Channels"
         },
         "data_description": {
-          "channels": "Each picked channel gets a sensor and a calendar with today's and tomorrow's programmes."
+          "channels": "Each picked channel gets a sensor and a calendar with today's and tomorrow's programmes. Channels marked Tiv\u00f9 come from Tiv\u00f9's guide: pick one only where Sky's has no programmes, such as Boing, Cartoonito and K2."
         }
       }
     },
@@ -34,7 +34,7 @@
           "attributes": "Channel attributes"
         },
         "data_description": {
-          "channels": "Each picked channel gets a sensor and a calendar with today's and tomorrow's programmes.",
+          "channels": "Each picked channel gets a sensor and a calendar with today's and tomorrow's programmes. Channels marked Tiv\u00f9 come from Tiv\u00f9's guide: pick one only where Sky's has no programmes, such as Boing, Cartoonito and K2.",
           "players": "Each gets a sensor for the programme it shows and a Film sensor.",
           "film_minutes": "A film shorter than this does not turn the Film sensor on.",
           "dwell_minutes": "How long a player stays on a channel before the Film sensor turns on.",

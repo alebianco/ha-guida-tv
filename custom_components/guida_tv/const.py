@@ -14,6 +14,8 @@ ROLLOVER = time(6, 5)
 SKY_API = "https://apid.sky.it/gtv/v1"
 SKY_ENV = "DTH"
 LOGO_BASE = "https://guidatv.sky.it"
+TIVU_HOST = "https://services.tivulaguida.it"
+TIVU_API = f"{TIVU_HOST}/api/epg"
 
 UPDATE_INTERVAL = timedelta(hours=6)
 RETRY_FIRST = timedelta(minutes=5)

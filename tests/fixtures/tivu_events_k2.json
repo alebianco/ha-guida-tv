@@ -1,0 +1,2827 @@
+{
+  "2026-12-20": {
+    "events": [
+      {
+        "id": 62553530,
+        "date_start": "20-12-2026 06:00",
+        "date_end": "20-12-2026 06:15",
+        "program": {
+          "id": 62553866,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.7 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553531,
+        "date_start": "20-12-2026 06:15",
+        "date_end": "20-12-2026 06:35",
+        "program": {
+          "id": 62553867,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.8 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553532,
+        "date_start": "20-12-2026 06:35",
+        "date_end": "20-12-2026 07:00",
+        "program": {
+          "id": 62553868,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.9 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553533,
+        "date_start": "20-12-2026 07:00",
+        "date_end": "20-12-2026 07:15",
+        "program": {
+          "id": 62553869,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.10 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553534,
+        "date_start": "20-12-2026 07:15",
+        "date_end": "20-12-2026 07:40",
+        "program": {
+          "id": 62553870,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.11 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553535,
+        "date_start": "20-12-2026 07:40",
+        "date_end": "20-12-2026 08:10",
+        "program": {
+          "id": 62553871,
+          "title": "Il barbiere pasticciere",
+          "description": "1' Stagione Ep.2 - Le divertenti avventure del barbiere più talentuoso del mondo, una fetta di pane, capace di trasformare ogni semplice dolcetto in uno straordinario cupcake, ideando incredibili tagli di capelli!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553536,
+        "date_start": "20-12-2026 08:10",
+        "date_end": "20-12-2026 08:40",
+        "program": {
+          "id": 62553872,
+          "title": "Il barbiere pasticciere",
+          "description": "1' Stagione Ep.5 - Le divertenti avventure del barbiere più talentuoso del mondo, una fetta di pane, capace di trasformare ogni semplice dolcetto in uno straordinario cupcake, ideando incredibili tagli di capelli!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553537,
+        "date_start": "20-12-2026 08:40",
+        "date_end": "20-12-2026 09:05",
+        "program": {
+          "id": 62553873,
+          "title": "Il barbiere pasticciere",
+          "description": "1' Stagione Ep.6 - Le divertenti avventure del barbiere più talentuoso del mondo, una fetta di pane, capace di trasformare ogni semplice dolcetto in uno straordinario cupcake, ideando incredibili tagli di capelli!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553538,
+        "date_start": "20-12-2026 09:05",
+        "date_end": "20-12-2026 09:15",
+        "program": {
+          "id": 62553874,
+          "title": "Il barbiere pasticciere",
+          "description": "5' Stagione Ep.2 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553539,
+        "date_start": "20-12-2026 09:15",
+        "date_end": "20-12-2026 09:35",
+        "program": {
+          "id": 62553875,
+          "title": "Il barbiere pasticciere",
+          "description": "5' Stagione Ep.3 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553540,
+        "date_start": "20-12-2026 09:35",
+        "date_end": "20-12-2026 09:45",
+        "program": {
+          "id": 62553876,
+          "title": "Il barbiere pasticciere",
+          "description": "5' Stagione Ep.4 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553541,
+        "date_start": "20-12-2026 09:45",
+        "date_end": "20-12-2026 10:05",
+        "program": {
+          "id": 62553877,
+          "title": "Il barbiere pasticciere",
+          "description": "5' Stagione Ep.5 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553542,
+        "date_start": "20-12-2026 10:05",
+        "date_end": "20-12-2026 10:20",
+        "program": {
+          "id": 62553878,
+          "title": "Il barbiere pasticciere",
+          "description": "5' Stagione Ep.6 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553543,
+        "date_start": "20-12-2026 10:20",
+        "date_end": "20-12-2026 10:45",
+        "program": {
+          "id": 62553879,
+          "title": "Il barbiere pasticciere",
+          "description": "1' Stagione Ep.11 - Le divertenti avventure del barbiere più talentuoso del mondo, una fetta di pane, capace di trasformare ogni semplice dolcetto in uno straordinario cupcake, ideando incredibili tagli di capelli!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553544,
+        "date_start": "20-12-2026 10:45",
+        "date_end": "20-12-2026 10:55",
+        "program": {
+          "id": 62553880,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.8 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553545,
+        "date_start": "20-12-2026 10:55",
+        "date_end": "20-12-2026 11:10",
+        "program": {
+          "id": 62553881,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.9 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553546,
+        "date_start": "20-12-2026 11:10",
+        "date_end": "20-12-2026 11:25",
+        "program": {
+          "id": 62553882,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.10 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553547,
+        "date_start": "20-12-2026 11:25",
+        "date_end": "20-12-2026 11:40",
+        "program": {
+          "id": 62553883,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.11 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553548,
+        "date_start": "20-12-2026 11:40",
+        "date_end": "20-12-2026 11:50",
+        "program": {
+          "id": 62553884,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.12 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553549,
+        "date_start": "20-12-2026 11:50",
+        "date_end": "20-12-2026 12:05",
+        "program": {
+          "id": 62553885,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.13 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553550,
+        "date_start": "20-12-2026 12:05",
+        "date_end": "20-12-2026 12:30",
+        "program": {
+          "id": 62553886,
+          "title": "Il barbiere pasticciere",
+          "description": "1' Stagione Ep.12 - Le divertenti avventure del barbiere più talentuoso del mondo, una fetta di pane, capace di trasformare ogni semplice dolcetto in uno straordinario cupcake, ideando incredibili tagli di capelli!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553551,
+        "date_start": "20-12-2026 12:30",
+        "date_end": "20-12-2026 13:00",
+        "program": {
+          "id": 62553887,
+          "title": "Il barbiere pasticciere",
+          "description": "2' Stagione Ep.1 - Le divertenti avventure del barbiere più talentuoso del mondo, una fetta di pane, capace di trasformare ogni semplice dolcetto in uno straordinario cupcake, ideando incredibili tagli di capelli!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553552,
+        "date_start": "20-12-2026 13:00",
+        "date_end": "20-12-2026 13:10",
+        "program": {
+          "id": 62553888,
+          "title": "Il barbiere pasticciere",
+          "description": "5' Stagione Ep.7 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553553,
+        "date_start": "20-12-2026 13:10",
+        "date_end": "20-12-2026 13:25",
+        "program": {
+          "id": 62553889,
+          "title": "Mr. Bean",
+          "description": "3' Stagione Ep.8 - Il rifugio degli asinelli - Mr. Bean è in competizione con Declan per la raccolta fondi per il rifugio degli asinelli.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553554,
+        "date_start": "20-12-2026 13:25",
+        "date_end": "20-12-2026 13:40",
+        "program": {
+          "id": 62553890,
+          "title": "Mr. Bean",
+          "description": "3' Stagione Ep.9 - Bean violinista - Mr. Bean fa credere a Irma di saper suonare il violino, grazie all'aiuto di Eduardo il violinista.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553555,
+        "date_start": "20-12-2026 13:40",
+        "date_end": "20-12-2026 14:05",
+        "program": {
+          "id": 62553891,
+          "title": "Il barbiere pasticciere",
+          "description": "2' Stagione Ep.3 - Le divertenti avventure del barbiere più talentuoso del mondo, una fetta di pane, capace di trasformare ogni semplice dolcetto in uno straordinario cupcake, ideando incredibili tagli di capelli!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553556,
+        "date_start": "20-12-2026 14:05",
+        "date_end": "20-12-2026 14:15",
+        "program": {
+          "id": 62553892,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.14 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553557,
+        "date_start": "20-12-2026 14:15",
+        "date_end": "20-12-2026 14:30",
+        "program": {
+          "id": 62553893,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.15 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553558,
+        "date_start": "20-12-2026 14:30",
+        "date_end": "20-12-2026 14:40",
+        "program": {
+          "id": 62553894,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.16 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553559,
+        "date_start": "20-12-2026 14:40",
+        "date_end": "20-12-2026 14:55",
+        "program": {
+          "id": 62553895,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.17 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553560,
+        "date_start": "20-12-2026 14:55",
+        "date_end": "20-12-2026 15:05",
+        "program": {
+          "id": 62553896,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.18 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553561,
+        "date_start": "20-12-2026 15:05",
+        "date_end": "20-12-2026 15:20",
+        "program": {
+          "id": 62553897,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.19 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553562,
+        "date_start": "20-12-2026 15:20",
+        "date_end": "20-12-2026 15:30",
+        "program": {
+          "id": 62553898,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.20 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553563,
+        "date_start": "20-12-2026 15:30",
+        "date_end": "20-12-2026 15:45",
+        "program": {
+          "id": 62553899,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.21 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553564,
+        "date_start": "20-12-2026 15:45",
+        "date_end": "20-12-2026 15:55",
+        "program": {
+          "id": 62553900,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.22 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553565,
+        "date_start": "20-12-2026 15:55",
+        "date_end": "20-12-2026 16:10",
+        "program": {
+          "id": 62553901,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.23 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553566,
+        "date_start": "20-12-2026 16:10",
+        "date_end": "20-12-2026 16:45",
+        "program": {
+          "id": 62553902,
+          "title": "Il barbiere pasticciere",
+          "description": "2' Stagione Ep.11 - Le divertenti avventure del barbiere più talentuoso del mondo, una fetta di pane, capace di trasformare ogni semplice dolcetto in uno straordinario cupcake, ideando incredibili tagli di capelli!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553567,
+        "date_start": "20-12-2026 16:45",
+        "date_end": "20-12-2026 17:10",
+        "program": {
+          "id": 62553903,
+          "title": "Il barbiere pasticciere",
+          "description": "2' Stagione Ep.4 - Le divertenti avventure del barbiere più talentuoso del mondo, una fetta di pane, capace di trasformare ogni semplice dolcetto in uno straordinario cupcake, ideando incredibili tagli di capelli!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553568,
+        "date_start": "20-12-2026 17:10",
+        "date_end": "20-12-2026 17:35",
+        "program": {
+          "id": 62553904,
+          "title": "Be Cool, Scooby-Doo!",
+          "description": "1' Stagione Ep.1 - L'università di Kingston - La scuola è finita e la gang si mette in viaggio con la Mystery Machine. Ma oltre ai problemi personali, i ragazzi saranno alle prese con intricati misteri.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553569,
+        "date_start": "20-12-2026 17:35",
+        "date_end": "20-12-2026 17:45",
+        "program": {
+          "id": 62553905,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.24 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553570,
+        "date_start": "20-12-2026 17:45",
+        "date_end": "20-12-2026 17:55",
+        "program": {
+          "id": 62553906,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.25 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553571,
+        "date_start": "20-12-2026 17:55",
+        "date_end": "20-12-2026 18:10",
+        "program": {
+          "id": 62553907,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.26 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553572,
+        "date_start": "20-12-2026 18:10",
+        "date_end": "20-12-2026 18:20",
+        "program": {
+          "id": 62553908,
+          "title": "Mr. Bean",
+          "description": "3' Stagione Ep.10 - Vacanze al lago - Mr. Bean trasforma il casotto di Mrs. Wicket in una roulotte e parte per il lago.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553573,
+        "date_start": "20-12-2026 18:20",
+        "date_end": "20-12-2026 18:35",
+        "program": {
+          "id": 62553909,
+          "title": "Mr. Bean",
+          "description": "3' Stagione Ep.11 - La casa infestata - Mr. Bean lancia per sbaglio il pallone di due bambini in una casa abbandonata e deve riprenderlo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553574,
+        "date_start": "20-12-2026 18:35",
+        "date_end": "20-12-2026 18:50",
+        "program": {
+          "id": 62553910,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.27 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553575,
+        "date_start": "20-12-2026 18:50",
+        "date_end": "20-12-2026 19:05",
+        "program": {
+          "id": 62553911,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.28 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553576,
+        "date_start": "20-12-2026 19:05",
+        "date_end": "20-12-2026 19:15",
+        "program": {
+          "id": 62553912,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.29 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553577,
+        "date_start": "20-12-2026 19:15",
+        "date_end": "20-12-2026 19:25",
+        "program": {
+          "id": 62553913,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.30 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553578,
+        "date_start": "20-12-2026 19:25",
+        "date_end": "20-12-2026 19:35",
+        "program": {
+          "id": 62553914,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.31 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553579,
+        "date_start": "20-12-2026 19:35",
+        "date_end": "20-12-2026 19:50",
+        "program": {
+          "id": 62553915,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.32 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553580,
+        "date_start": "20-12-2026 19:50",
+        "date_end": "20-12-2026 20:20",
+        "program": {
+          "id": 62553916,
+          "title": "Il barbiere pasticciere",
+          "description": "2' Stagione Ep.5 - Le divertenti avventure del barbiere più talentuoso del mondo, una fetta di pane, capace di trasformare ogni semplice dolcetto in uno straordinario cupcake, ideando incredibili tagli di capelli!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553581,
+        "date_start": "20-12-2026 20:20",
+        "date_end": "20-12-2026 20:45",
+        "program": {
+          "id": 62553917,
+          "title": "Il barbiere pasticciere",
+          "description": "2' Stagione Ep.6 - Le divertenti avventure del barbiere più talentuoso del mondo, una fetta di pane, capace di trasformare ogni semplice dolcetto in uno straordinario cupcake, ideando incredibili tagli di capelli!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553582,
+        "date_start": "20-12-2026 20:45",
+        "date_end": "20-12-2026 21:05",
+        "program": {
+          "id": 62553918,
+          "title": "Il barbiere pasticciere",
+          "description": "2' Stagione Ep.7 - Le divertenti avventure del barbiere più talentuoso del mondo, una fetta di pane, capace di trasformare ogni semplice dolcetto in uno straordinario cupcake, ideando incredibili tagli di capelli!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553583,
+        "date_start": "20-12-2026 21:05",
+        "date_end": "20-12-2026 21:30",
+        "program": {
+          "id": 62553919,
+          "title": "Be Cool, Scooby-Doo!",
+          "description": "1' Stagione Ep.6 - Tutte le zampe sul ponte - Scooby e i suoi amici si vogliono riposare e vanno in vacanza su una nave. Ma non avevano calcolato che esistono anche i mostri marini. Addio vacanza!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553584,
+        "date_start": "20-12-2026 21:30",
+        "date_end": "20-12-2026 22:00",
+        "program": {
+          "id": 62553920,
+          "title": "Be Cool, Scooby-Doo!",
+          "description": "1' Stagione Ep.7 - Mistero Rock'n'Roll - La Mystery Inc. è alle prese con un mistero a ritmo di rock'n'roll. Il fantasma di una cantante infesta un teatro che rischia di essere chiuso per sempre.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553585,
+        "date_start": "20-12-2026 22:00",
+        "date_end": "20-12-2026 22:20",
+        "program": {
+          "id": 62553921,
+          "title": "Japanizi: Going, Going, Gong!",
+          "description": "1' Stagione Ep.12 - Un game show comico in stile giapponese per tutta la famiglia.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553586,
+        "date_start": "20-12-2026 22:20",
+        "date_end": "20-12-2026 22:45",
+        "program": {
+          "id": 62553922,
+          "title": "Japanizi: Going, Going, Gong!",
+          "description": "1' Stagione Ep.13 - Un game show comico in stile giapponese per tutta la famiglia.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553587,
+        "date_start": "20-12-2026 22:45",
+        "date_end": "20-12-2026 22:55",
+        "program": {
+          "id": 62553923,
+          "title": "Maca&Roni",
+          "description": "1' Stagione Ep.26 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553588,
+        "date_start": "20-12-2026 22:55",
+        "date_end": "20-12-2026 23:10",
+        "program": {
+          "id": 62553924,
+          "title": "Maca&Roni",
+          "description": "1' Stagione Ep.27 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553589,
+        "date_start": "20-12-2026 23:10",
+        "date_end": "20-12-2026 23:15",
+        "program": {
+          "id": 62553925,
+          "title": "Maca&Roni",
+          "description": "2' Stagione Ep.1 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553590,
+        "date_start": "20-12-2026 23:15",
+        "date_end": "20-12-2026 23:35",
+        "program": {
+          "id": 62553926,
+          "title": "Maca&Roni",
+          "description": "2' Stagione Ep.2 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553591,
+        "date_start": "20-12-2026 23:35",
+        "date_end": "20-12-2026 23:40",
+        "program": {
+          "id": 62553927,
+          "title": "Maca&Roni",
+          "description": "2' Stagione Ep.3 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553592,
+        "date_start": "20-12-2026 23:40",
+        "date_end": "20-12-2026 23:50",
+        "program": {
+          "id": 62553928,
+          "title": "Maca&Roni",
+          "description": "2' Stagione Ep.4 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553593,
+        "date_start": "20-12-2026 23:50",
+        "date_end": "20-12-2026 23:55",
+        "program": {
+          "id": 62553929,
+          "title": "Maca&Roni",
+          "description": "2' Stagione Ep.5 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553594,
+        "date_start": "20-12-2026 23:55",
+        "date_end": "21-12-2026 00:20",
+        "program": {
+          "id": 62553930,
+          "title": "Zig & Sharko",
+          "description": "1' Stagione Ep.1 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553595,
+        "date_start": "21-12-2026 00:20",
+        "date_end": "21-12-2026 00:40",
+        "program": {
+          "id": 62553931,
+          "title": "Zig & Sharko",
+          "description": "1' Stagione Ep.2 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553596,
+        "date_start": "21-12-2026 00:40",
+        "date_end": "21-12-2026 01:00",
+        "program": {
+          "id": 62553932,
+          "title": "Zig & Sharko",
+          "description": "1' Stagione Ep.3 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553597,
+        "date_start": "21-12-2026 01:00",
+        "date_end": "21-12-2026 01:20",
+        "program": {
+          "id": 62553933,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.3 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553598,
+        "date_start": "21-12-2026 01:20",
+        "date_end": "21-12-2026 01:40",
+        "program": {
+          "id": 62553934,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.4 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553599,
+        "date_start": "21-12-2026 01:40",
+        "date_end": "21-12-2026 02:00",
+        "program": {
+          "id": 62553935,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.9 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553600,
+        "date_start": "21-12-2026 02:00",
+        "date_end": "21-12-2026 02:25",
+        "program": {
+          "id": 62553936,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.10 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553601,
+        "date_start": "21-12-2026 02:25",
+        "date_end": "21-12-2026 02:45",
+        "program": {
+          "id": 62553937,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.11 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553602,
+        "date_start": "21-12-2026 02:45",
+        "date_end": "21-12-2026 03:10",
+        "program": {
+          "id": 62553938,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.12 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553603,
+        "date_start": "21-12-2026 03:10",
+        "date_end": "21-12-2026 03:30",
+        "program": {
+          "id": 62553939,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.5 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553604,
+        "date_start": "21-12-2026 03:30",
+        "date_end": "21-12-2026 03:50",
+        "program": {
+          "id": 62553940,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.6 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553605,
+        "date_start": "21-12-2026 03:50",
+        "date_end": "21-12-2026 04:10",
+        "program": {
+          "id": 62553941,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.13 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553606,
+        "date_start": "21-12-2026 04:10",
+        "date_end": "21-12-2026 04:30",
+        "program": {
+          "id": 62553942,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.14 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553607,
+        "date_start": "21-12-2026 04:30",
+        "date_end": "21-12-2026 04:55",
+        "program": {
+          "id": 62553943,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.15 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553608,
+        "date_start": "21-12-2026 04:55",
+        "date_end": "21-12-2026 05:15",
+        "program": {
+          "id": 62553944,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.16 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553609,
+        "date_start": "21-12-2026 05:15",
+        "date_end": "21-12-2026 05:35",
+        "program": {
+          "id": 62553945,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.7 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553610,
+        "date_start": "21-12-2026 05:35",
+        "date_end": "21-12-2026 06:00",
+        "program": {
+          "id": 62553946,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.8 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      }
+    ]
+  },
+  "2026-12-21": {
+    "events": [
+      {
+        "id": 62553611,
+        "date_start": "21-12-2026 06:00",
+        "date_end": "21-12-2026 06:15",
+        "program": {
+          "id": 62553947,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.10 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553612,
+        "date_start": "21-12-2026 06:15",
+        "date_end": "21-12-2026 06:35",
+        "program": {
+          "id": 62553948,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.11 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553613,
+        "date_start": "21-12-2026 06:35",
+        "date_end": "21-12-2026 07:00",
+        "program": {
+          "id": 62553949,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.12 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553614,
+        "date_start": "21-12-2026 07:00",
+        "date_end": "21-12-2026 07:25",
+        "program": {
+          "id": 62553950,
+          "title": "Il barbiere pasticciere",
+          "description": "2' Stagione Ep.8 - Le divertenti avventure del barbiere più talentuoso del mondo, una fetta di pane, capace di trasformare ogni semplice dolcetto in uno straordinario cupcake, ideando incredibili tagli di capelli!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553615,
+        "date_start": "21-12-2026 07:25",
+        "date_end": "21-12-2026 07:50",
+        "program": {
+          "id": 62553951,
+          "title": "Il barbiere pasticciere",
+          "description": "2' Stagione Ep.9 - Le divertenti avventure del barbiere più talentuoso del mondo, una fetta di pane, capace di trasformare ogni semplice dolcetto in uno straordinario cupcake, ideando incredibili tagli di capelli!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553616,
+        "date_start": "21-12-2026 07:50",
+        "date_end": "21-12-2026 08:00",
+        "program": {
+          "id": 62553952,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.33 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553617,
+        "date_start": "21-12-2026 08:00",
+        "date_end": "21-12-2026 08:15",
+        "program": {
+          "id": 62553953,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.34 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553618,
+        "date_start": "21-12-2026 08:15",
+        "date_end": "21-12-2026 08:30",
+        "program": {
+          "id": 62553954,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.35 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553619,
+        "date_start": "21-12-2026 08:30",
+        "date_end": "21-12-2026 08:45",
+        "program": {
+          "id": 62553955,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.36 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553620,
+        "date_start": "21-12-2026 08:45",
+        "date_end": "21-12-2026 08:55",
+        "program": {
+          "id": 62553956,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.37 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553621,
+        "date_start": "21-12-2026 08:55",
+        "date_end": "21-12-2026 09:05",
+        "program": {
+          "id": 62553957,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.38 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553622,
+        "date_start": "21-12-2026 09:05",
+        "date_end": "21-12-2026 09:20",
+        "program": {
+          "id": 62553958,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.39 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553623,
+        "date_start": "21-12-2026 09:20",
+        "date_end": "21-12-2026 09:50",
+        "program": {
+          "id": 62553959,
+          "title": "Il barbiere pasticciere",
+          "description": "2' Stagione Ep.10 - Le divertenti avventure del barbiere più talentuoso del mondo, una fetta di pane, capace di trasformare ogni semplice dolcetto in uno straordinario cupcake, ideando incredibili tagli di capelli!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553624,
+        "date_start": "21-12-2026 09:50",
+        "date_end": "21-12-2026 10:45",
+        "program": {
+          "id": 62553960,
+          "title": "Il barbiere pasticciere",
+          "description": "2' Stagione Ep.13 - Le divertenti avventure del barbiere più talentuoso del mondo, una fetta di pane, capace di trasformare ogni semplice dolcetto in uno straordinario cupcake, ideando incredibili tagli di capelli!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553625,
+        "date_start": "21-12-2026 10:45",
+        "date_end": "21-12-2026 10:55",
+        "program": {
+          "id": 62553961,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "2' Stagione Ep.7 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553626,
+        "date_start": "21-12-2026 10:55",
+        "date_end": "21-12-2026 11:10",
+        "program": {
+          "id": 62553962,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.40 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553627,
+        "date_start": "21-12-2026 11:10",
+        "date_end": "21-12-2026 11:20",
+        "program": {
+          "id": 62553963,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.41 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553628,
+        "date_start": "21-12-2026 11:20",
+        "date_end": "21-12-2026 11:35",
+        "program": {
+          "id": 62553964,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.42 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553629,
+        "date_start": "21-12-2026 11:35",
+        "date_end": "21-12-2026 11:45",
+        "program": {
+          "id": 62553965,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.43 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553630,
+        "date_start": "21-12-2026 11:45",
+        "date_end": "21-12-2026 12:00",
+        "program": {
+          "id": 62553966,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.44 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553631,
+        "date_start": "21-12-2026 12:00",
+        "date_end": "21-12-2026 12:15",
+        "program": {
+          "id": 62553967,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.45 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553632,
+        "date_start": "21-12-2026 12:15",
+        "date_end": "21-12-2026 12:30",
+        "program": {
+          "id": 62553968,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "2' Stagione Ep.8 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553633,
+        "date_start": "21-12-2026 12:30",
+        "date_end": "21-12-2026 12:40",
+        "program": {
+          "id": 62553969,
+          "title": "Il barbiere pasticciere",
+          "description": "5' Stagione Ep.1 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553634,
+        "date_start": "21-12-2026 12:40",
+        "date_end": "21-12-2026 13:10",
+        "program": {
+          "id": 62553970,
+          "title": "Il barbiere pasticciere",
+          "description": "3' Stagione Ep.2 - Una fetta di pane è il barbiere più talentuoso del mondo. Apparentemente cinico ed egoista, in realtà ha un grande cuore.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553635,
+        "date_start": "21-12-2026 13:10",
+        "date_end": "21-12-2026 13:20",
+        "program": {
+          "id": 62553971,
+          "title": "Il barbiere pasticciere",
+          "description": "5' Stagione Ep.8 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553636,
+        "date_start": "21-12-2026 13:20",
+        "date_end": "21-12-2026 13:30",
+        "program": {
+          "id": 62553972,
+          "title": "Mr. Bean",
+          "description": "3' Stagione Ep.12 - Acqua di Bean - Mr. Bean rompe il profumo di Mrs. Wicket e decide di farne uno lui. All'inizio si rivela un successone.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553637,
+        "date_start": "21-12-2026 13:30",
+        "date_end": "21-12-2026 13:45",
+        "program": {
+          "id": 62553973,
+          "title": "Mr. Bean",
+          "description": "3' Stagione Ep.13 - Senza benzina - Mr. Bean va al mare, ma rimane senza benzina.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553638,
+        "date_start": "21-12-2026 13:45",
+        "date_end": "21-12-2026 14:15",
+        "program": {
+          "id": 62553974,
+          "title": "Il barbiere pasticciere",
+          "description": "3' Stagione Ep.4 - Una fetta di pane è il barbiere più talentuoso del mondo. Apparentemente cinico ed egoista, in realtà ha un grande cuore.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553639,
+        "date_start": "21-12-2026 14:15",
+        "date_end": "21-12-2026 14:40",
+        "program": {
+          "id": 62553975,
+          "title": "Il barbiere pasticciere",
+          "description": "3' Stagione Ep.5 - Una fetta di pane è il barbiere più talentuoso del mondo. Apparentemente cinico ed egoista, in realtà ha un grande cuore.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553640,
+        "date_start": "21-12-2026 14:40",
+        "date_end": "21-12-2026 14:55",
+        "program": {
+          "id": 62553976,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.48 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553641,
+        "date_start": "21-12-2026 14:55",
+        "date_end": "21-12-2026 15:10",
+        "program": {
+          "id": 62553977,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.49 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553642,
+        "date_start": "21-12-2026 15:10",
+        "date_end": "21-12-2026 15:20",
+        "program": {
+          "id": 62553978,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.50 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553643,
+        "date_start": "21-12-2026 15:20",
+        "date_end": "21-12-2026 15:35",
+        "program": {
+          "id": 62553979,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.51 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553644,
+        "date_start": "21-12-2026 15:35",
+        "date_end": "21-12-2026 15:45",
+        "program": {
+          "id": 62553980,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "5' Stagione Ep.52 - Proseguono le avventure dei tre fratelli scoiattoli dotati di una voce incredibile e di uno straordinario talento musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553645,
+        "date_start": "21-12-2026 15:45",
+        "date_end": "21-12-2026 15:55",
+        "program": {
+          "id": 62553981,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.1 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553646,
+        "date_start": "21-12-2026 15:55",
+        "date_end": "21-12-2026 16:10",
+        "program": {
+          "id": 62553982,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.2 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553647,
+        "date_start": "21-12-2026 16:10",
+        "date_end": "21-12-2026 16:40",
+        "program": {
+          "id": 62553983,
+          "title": "Il barbiere pasticciere",
+          "description": "3' Stagione Ep.6 - Una fetta di pane è il barbiere più talentuoso del mondo. Apparentemente cinico ed egoista, in realtà ha un grande cuore.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553648,
+        "date_start": "21-12-2026 16:40",
+        "date_end": "21-12-2026 17:00",
+        "program": {
+          "id": 62553984,
+          "title": "Il barbiere pasticciere",
+          "description": "3' Stagione Ep.7 - Una fetta di pane è il barbiere più talentuoso del mondo. Apparentemente cinico ed egoista, in realtà ha un grande cuore.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553649,
+        "date_start": "21-12-2026 17:00",
+        "date_end": "21-12-2026 17:25",
+        "program": {
+          "id": 62553985,
+          "title": "Be Cool, Scooby-Doo!",
+          "description": "1' Stagione Ep.2 - Il Conte senza Testa - I genitori di Daphne organizzano una 'Cena con Mostro'. Il gioco si rivela più interessante del previsto per la gang: come si smaschera un 'Conte senza Testa'?",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553650,
+        "date_start": "21-12-2026 17:25",
+        "date_end": "21-12-2026 17:40",
+        "program": {
+          "id": 62553986,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.3 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553651,
+        "date_start": "21-12-2026 17:40",
+        "date_end": "21-12-2026 18:30",
+        "program": {
+          "id": 62553987,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.4 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553652,
+        "date_start": "21-12-2026 18:30",
+        "date_end": "21-12-2026 18:40",
+        "program": {
+          "id": 62553988,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.8 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553653,
+        "date_start": "21-12-2026 18:40",
+        "date_end": "21-12-2026 18:55",
+        "program": {
+          "id": 62553989,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.7 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553654,
+        "date_start": "21-12-2026 18:55",
+        "date_end": "21-12-2026 19:25",
+        "program": {
+          "id": 62553990,
+          "title": "Il barbiere pasticciere",
+          "description": "3' Stagione Ep.8 - Una fetta di pane è il barbiere più talentuoso del mondo. Apparentemente cinico ed egoista, in realtà ha un grande cuore.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553655,
+        "date_start": "21-12-2026 19:25",
+        "date_end": "21-12-2026 19:55",
+        "program": {
+          "id": 62553991,
+          "title": "Il barbiere pasticciere",
+          "description": "3' Stagione Ep.9 - Una fetta di pane è il barbiere più talentuoso del mondo. Apparentemente cinico ed egoista, in realtà ha un grande cuore.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553656,
+        "date_start": "21-12-2026 19:55",
+        "date_end": "21-12-2026 20:20",
+        "program": {
+          "id": 62553992,
+          "title": "Il barbiere pasticciere",
+          "description": "3' Stagione Ep.10 - Una fetta di pane è il barbiere più talentuoso del mondo. Apparentemente cinico ed egoista, in realtà ha un grande cuore.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553657,
+        "date_start": "21-12-2026 20:20",
+        "date_end": "21-12-2026 20:35",
+        "program": {
+          "id": 62553993,
+          "title": "Il barbiere pasticciere",
+          "description": "5' Stagione Ep.2 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553658,
+        "date_start": "21-12-2026 20:35",
+        "date_end": "21-12-2026 20:50",
+        "program": {
+          "id": 62553994,
+          "title": "Il barbiere pasticciere",
+          "description": "5' Stagione Ep.3 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553659,
+        "date_start": "21-12-2026 20:50",
+        "date_end": "21-12-2026 21:00",
+        "program": {
+          "id": 62553995,
+          "title": "Il barbiere pasticciere",
+          "description": "5' Stagione Ep.4 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553660,
+        "date_start": "21-12-2026 21:00",
+        "date_end": "21-12-2026 21:30",
+        "program": {
+          "id": 62553996,
+          "title": "Il barbiere pasticciere",
+          "description": "3' Stagione Ep.14 - Una fetta di pane è il barbiere più talentuoso del mondo. Apparentemente cinico ed egoista, in realtà ha un grande cuore.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553661,
+        "date_start": "21-12-2026 21:30",
+        "date_end": "21-12-2026 22:00",
+        "program": {
+          "id": 62553997,
+          "title": "Il barbiere pasticciere",
+          "description": "3' Stagione Ep.15 - Una fetta di pane è il barbiere più talentuoso del mondo. Apparentemente cinico ed egoista, in realtà ha un grande cuore.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553662,
+        "date_start": "21-12-2026 22:00",
+        "date_end": "21-12-2026 22:20",
+        "program": {
+          "id": 62553998,
+          "title": "Japanizi: Going, Going, Gong!",
+          "description": "1' Stagione Ep.14 - Un game show comico in stile giapponese per tutta la famiglia.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553663,
+        "date_start": "21-12-2026 22:20",
+        "date_end": "21-12-2026 22:45",
+        "program": {
+          "id": 62553999,
+          "title": "Japanizi: Going, Going, Gong!",
+          "description": "1' Stagione Ep.15 - Un game show comico in stile giapponese per tutta la famiglia.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553664,
+        "date_start": "21-12-2026 22:45",
+        "date_end": "21-12-2026 22:55",
+        "program": {
+          "id": 62554000,
+          "title": "Maca&Roni",
+          "description": "2' Stagione Ep.9 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553665,
+        "date_start": "21-12-2026 22:55",
+        "date_end": "21-12-2026 23:10",
+        "program": {
+          "id": 62554001,
+          "title": "Maca&Roni",
+          "description": "2' Stagione Ep.10 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553666,
+        "date_start": "21-12-2026 23:10",
+        "date_end": "21-12-2026 23:15",
+        "program": {
+          "id": 62554002,
+          "title": "Maca&Roni",
+          "description": "2' Stagione Ep.11 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553667,
+        "date_start": "21-12-2026 23:15",
+        "date_end": "21-12-2026 23:35",
+        "program": {
+          "id": 62554003,
+          "title": "Maca&Roni",
+          "description": "2' Stagione Ep.12 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553668,
+        "date_start": "21-12-2026 23:35",
+        "date_end": "21-12-2026 23:40",
+        "program": {
+          "id": 62554004,
+          "title": "Maca&Roni",
+          "description": "2' Stagione Ep.13 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553669,
+        "date_start": "21-12-2026 23:40",
+        "date_end": "21-12-2026 23:50",
+        "program": {
+          "id": 62554005,
+          "title": "Maca&Roni",
+          "description": "2' Stagione Ep.14 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553670,
+        "date_start": "21-12-2026 23:50",
+        "date_end": "21-12-2026 23:55",
+        "program": {
+          "id": 62554006,
+          "title": "Maca&Roni",
+          "description": "2' Stagione Ep.15 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553671,
+        "date_start": "21-12-2026 23:55",
+        "date_end": "22-12-2026 00:20",
+        "program": {
+          "id": 62554007,
+          "title": "Zig & Sharko",
+          "description": "1' Stagione Ep.4 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553672,
+        "date_start": "22-12-2026 00:20",
+        "date_end": "22-12-2026 00:40",
+        "program": {
+          "id": 62554008,
+          "title": "Zig & Sharko",
+          "description": "1' Stagione Ep.5 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553673,
+        "date_start": "22-12-2026 00:40",
+        "date_end": "22-12-2026 01:00",
+        "program": {
+          "id": 62554009,
+          "title": "Zig & Sharko",
+          "description": "1' Stagione Ep.6 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553674,
+        "date_start": "22-12-2026 01:00",
+        "date_end": "22-12-2026 01:20",
+        "program": {
+          "id": 62554010,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.5 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553675,
+        "date_start": "22-12-2026 01:20",
+        "date_end": "22-12-2026 01:40",
+        "program": {
+          "id": 62554011,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.6 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553676,
+        "date_start": "22-12-2026 01:40",
+        "date_end": "22-12-2026 02:00",
+        "program": {
+          "id": 62554012,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.13 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553677,
+        "date_start": "22-12-2026 02:00",
+        "date_end": "22-12-2026 02:25",
+        "program": {
+          "id": 62554013,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.14 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553678,
+        "date_start": "22-12-2026 02:25",
+        "date_end": "22-12-2026 02:45",
+        "program": {
+          "id": 62554014,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.15 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553679,
+        "date_start": "22-12-2026 02:45",
+        "date_end": "22-12-2026 03:10",
+        "program": {
+          "id": 62554015,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.16 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553680,
+        "date_start": "22-12-2026 03:10",
+        "date_end": "22-12-2026 03:30",
+        "program": {
+          "id": 62554016,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.7 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553681,
+        "date_start": "22-12-2026 03:30",
+        "date_end": "22-12-2026 03:50",
+        "program": {
+          "id": 62554017,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.8 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553682,
+        "date_start": "22-12-2026 03:50",
+        "date_end": "22-12-2026 04:10",
+        "program": {
+          "id": 62554018,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.17 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553683,
+        "date_start": "22-12-2026 04:10",
+        "date_end": "22-12-2026 04:30",
+        "program": {
+          "id": 62554019,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.18 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553684,
+        "date_start": "22-12-2026 04:30",
+        "date_end": "22-12-2026 04:55",
+        "program": {
+          "id": 62554020,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.19 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553685,
+        "date_start": "22-12-2026 04:55",
+        "date_end": "22-12-2026 05:15",
+        "program": {
+          "id": 62554021,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.20 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553686,
+        "date_start": "22-12-2026 05:15",
+        "date_end": "22-12-2026 05:35",
+        "program": {
+          "id": 62554022,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.9 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62553687,
+        "date_start": "22-12-2026 05:35",
+        "date_end": "22-12-2026 06:00",
+        "program": {
+          "id": 62554023,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.10 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      }
+    ]
+  },
+  "2026-12-22": {
+    "events": [
+      {
+        "id": 62593924,
+        "date_start": "22-12-2026 06:00",
+        "date_end": "22-12-2026 06:15",
+        "program": {
+          "id": 62594260,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.13 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593925,
+        "date_start": "22-12-2026 06:15",
+        "date_end": "22-12-2026 06:35",
+        "program": {
+          "id": 62594261,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.1 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593926,
+        "date_start": "22-12-2026 06:35",
+        "date_end": "22-12-2026 07:00",
+        "program": {
+          "id": 62594262,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.2 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593927,
+        "date_start": "22-12-2026 07:00",
+        "date_end": "22-12-2026 07:25",
+        "program": {
+          "id": 62594263,
+          "title": "Il barbiere pasticciere",
+          "description": "4' Stagione Ep.1 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593928,
+        "date_start": "22-12-2026 07:25",
+        "date_end": "22-12-2026 07:50",
+        "program": {
+          "id": 62594264,
+          "title": "Il barbiere pasticciere",
+          "description": "4' Stagione Ep.2 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593929,
+        "date_start": "22-12-2026 07:50",
+        "date_end": "22-12-2026 08:00",
+        "program": {
+          "id": 62594265,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.10 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593930,
+        "date_start": "22-12-2026 08:00",
+        "date_end": "22-12-2026 08:15",
+        "program": {
+          "id": 62594266,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.11 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593931,
+        "date_start": "22-12-2026 08:15",
+        "date_end": "22-12-2026 08:30",
+        "program": {
+          "id": 62594267,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.12 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593932,
+        "date_start": "22-12-2026 08:30",
+        "date_end": "22-12-2026 08:45",
+        "program": {
+          "id": 62594268,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.13 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593933,
+        "date_start": "22-12-2026 08:45",
+        "date_end": "22-12-2026 08:55",
+        "program": {
+          "id": 62594269,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.14 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593934,
+        "date_start": "22-12-2026 08:55",
+        "date_end": "22-12-2026 09:05",
+        "program": {
+          "id": 62594270,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.15 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593935,
+        "date_start": "22-12-2026 09:05",
+        "date_end": "22-12-2026 09:20",
+        "program": {
+          "id": 62594271,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.16 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593936,
+        "date_start": "22-12-2026 09:20",
+        "date_end": "22-12-2026 09:50",
+        "program": {
+          "id": 62594272,
+          "title": "Il barbiere pasticciere",
+          "description": "4' Stagione Ep.3 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593937,
+        "date_start": "22-12-2026 09:50",
+        "date_end": "22-12-2026 10:40",
+        "program": {
+          "id": 62594273,
+          "title": "Il barbiere pasticciere",
+          "description": "4' Stagione Ep.4 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593938,
+        "date_start": "22-12-2026 10:40",
+        "date_end": "22-12-2026 10:55",
+        "program": {
+          "id": 62594274,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "4' Stagione Ep.1 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593939,
+        "date_start": "22-12-2026 10:55",
+        "date_end": "22-12-2026 11:10",
+        "program": {
+          "id": 62594275,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.17 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593940,
+        "date_start": "22-12-2026 11:10",
+        "date_end": "22-12-2026 11:20",
+        "program": {
+          "id": 62594276,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.18 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593941,
+        "date_start": "22-12-2026 11:20",
+        "date_end": "22-12-2026 11:35",
+        "program": {
+          "id": 62594277,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.19 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593942,
+        "date_start": "22-12-2026 11:35",
+        "date_end": "22-12-2026 11:45",
+        "program": {
+          "id": 62594278,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.20 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593943,
+        "date_start": "22-12-2026 11:45",
+        "date_end": "22-12-2026 12:00",
+        "program": {
+          "id": 62594279,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.21 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593944,
+        "date_start": "22-12-2026 12:00",
+        "date_end": "22-12-2026 12:10",
+        "program": {
+          "id": 62594280,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.22 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593945,
+        "date_start": "22-12-2026 12:10",
+        "date_end": "22-12-2026 12:25",
+        "program": {
+          "id": 62594281,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "4' Stagione Ep.2 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593946,
+        "date_start": "22-12-2026 12:25",
+        "date_end": "22-12-2026 12:40",
+        "program": {
+          "id": 62594282,
+          "title": "Il barbiere pasticciere",
+          "description": "5' Stagione Ep.5 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593947,
+        "date_start": "22-12-2026 12:40",
+        "date_end": "22-12-2026 13:05",
+        "program": {
+          "id": 62594283,
+          "title": "Il barbiere pasticciere",
+          "description": "4' Stagione Ep.6 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593948,
+        "date_start": "22-12-2026 13:05",
+        "date_end": "22-12-2026 13:15",
+        "program": {
+          "id": 62594284,
+          "title": "Il barbiere pasticciere",
+          "description": "5' Stagione Ep.6 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593949,
+        "date_start": "22-12-2026 13:15",
+        "date_end": "22-12-2026 13:30",
+        "program": {
+          "id": 62594285,
+          "title": "Mr. Bean",
+          "description": "3' Stagione Ep.14 - Solo ventiquattro ore - Mr. Bean scopre che Teddy ha le pulci e deve restare dalla sua proprietaria di casa per ventiquattro ore.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593950,
+        "date_start": "22-12-2026 13:30",
+        "date_end": "22-12-2026 13:45",
+        "program": {
+          "id": 62594286,
+          "title": "Mr. Bean",
+          "description": "3' Stagione Ep.15 - Il caffè di Bean - Mr. Bean vede quanto va bene una caffetteria in zona, così decide di entrare in azione e avviare la propria attività.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593951,
+        "date_start": "22-12-2026 13:45",
+        "date_end": "22-12-2026 14:10",
+        "program": {
+          "id": 62594287,
+          "title": "Il barbiere pasticciere",
+          "description": "4' Stagione Ep.8 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593952,
+        "date_start": "22-12-2026 14:10",
+        "date_end": "22-12-2026 14:40",
+        "program": {
+          "id": 62594288,
+          "title": "Il barbiere pasticciere",
+          "description": "4' Stagione Ep.9 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593953,
+        "date_start": "22-12-2026 14:40",
+        "date_end": "22-12-2026 14:50",
+        "program": {
+          "id": 62594289,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.25 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593954,
+        "date_start": "22-12-2026 14:50",
+        "date_end": "22-12-2026 15:05",
+        "program": {
+          "id": 62594290,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.26 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593955,
+        "date_start": "22-12-2026 15:05",
+        "date_end": "22-12-2026 15:15",
+        "program": {
+          "id": 62594291,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.27 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593956,
+        "date_start": "22-12-2026 15:15",
+        "date_end": "22-12-2026 15:30",
+        "program": {
+          "id": 62594292,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.28 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593957,
+        "date_start": "22-12-2026 15:30",
+        "date_end": "22-12-2026 15:40",
+        "program": {
+          "id": 62594293,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.29 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593958,
+        "date_start": "22-12-2026 15:40",
+        "date_end": "22-12-2026 15:55",
+        "program": {
+          "id": 62594294,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.30 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593959,
+        "date_start": "22-12-2026 15:55",
+        "date_end": "22-12-2026 16:10",
+        "program": {
+          "id": 62594295,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.31 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593960,
+        "date_start": "22-12-2026 16:10",
+        "date_end": "22-12-2026 16:35",
+        "program": {
+          "id": 62594296,
+          "title": "Il barbiere pasticciere",
+          "description": "4' Stagione Ep.10 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593961,
+        "date_start": "22-12-2026 16:35",
+        "date_end": "22-12-2026 17:00",
+        "program": {
+          "id": 62594297,
+          "title": "Il barbiere pasticciere",
+          "description": "4' Stagione Ep.11 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593962,
+        "date_start": "22-12-2026 17:00",
+        "date_end": "22-12-2026 17:25",
+        "program": {
+          "id": 62594298,
+          "title": "Be Cool, Scooby-Doo!",
+          "description": "1' Stagione Ep.3 - L'amico in pericolo - Chuck, il migliore amico di Fred, viene attaccato da un guerriero mentre cerca un tesoro nelle Grotte Zatari. La gang si precipita a salvarlo. E Rick chi è?",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593963,
+        "date_start": "22-12-2026 17:25",
+        "date_end": "22-12-2026 17:40",
+        "program": {
+          "id": 62594299,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.32 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593964,
+        "date_start": "22-12-2026 17:40",
+        "date_end": "22-12-2026 17:50",
+        "program": {
+          "id": 62594300,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.33 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593965,
+        "date_start": "22-12-2026 17:50",
+        "date_end": "22-12-2026 18:35",
+        "program": {
+          "id": 62594301,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.34 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593966,
+        "date_start": "22-12-2026 18:35",
+        "date_end": "22-12-2026 18:45",
+        "program": {
+          "id": 62594302,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "4' Stagione Ep.3 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593967,
+        "date_start": "22-12-2026 18:45",
+        "date_end": "22-12-2026 19:00",
+        "program": {
+          "id": 62594303,
+          "title": "Alvinnn!!! And the Chipmunks",
+          "description": "1' Stagione Ep.36 - Le avventure di tre scoiattoli dalla voce incredibile, 'adottati' da Dave Seville, che diventano un fenomeno musicale.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593968,
+        "date_start": "22-12-2026 19:00",
+        "date_end": "22-12-2026 20:25",
+        "program": {
+          "id": 62594304,
+          "title": "Scooby-Doo! & Batman: il caso irrisolto - 1^TV",
+          "description": "Film/Animazione - USA 2018 75' di J. Castorena. Batman fa squadra con la banda di Scooby Doo quando i cattivi di entrambi i loro mondi si uniscono per devastare la città.",
+          "categories": [
+            {
+              "id": 4,
+              "name": "Film"
+            }
+          ],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593969,
+        "date_start": "22-12-2026 20:25",
+        "date_end": "22-12-2026 20:40",
+        "program": {
+          "id": 62594305,
+          "title": "Il barbiere pasticciere",
+          "description": "2' Stagione Ep.2 - Le divertenti avventure del barbiere più talentuoso del mondo, una fetta di pane, capace di trasformare ogni semplice dolcetto in uno straordinario cupcake, ideando incredibili tagli di capelli!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593970,
+        "date_start": "22-12-2026 20:40",
+        "date_end": "22-12-2026 20:55",
+        "program": {
+          "id": 62594306,
+          "title": "Il barbiere pasticciere",
+          "description": "5' Stagione Ep.8 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593971,
+        "date_start": "22-12-2026 20:55",
+        "date_end": "22-12-2026 21:05",
+        "program": {
+          "id": 62594307,
+          "title": "Il barbiere pasticciere",
+          "description": "5' Stagione Ep.1 - Una fetta di pane è il barbiere più talentuoso del mondo.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593972,
+        "date_start": "22-12-2026 21:05",
+        "date_end": "22-12-2026 21:30",
+        "program": {
+          "id": 62594308,
+          "title": "Be Cool, Scooby-Doo!",
+          "description": "1' Stagione Ep.7 - Mistero Rock'n'Roll - La Mystery Inc. è alle prese con un mistero a ritmo di rock'n'roll. Il fantasma di una cantante infesta un teatro che rischia di essere chiuso per sempre.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593973,
+        "date_start": "22-12-2026 21:30",
+        "date_end": "22-12-2026 22:00",
+        "program": {
+          "id": 62594309,
+          "title": "Be Cool, Scooby-Doo!",
+          "description": "1' Stagione Ep.8 - Lo spettro della cripta - Lo spettro di Stan Manolesta infesta una prigione ormai in disuso. I nostri amici si offrono di aiutare il direttore per venire a capo di questo mistero.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593974,
+        "date_start": "22-12-2026 22:00",
+        "date_end": "22-12-2026 22:20",
+        "program": {
+          "id": 62594310,
+          "title": "Japanizi: Going, Going, Gong!",
+          "description": "1' Stagione Ep.16 - Un game show comico in stile giapponese per tutta la famiglia.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593975,
+        "date_start": "22-12-2026 22:20",
+        "date_end": "22-12-2026 22:45",
+        "program": {
+          "id": 62594311,
+          "title": "Japanizi: Going, Going, Gong!",
+          "description": "1' Stagione Ep.17 - Un game show comico in stile giapponese per tutta la famiglia.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593976,
+        "date_start": "22-12-2026 22:45",
+        "date_end": "22-12-2026 22:55",
+        "program": {
+          "id": 62594312,
+          "title": "Maca&Roni",
+          "description": "2' Stagione Ep.19 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593977,
+        "date_start": "22-12-2026 22:55",
+        "date_end": "22-12-2026 23:10",
+        "program": {
+          "id": 62594313,
+          "title": "Maca&Roni",
+          "description": "2' Stagione Ep.20 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593978,
+        "date_start": "22-12-2026 23:10",
+        "date_end": "22-12-2026 23:15",
+        "program": {
+          "id": 62594314,
+          "title": "Maca&Roni",
+          "description": "2' Stagione Ep.21 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593979,
+        "date_start": "22-12-2026 23:15",
+        "date_end": "22-12-2026 23:35",
+        "program": {
+          "id": 62594315,
+          "title": "Maca&Roni",
+          "description": "2' Stagione Ep.22 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593980,
+        "date_start": "22-12-2026 23:35",
+        "date_end": "22-12-2026 23:40",
+        "program": {
+          "id": 62594316,
+          "title": "Maca&Roni",
+          "description": "2' Stagione Ep.23 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593981,
+        "date_start": "22-12-2026 23:40",
+        "date_end": "22-12-2026 23:50",
+        "program": {
+          "id": 62594317,
+          "title": "Maca&Roni",
+          "description": "2' Stagione Ep.24 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593982,
+        "date_start": "22-12-2026 23:50",
+        "date_end": "22-12-2026 23:55",
+        "program": {
+          "id": 62594318,
+          "title": "Maca&Roni",
+          "description": "3' Stagione Ep.1 - Maca il gatto e Roni il pinguino creano tanti problemi!",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593983,
+        "date_start": "22-12-2026 23:55",
+        "date_end": "23-12-2026 00:20",
+        "program": {
+          "id": 62594319,
+          "title": "Zig & Sharko",
+          "description": "1' Stagione Ep.7 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593984,
+        "date_start": "23-12-2026 00:20",
+        "date_end": "23-12-2026 00:40",
+        "program": {
+          "id": 62594320,
+          "title": "Zig & Sharko",
+          "description": "1' Stagione Ep.8 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593985,
+        "date_start": "23-12-2026 00:40",
+        "date_end": "23-12-2026 01:00",
+        "program": {
+          "id": 62594321,
+          "title": "Zig & Sharko",
+          "description": "1' Stagione Ep.9 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593986,
+        "date_start": "23-12-2026 01:00",
+        "date_end": "23-12-2026 01:20",
+        "program": {
+          "id": 62594322,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.7 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593987,
+        "date_start": "23-12-2026 01:20",
+        "date_end": "23-12-2026 01:40",
+        "program": {
+          "id": 62594323,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.8 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593988,
+        "date_start": "23-12-2026 01:40",
+        "date_end": "23-12-2026 02:00",
+        "program": {
+          "id": 62594324,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.17 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593989,
+        "date_start": "23-12-2026 02:00",
+        "date_end": "23-12-2026 02:25",
+        "program": {
+          "id": 62594325,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.18 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593990,
+        "date_start": "23-12-2026 02:25",
+        "date_end": "23-12-2026 02:45",
+        "program": {
+          "id": 62594326,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.19 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593991,
+        "date_start": "23-12-2026 02:45",
+        "date_end": "23-12-2026 03:10",
+        "program": {
+          "id": 62594327,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.20 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593992,
+        "date_start": "23-12-2026 03:10",
+        "date_end": "23-12-2026 03:30",
+        "program": {
+          "id": 62594328,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.9 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593993,
+        "date_start": "23-12-2026 03:30",
+        "date_end": "23-12-2026 03:50",
+        "program": {
+          "id": 62594329,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.10 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593994,
+        "date_start": "23-12-2026 03:50",
+        "date_end": "23-12-2026 04:10",
+        "program": {
+          "id": 62594330,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.21 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593995,
+        "date_start": "23-12-2026 04:10",
+        "date_end": "23-12-2026 04:30",
+        "program": {
+          "id": 62594331,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.22 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593996,
+        "date_start": "23-12-2026 04:30",
+        "date_end": "23-12-2026 04:55",
+        "program": {
+          "id": 62594332,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.23 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593997,
+        "date_start": "23-12-2026 04:55",
+        "date_end": "23-12-2026 05:15",
+        "program": {
+          "id": 62594333,
+          "title": "Zig & Sharko",
+          "description": "3' Stagione Ep.24 - La simpatica iena Zig, costantemente affamata, elabora i più bizzarri piani per mangiare la sirena Marina, protetta dallo squalo Shark.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593998,
+        "date_start": "23-12-2026 05:15",
+        "date_end": "23-12-2026 05:35",
+        "program": {
+          "id": 62594334,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.11 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      },
+      {
+        "id": 62593999,
+        "date_start": "23-12-2026 05:35",
+        "date_end": "23-12-2026 06:00",
+        "program": {
+          "id": 62594335,
+          "title": "Karate Sheep",
+          "description": "1' Stagione Ep.12 - Wanda la pecora deve tenere al sicuro le altre pecore dal pericoloso Wolf.",
+          "categories": [],
+          "genres": []
+        }
+      }
+    ]
+  }
+}

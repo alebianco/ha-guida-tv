@@ -1,7 +1,11 @@
-"""The guide model: Sky's guide as plain data, with no Home Assistant import.
+"""The guide model: Sky's and Tivù's guides as plain data, with no Home Assistant import.
 
-Sky's guide API is undocumented, so every field is optional: an item that
+Neither guide API is documented, so every field is optional: an item that
 lacks what it needs is skipped and the rest are kept.
+
+Sky is the main source. Tivù, the free-to-air platform's own guide, fills in
+the antenna channels Sky lists without a schedule (Boing, Cartoonito) or
+leaves out (K2, Frisbee).
 
 Episodes often carry only the episode title in ``eventTitle`` (``Ep. 18 -
 Alice nel paese delle cattiverie``). The series name is in
@@ -15,7 +19,7 @@ import re
 import unicodedata
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from datetime import date, datetime, time, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
 CATEGORIES = ("film", "fiction", "entertainment", "news", "sport", "documentary", "kids", "other")
@@ -26,6 +30,11 @@ _GENRES = {
     "sport": "sport",
     "mondo e tendenze": "documentary",
     "ragazzi e musica": "kids",
+    # Tivù's categories.
+    "fiction": "fiction",
+    "serie": "fiction",
+    "documentario": "documentary",
+    "varie": "entertainment",
 }
 _SERIES = re.compile(r"^S\d+\s*Ep\d+\s*-\s*(?P<series>.+)$")
 _DAY_START = time(6)
@@ -33,18 +42,18 @@ _DAY_START = time(6)
 
 @dataclass(frozen=True)
 class Channel:
-    """A Sky channel. Logo paths are relative to https://guidatv.sky.it."""
+    """A Sky or Tivù channel. Logo paths are relative to the source's own host."""
 
     id: int
     name: str
     logo: str | None
     logo_dark: str | None
-    number: int | None = None  # Sky's own channel number
+    number: int | None = None  # Sky's own channel number; see parse_tivu_channels for Tivù's
 
 
 @dataclass(frozen=True)
 class Programme:
-    """One event in Sky's guide. Times are aware, in UTC."""
+    """One event in the guide. Times are aware, in UTC."""
 
     event_id: int
     channel_id: int
@@ -66,7 +75,7 @@ class Programme:
 
 
 def category_for(genre: str | None, subgenre: str | None) -> str:
-    """The colour group of a Sky genre and subgenre."""
+    """The colour group of a Sky genre and subgenre, or a Tivù category and genre."""
     g = (genre or "").strip().casefold()
     if g == "intrattenimento":
         return "fiction" if (subgenre or "").strip().casefold() == "fiction" else "entertainment"
@@ -138,6 +147,89 @@ def tv_order(channels: Iterable[Channel]) -> list[Channel]:
             return 1, c.number, c.name
         return 2, 0, c.name
     return sorted(channels, key=key)
+
+
+# Tivù channels get ids of their own, far above Sky's, so the two never meet:
+# Tivù's K2 (67) is 1000067 here.
+TIVU_ID_OFFSET = 1_000_000
+
+# Tivù's kids channels, by Tivù id: their programmes are kids unless a film,
+# since Tivù mostly gives them no category at all.
+_TIVU_KIDS = frozenset({
+    29,   # Boing
+    67,   # K2
+    68,   # Frisbee
+    84,   # Cartoonito
+    133,  # Rai Gulp
+    134,  # Rai Yoyo
+    141,  # Super!
+    272,  # Boing Plus
+})
+_TIVU_TZ = ZoneInfo("Europe/Rome")
+
+
+def is_tivu(channel_id: int) -> bool:
+    """Whether a channel id is one of Tivù's."""
+    return channel_id >= TIVU_ID_OFFSET
+
+
+def parse_tivu_channels(payload: object) -> list[Channel]:
+    """Tivù's antenna channels (``{"channels": [...]}``) as Channels.
+
+    ``number`` is 5000 + the antenna number, as Sky numbers its antenna-only
+    channels, so tv_order puts them where a TV does. The logos are white, drawn
+    for a dark background, so one serves both themes.
+    """
+    out = []
+    for item in _items(payload, "channels"):
+        if not isinstance(item, dict) or item.get("is_dtt") is not True:
+            continue
+        tid, name, antenna = _int(item.get("id")), _str(item.get("name")), _int(item.get("channel_dtt"))
+        if tid is None or name is None or not antenna:
+            continue
+        path = _str(item.get("icon3x")) or _str(item.get("icon"))
+        logo = "/" + path.lstrip("/") if path else None
+        out.append(Channel(TIVU_ID_OFFSET + tid, name, logo, logo, 5000 + antenna))
+    return out
+
+
+def _tivu_time(value: object) -> datetime | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        return datetime.strptime(value.strip(), "%d-%m-%Y %H:%M").replace(tzinfo=_TIVU_TZ).astimezone(UTC)
+    except ValueError:
+        return None
+
+
+def _first_name(value: object) -> str | None:
+    return next((n for n in (_name(v) for v in value) if n), None) if isinstance(value, list) else None
+
+
+def parse_tivu_events(payload: object, channel_id: int) -> list[Programme]:
+    """One Tivù channel's events (``{"events": [...]}``), sorted by start.
+
+    Event ids are negated, so they never meet Sky's.
+    """
+    kids = channel_id - TIVU_ID_OFFSET in _TIVU_KIDS
+    seen: dict[int, Programme] = {}
+    for item in _items(payload, "events"):
+        if not isinstance(item, dict):
+            continue
+        program = item.get("program") if isinstance(item.get("program"), dict) else {}
+        event_id = _int(item.get("id"))
+        start, end = _tivu_time(item.get("date_start")), _tivu_time(item.get("date_end"))
+        title = _str(program.get("title"))
+        if event_id is None or start is None or end is None or title is None or end <= start:
+            continue
+        genre, subgenre = _first_name(program.get("categories")), _first_name(program.get("genres"))
+        if kids and (genre or "").casefold() != "film":
+            genre, subgenre = "Ragazzi e Musica", genre
+        seen.setdefault(-event_id, Programme(
+            event_id=-event_id, channel_id=channel_id, title=title, series=None, start=start, end=end,
+            genre=genre, subgenre=subgenre, synopsis=_str(program.get("description")),
+        ))
+    return sorted(seen.values(), key=lambda p: (p.start, p.event_id))
 
 
 def _time(value: object) -> datetime | None:

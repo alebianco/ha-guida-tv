@@ -20,6 +20,7 @@ from custom_components.guida_tv.const import (
     DOMAIN,
     GUIDE_TZ,
     SKY_API,
+    TIVU_API,
 )
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
@@ -27,6 +28,7 @@ ITALIA_1 = 10454
 IRIS = 10467
 RAI_1 = 899
 PICKED = [ITALIA_1, IRIS, RAI_1]
+K2 = 1_000_067  # Tivù's K2
 # During Dune on Italia 1.
 NOW = datetime(2026, 12, 21, 21, 36, tzinfo=GUIDE_TZ)
 
@@ -75,3 +77,20 @@ def entry() -> MockConfigEntry:
             CONF_GRACE_MINUTES: 30,
         },
     )
+
+
+@pytest.fixture
+def tivu(aioclient_mock: AiohttpClientMocker) -> AiohttpClientMocker:
+    """Tivù answering with its captured channel list and K2's days."""
+    aioclient_mock.get(f"{TIVU_API}/channels.json", json=fixture("tivu_channels.json"))
+    for day, payload in fixture("tivu_events_k2.json").items():
+        aioclient_mock.get(f"{TIVU_API}/channels/67/date/{day}", json=payload)
+    return aioclient_mock
+
+
+@pytest.fixture
+def tivu_down(aioclient_mock: AiohttpClientMocker) -> AiohttpClientMocker:
+    aioclient_mock.get(f"{TIVU_API}/channels.json", status=500)
+    for day in ("2026-12-20", "2026-12-21", "2026-12-22"):
+        aioclient_mock.get(f"{TIVU_API}/channels/67/date/{day}", status=500)
+    return aioclient_mock
