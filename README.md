@@ -53,8 +53,9 @@ A player's channel is read from the attribute you set, or else from
 For each picked channel, for example Italia 1:
 
 - `sensor.guida_tv_channel_italia_1_hd`: the title on air. Its
-  attributes hold the times, the genre, the category, the synopsis and the
-  next programme.
+  attributes hold the times, the genre, the category, the synopsis, the
+  next programme, and `logo` and `logo_dark`: the channel's logo for light
+  and dark backgrounds, served by Home Assistant.
 - `calendar.guida_tv_channel_italia_1_hd`: today's and tomorrow's
   programmes. The calendars start hidden, so they stay off the Calendar
   page; automations and cards still use them. To show one, open it in

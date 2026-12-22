@@ -9,12 +9,9 @@ from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.util import dt as dt_util
 
+from .const import logo_url
 from .model import CATEGORIES, tv_order
 from .services import DAYS, day_window, find_programmes, loaded_coordinator
-
-
-def logo_url(channel_id: int, variant: str) -> str:
-    return f"/api/guida_tv/logo/{channel_id}/{variant}"
 
 
 @callback

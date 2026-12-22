@@ -42,3 +42,8 @@ DEFAULT_CHANNEL_NAMES = (
     "Rete 4", "Canale 5", "Italia 1", "Iris", "Cine34", "20Mediaset", "27Twentyseven",
     "La7", "Nove", "TV8",
 )
+
+
+def logo_url(channel_id: int, variant: str) -> str:
+    """Where Home Assistant serves a picked channel's logo: variant is "light" or "dark"."""
+    return f"/api/guida_tv/logo/{channel_id}/{variant}"

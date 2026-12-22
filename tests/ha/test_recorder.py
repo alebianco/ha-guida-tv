@@ -15,7 +15,7 @@ from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
 from .test_channel_entities import SENSOR, setup
 
-UNRECORDED = {"synopsis", "next_title", "next_start", "next_genre", "next_subgenre"}
+UNRECORDED = {"synopsis", "next_title", "next_start", "next_genre", "next_subgenre", "logo", "logo_dark"}
 
 
 @pytest.fixture(autouse=True)

@@ -63,6 +63,8 @@ async def test_the_player_s_channel_drives_both_sensors(
     assert programme.state == "Dune"
     assert programme.attributes["channel"] == "Italia 1 HD"
     assert programme.attributes["friendly_name"] == "Guida TV TV programme"
+    assert programme.attributes["logo"] == "/api/guida_tv/logo/10454/light"
+    assert programme.attributes["logo_dark"] == "/api/guida_tv/logo/10454/dark"
     assert hass.states.get(FILM).state == STATE_OFF
 
     await tick(hass, freezer, rome(21, 21, 41))
@@ -90,6 +92,7 @@ async def test_an_unmatched_or_unpicked_channel_is_unknown_and_logged_once(
     await tick(hass, freezer, rome(21, 21, 45))
     assert hass.states.get(PROGRAMME).state == STATE_UNKNOWN
     assert hass.states.get(PROGRAMME).attributes["channel"] is None
+    assert hass.states.get(PROGRAMME).attributes["logo"] is None
     assert hass.states.get(FILM).state == STATE_OFF
     assert sum(title in r.getMessage() for r in caplog.records) == 1
 

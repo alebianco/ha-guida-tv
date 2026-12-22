@@ -10,7 +10,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 from homeassistant.util import slugify
 
-from .const import DOMAIN
+from .const import DOMAIN, logo_url
 from .coordinator import GuideCoordinator
 from .model import Channel, Programme, display_title
 from .player import PlayerFollower
@@ -18,7 +18,8 @@ from .player import PlayerFollower
 # Home Assistant's limit on a state's length.
 MAX_STATE = 255
 
-UNRECORDED = frozenset({"synopsis", "next_title", "next_start", "next_genre", "next_subgenre"})
+# The logos follow the channel and say nothing a recorded "channel" does not.
+UNRECORDED = frozenset({"synopsis", "next_title", "next_start", "next_genre", "next_subgenre", "logo", "logo_dark"})
 
 
 def _iso(at: datetime | None) -> str | None:
@@ -39,6 +40,8 @@ def programme_attributes(now: Programme | None, nxt: Programme | None, channel: 
         "end": _iso(now.end if now else None),
         "synopsis": now.synopsis if now else None,
         "channel": channel.name if channel else None,
+        "logo": logo_url(channel.id, "light") if channel and channel.logo else None,
+        "logo_dark": logo_url(channel.id, "dark") if channel and channel.logo_dark else None,
         "next_title": display_title(nxt) if nxt else None,
         "next_start": _iso(nxt.start if nxt else None),
         "next_genre": nxt.genre if nxt else None,
