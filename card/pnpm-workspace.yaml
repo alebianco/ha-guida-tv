@@ -1,0 +1,3 @@
+# The only package that may run its own script at install.
+allowBuilds:
+  esbuild: true

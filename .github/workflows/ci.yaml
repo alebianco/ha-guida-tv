@@ -18,9 +18,11 @@ jobs:
       - name: Card tests and build
         working-directory: src/card
         run: |
-          npx --yes pnpm@10.34.5 install --frozen-lockfile
-          npx --yes pnpm@10.34.5 test
-          npx --yes pnpm@10.34.5 build
+          # The version of package.json, so that Renovate moves only one place.
+          pnpm=$(node -p 'require("./package.json").packageManager')
+          npx --yes "$pnpm" install --frozen-lockfile
+          npx --yes "$pnpm" test
+          npx --yes "$pnpm" build
           git diff --exit-code -- ../dist/
 
       - name: JSON files parse

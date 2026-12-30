@@ -2,7 +2,7 @@
   "name": "guida-tv-card",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.34.10",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "build": "tsc --noEmit && node build.mjs",
     "test": "vitest run"
@@ -14,10 +14,5 @@
     "esbuild": "~0.28.2",
     "typescript": "~7.1.2",
     "vitest": "~5.1.2"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild"
-    ]
   }
 }
