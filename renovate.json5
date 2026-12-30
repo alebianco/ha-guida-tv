@@ -1,0 +1,26 @@
+// Renovate opens a pull request for each update of the card's build and test tools
+// in card/: TypeScript, Vitest and pnpm. Nothing merges itself.
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: ['config:recommended', ':dependencyDashboard'],
+  timezone: 'Europe/Rome',
+  // A hijacked release is usually pulled within hours.
+  minimumReleaseAge: '3 days',
+  minimumReleaseAgeBehaviour: 'timestamp-optional',
+  semanticCommits: 'enabled',
+  semanticCommitType: 'chore',
+  semanticCommitScope: 'deps',
+  automerge: false,
+  packageRules: [
+    {
+      description: 'Moved by hand, with what scripts/ha_constraints.py writes',
+      matchPackageNames: ['pytest-homeassistant', 'python'],
+      enabled: false,
+    },
+    {
+      description: 'Built into dist/, which is committed: moved by hand, then `pnpm build`',
+      matchPackageNames: ['lit', 'esbuild'],
+      enabled: false,
+    },
+  ],
+}
