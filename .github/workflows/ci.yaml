@@ -20,8 +20,9 @@ jobs:
         run: |
           # The version of package.json, so that Renovate moves only one place.
           pnpm=$(node -p 'require("./package.json").packageManager')
-          # pnpm keeps a lock file in the temporary folder, and /tmp is read-only here.
-          export TMPDIR="$RUNNER_TEMP"
+          # pnpm keeps a lock in this folder, or else in /tmp, which is read-only here.
+          XDG_RUNTIME_DIR=$(mktemp -d -p "$RUNNER_TEMP")
+          export XDG_RUNTIME_DIR
           npx --yes "$pnpm" install --frozen-lockfile
           npx --yes "$pnpm" test
           npx --yes "$pnpm" build
